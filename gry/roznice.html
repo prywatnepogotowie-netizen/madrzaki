@@ -58,6 +58,7 @@ function say(t,q){try{if(!q)speechSynthesis.cancel();var u=new SpeechSynthesisUt
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function chooseLv(title,set,go){if(!window.Bystrzaki||!Bystrzaki.levels||typeof LV==="undefined")return go();Bystrzaki.levels({key:SK.replace(/-stars$/,""),title:title,items:LV.map(function(L,i){return {n:L.n,s:L.t||"",v:i}}),cb:function(v){set(v);go()}})}
 var PRAISE=["Brawo!","Super!","Świetnie!","Pięknie!","Doskonale!","Wspaniale!"];
 
 var THEMES=[
@@ -67,11 +68,12 @@ var THEMES=[
  {n:"Farma",bg:["#ffe5b4","#a7c957"],sky:["☀️","☁️","🐦","🎈","🌤️"],ground:["🐄","🐖","🐑","🐓","🐴","🚜","🌽","🥕","🏠","🐶","🐱","🌻"],swap:{"🐄":"🐂","🐖":"🐗","🐓":"🐔","🐴":"🦄","🌽":"🥕","🥕":"🍅","🐶":"🐩","🐱":"🐈"}},
  {n:"Pokój",bg:["#ffe5ec","#e9c46a"],sky:["🖼️","🕰️","💡","🪟","🎈"],ground:["🧸","🚗","⚽","🎲","📚","🪀","🎨","🛏️","🪁","🧩","🦖","🎸"],swap:{"🧸":"🐻","🚗":"🚙","⚽":"🏀","🎲":"🧩","📚":"📖","🎨":"🖍️","🦖":"🦕","🎸":"🎻"}}
 ];
-var LV=[{n:"Łatwe",d:3,o:9},{n:"Średnie",d:5,o:12},{n:"Trudne",d:7,o:15}],lv=+ls("bystrzaki-roznice-lv")||0,G=null;
+var LV=[{n:"Łatwe",t:"3 różnice",d:3,o:9},{n:"Średnie",t:"5 różnic",d:5,o:12},{n:"Trudne",t:"7 różnic",d:7,o:15}],lv=+ls("bystrzaki-roznice-lv")||0,G=null;
 function menu(){try{speechSynthesis.cancel()}catch(e){}
  app.innerHTML='<p class="hello">Dwa obrazki prawie takie same. Znajdź różnice! 🔍</p><div class="row">'+LV.map(function(L,i){return '<button class="btn'+(i===lv?" on":"")+'" onclick="setLv('+i+')">'+L.n+' · '+L.d+(L.d<5?' różnice':' różnic')+'</button>'}).join("")+'</div><div class="tiles">'+
- THEMES.map(function(t,i){return '<button class="tile" style="background:linear-gradient('+t.bg[0]+','+t.bg[1]+')" onclick="start('+i+')"><span class="ic">'+t.ground[0]+t.ground[1]+'</span><b>'+t.n+'</b><small>za każdym razem inny obrazek</small></button>'}).join("")+'</div>'+
+ THEMES.map(function(t,i){return '<button class="tile" style="background:linear-gradient('+t.bg[0]+','+t.bg[1]+')" onclick="chooseLv(\''+t.n+'\',setLvQ,function(){start('+i+')})"><span class="ic">'+t.ground[0]+t.ground[1]+'</span><b>'+t.n+'</b><small>za każdym razem inny obrazek</small></button>'}).join("")+'</div>'+
  '<div class="parent">👨‍👩‍👧 <b>Dla rodzica:</b> Obrazki losują się za każdym razem od nowa, więc zabawa się nie nudzi. Dziecko dotyka miejsca na którymkolwiek obrazku, gdzie widzi różnicę – coś zniknęło, zmieniło się albo jest większe. Znalezioną różnicę zakreślamy na obu obrazkach. Po trzech chybionych dotknięciach przycisk 💡 może podpowiedzieć. Ćwiczy spostrzegawczość i skupienie.</div>'}
+function setLvQ(i){lv=i;ls("bystrzaki-roznice-lv",i)}
 function setLv(i){lv=i;ls("bystrzaki-roznice-lv",i);menu()}
 function start(t){var T=THEMES[t],L=LV[lv],objs=[],tries=0;
  function free(x,y,r){return objs.every(function(o){var dx=o.x-x,dy=o.y-y;return Math.sqrt(dx*dx+dy*dy)>o.s*.55+r*.55+6})}

@@ -93,9 +93,10 @@ function img(k){var cv=document.createElement("canvas");cv.width=cv.height=S;var
 var CACHE={};function url(k){return CACHE[k]||(CACHE[k]=img(k))}
 function menu(){try{speechSynthesis.cancel()}catch(e){}
  var h='<p class="hello">Wybierz obrazek i ułóż puzzle! 🧩</p><div class="lv">'+LV.map(function(L,i){return '<button class="btn'+(i===lv?" on":"")+'" onclick="setLv('+i+')">'+L.n+'</button>'}).join("")+'</div><div class="pics">';
- for(var k in PICS)h+='<button class="pic" onclick="start(\''+k+'\')"><canvas width="240" height="240" id="t_'+k+'"></canvas>'+PICS[k].n+'</button>';
+ for(var k in PICS)h+='<button class="pic" onclick="pickP(\''+k+'\')"><canvas width="240" height="240" id="t_'+k+'"></canvas>'+PICS[k].n+'</button>';
  h+='</div><div class="parent">👨‍👩‍👧 <b>Dla rodzica:</b> Dziecko dotyka jednego kawałka, a potem drugiego. Wtedy kawałki zamieniają się miejscami. Kawałek na dobrym miejscu dostaje zieloną ramkę. Zacznijcie od 4 kawałków. Gdy idzie łatwo, wybierzcie 9 albo 16. Puzzle ćwiczą spostrzegawczość, cierpliwość i myślenie przestrzenne.</div>';
  app.innerHTML=h;for(var k2 in PICS){var t=document.getElementById("t_"+k2).getContext("2d");t.scale(.5,.5);PICS[k2].f(t)}}
+function pickP(k){if(!window.Bystrzaki||!Bystrzaki.levels)return start(k);Bystrzaki.levels({key:"puzle",title:"🧩 "+PICS[k].n,items:LV.map(function(L,i){return {n:L.n,s:["łatwe","średnie","trudne","dla mistrzów"][i],v:i}}),cb:function(v){lv=v;ls("bystrzaki-puzle-lv",v);start(k)}})}
 function setLv(i){lv=i;ls("bystrzaki-puzle-lv",i);menu()}
 function start(k){var n=LV[lv].k,N=n*n,o=[];for(var i=0;i<N;i++)o.push(i);
  do{for(var j=N-1;j>0;j--){var r=Math.floor(Math.random()*(j+1)),t=o[j];o[j]=o[r];o[r]=t}}while(o.every(function(v,i){return v===i}));

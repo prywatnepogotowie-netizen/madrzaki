@@ -197,8 +197,9 @@ function cheerL(){}
 
 // ---------- WISIENKI ----------
 var W={};
-function wisienki(){
- var a=rnd(6,9),b=rnd(11-a,9);W={a:a,b:b,to10:10-a,rest:b-(10-a),step:1};
+var WLV=+(ls_("bystrzaki-soroban-wlv")||0);
+function wisienki(go){if(!go&&window.Bystrzaki&&Bystrzaki.levels){Bystrzaki.levels({key:"soroban-w",title:"🍒 Wisienki",items:[{n:"Łatwy",s:"9 + coś, np. 9 + 4",v:0},{n:"Średni",s:"7, 8 lub 9 + coś",v:1},{n:"Trudny",s:"od 6 + coś, większe liczby",v:2}],cb:function(v){WLV=v;ls_("bystrzaki-soroban-wlv",v);wisienki(1)}});return}
+ var a=WLV===0?9:WLV===1?rnd(7,9):rnd(6,9),b=rnd(11-a,9);W={a:a,b:b,to10:10-a,rest:b-(10-a),step:1};
  app.innerHTML='<div class="top"><button class="back" onclick="go(\'menu\')">⬅</button><h2>🍒 Wisienki</h2></div>'+
  '<div class="panel"><div class="eq"><span>'+a+'</span><span>+</span><span>'+b+'</span><span>=</span><span id="wres">?</span></div>'+
  '<div><div class="cherry" id="cherry"><div class="berry empty" id="w1">?</div><div class="berry empty" id="w2">?</div></div></div>'+
@@ -230,7 +231,7 @@ function wAns(btn,n,ans){
  if(W.step===2){var e2=document.getElementById("w2");e2.textContent=W.rest;e2.classList.remove("empty");}
  if(W.step===3){document.getElementById("wres").textContent=10+W.rest;star();fb.textContent="⭐ "+praise();
    setTimeout(function(){say(W.a+" plus "+W.b+" to "+(10+W.rest),true)},700);
-   document.getElementById("wopts").innerHTML='<button class="btn main" onclick="wisienki()">➡ Następne</button>';document.getElementById("wstep").textContent="";return;}
+   document.getElementById("wopts").innerHTML='<button class="btn main" onclick="wisienki(1)">➡ Następne</button>';document.getElementById("wstep").textContent="";return;}
  fb.textContent="";W.step++;setTimeout(wStep,450);
 }
 

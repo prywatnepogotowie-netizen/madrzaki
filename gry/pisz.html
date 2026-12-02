@@ -63,6 +63,7 @@ function say(t,q){try{if(!q)speechSynthesis.cancel();var u=new SpeechSynthesisUt
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function chooseLv(title,set,go){if(!window.Bystrzaki||!Bystrzaki.levels||typeof LV==="undefined")return go();Bystrzaki.levels({key:SK.replace(/-stars$/,""),title:title,items:LV.map(function(L,i){return {n:L.n,s:L.t||"",v:i}}),cb:function(v){set(v);go()}})}
 var PRAISE=["Brawo!","Super!","Świetnie!","Pięknie!","Doskonale!","Wspaniale!"];
 
 var WL=[["MAMA","👩"],["TATA","👨"],["LAMA","🦙"],["KOZA","🐐"],["SOWA","🦉"],["NOGA","🦵"],["RYBA","🐟"],["KURA","🐔"],["WODA","💧"],["LODY","🍦"],["BUTY","👟"],["NUTY","🎵"],["KAWA","☕"],["AUTO","🚗"],["OKO","👁️"],["KOT","🐱"],["DOM","🏠"],["LIS","🦊"],["SER","🧀"],["SOK","🧃"],["NOS","👃"],["TORT","🎂"],["PIES","🐶"],["BANAN","🍌"],["ROWER","🚲"],["ZEGAR","⏰"],["MORZE","🌊"],["DYNIA","🎃"],["ŻABA","🐸"],["RĘKA","✋"],["MYSZ","🐭"],["MIŚ","🧸"],["SŁOŃ","🐘"],["KOŃ","🐴"],["PTAK","🐦"],["KROWA","🐄"],["PIŁKA","⚽"],["CHLEB","🍞"],["JAJKO","🥚"],["JABŁKO","🍎"],["GRUSZKA","🍐"],["KACZKA","🦆"],["ŚWINIA","🐷"],["MARCHEW","🥕"],["KSIĄŻKA","📖"],["SŁOŃCE","☀️"],["GWIAZDA","⭐"],["KWIAT","🌸"],["LIŚĆ","🍃"],["CZAPKA","🧢"],["DZWON","🔔"],["RZEKA","🏞️"]];
@@ -71,10 +72,11 @@ var LV=[{n:"Łatwe",t:"krótkie słowa",f:function(w){return w.length<=4&&!/[Ą�
 function menu(){try{speechSynthesis.cancel()}catch(e){}
  app.innerHTML='<p class="hello">Zobacz obrazek, posłuchaj i napisz słowo! ✍️</p><div class="row">'+LV.map(function(L,i){return '<button class="btn'+(i===lv?" on":"")+'" onclick="setLv('+i+')">'+L.n+'<br><small style="font:400 13px Andika">'+L.t+'</small></button>'}).join("")+'</div>'+
  (ld()?'<div class="row"><button class="btn main" style="font-size:20px" onclick="resume()">▶ Kontynuuj – słowo '+(ld().G.i+1)+' z '+ld().G.list.length+'</button></div>':'')+
- '<div class="tiles"><button class="tile" style="background:#ffd166" onclick="start(\'tiles\')"><span class="ic">🔤</span><b>Ułóż z liter</b><small>litery z tego słowa</small></button>'+
- '<button class="tile" style="background:#bde0fe" onclick="start(\'abc\')"><span class="ic">🅰️</span><b>Cały alfabet</b><small>znajdź litery na klawiaturze</small></button>'+
- '<button class="tile" style="background:#caffbf" onclick="start(\'trace\')"><span class="ic">✍️</span><b>Pisz palcem</b><small>pisz po śladzie</small></button></div>'+
+ '<div class="tiles"><button class="tile" style="background:#ffd166" onclick="chooseLv(\'🔤 Ułóż z liter\',setLvQ,function(){start(\'tiles\')})"><span class="ic">🔤</span><b>Ułóż z liter</b><small>litery z tego słowa</small></button>'+
+ '<button class="tile" style="background:#bde0fe" onclick="chooseLv(\'🅰️ Cały alfabet\',setLvQ,function(){start(\'abc\')})"><span class="ic">🅰️</span><b>Cały alfabet</b><small>znajdź litery na klawiaturze</small></button>'+
+ '<button class="tile" style="background:#caffbf" onclick="chooseLv(\'✍️ Pisz palcem\',setLvQ,function(){start(\'trace\')})"><span class="ic">✍️</span><b>Pisz palcem</b><small>pisz po śladzie</small></button></div>'+
  '<div class="parent">👨‍👩‍👧 <b>Dla rodzica:</b> Dziecko widzi obrazek i słyszy słowo. W „Ułóż z liter” wybiera litery po kolei z rozsypanki. W „Cały alfabet” szuka ich na pełnej klawiaturze – to trudniejsze. W „Pisz palcem” pisze słowo palcem po szarym śladzie. Gra sprawdza, czy ślad został zakryty, i chwali za staranne pisanie. Dotknięcie obrazka powtarza słowo. Każda litera jest czytana na głos.</div>'}
+function setLvQ(i){lv=i;ls("bystrzaki-pisz-lv",i)}
 function setLv(i){lv=i;ls("bystrzaki-pisz-lv",i);menu()}
 function sv(){ls("bystrzaki-pisz-save",G&&G.i<G.list.length?JSON.stringify({M:M,lv:lv,G:{list:G.list,i:G.i,ok:G.ok}}):"")}
 function ld(){try{var o=JSON.parse(ls("bystrzaki-pisz-save")||"null");return o&&o.G&&o.G.i<o.G.list.length?o:null}catch(e){return null}}

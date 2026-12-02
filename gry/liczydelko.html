@@ -305,7 +305,9 @@ function menu(){
   app.querySelectorAll(".rg").forEach(b=>b.onclick=()=>{maxN=+b.dataset.m;try{localStorage.setItem("liczydlo_max",maxN)}catch(e){};menu();});
   const G={count:["🍎 Liczenie",tCount],add:["➕ Dodawanie",tAdd],sub:["➖ Odejmowanie",tSub],cmp:["🐊 Porównaj",tCmp],
     seq:["🔢 Brakująca liczba",tSeq],bond:["🧩 Ile brakuje?",tBond],mul:["✖️ Mnożenie",tMul],div:["➗ Dzielenie",tDiv],mix:["🎲 Mieszanka",tMix]};
-  app.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{ if(t.dataset.g==="parents") return parents(); if(t.dataset.g==="showsay") return showSay(); if(t.dataset.g==="hear") return game("👂 Usłysz i wskaż",tHear); if(t.dataset.g==="table") return table(); const g=G[t.dataset.g]; game(g[0],g[1]); });
+  const LVI=[{n:"Łatwy · do 10",s:"liczby od 0 do 10",v:10},{n:"Średni · do 20",s:"liczby do 20",v:20},{n:"Trudny · do 100",s:"liczby do 100",v:100}];
+  app.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{ if(t.dataset.g!=="parents"&&t.dataset.g!=="table"&&!t.__lv&&window.Bystrzaki&&Bystrzaki.levels){Bystrzaki.levels({key:"liczydlo",title:t.querySelector(".ic").textContent+" "+t.childNodes[1].textContent.trim(),items:LVI,cb:v=>{maxN=v;try{localStorage.setItem("liczydlo_max",maxN)}catch(e){};t.__lv=1;t.onclick();t.__lv=0}});return}
+   if(t.dataset.g==="parents") return parents(); if(t.dataset.g==="showsay") return showSay(); if(t.dataset.g==="hear") return game("👂 Usłysz i wskaż",tHear); if(t.dataset.g==="table") return table(); const g=G[t.dataset.g]; game(g[0],g[1]); });
 }
 
 // ---------- POKAŻ I POWIEDZ / USŁYSZ I WSKAŻ ----------

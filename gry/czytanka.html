@@ -237,7 +237,16 @@ function menu(){
     <button class="tile" style="background:#bfdbfe" data-m="stories"><span class="ic">📚</span>Czytanki<small>czytam i odpowiadam</small></button>
     <button class="tile" style="background:var(--c5);color:#fff" data-m="parents"><span class="ic">👨‍👩‍👦</span>Dla rodzica<small style="color:#f3efff">jak ćwiczyć</small></button>
   </div>`;
-  app.querySelectorAll(".tile").forEach(t=>t.onclick=()=>({letters,syllables,words,quiz,build,parents,sentences,sentPic,stories,showSay,hearPick,firstLetter})[t.dataset.m]());
+  const MODES={letters,syllables,words,quiz,build,parents,sentences,sentPic,stories,showSay,hearPick,firstLetter};
+  const LW=[{n:"⭐ Proste sylaby",s:"MA-MA, KO-ZA, SO-WA",v:1},{n:"⭐⭐ Krótkie słowa",s:"KOT, DOM, RO-WER",v:2},{n:"⭐⭐⭐ Trudne słowa",s:"CZ, SZ, RZ, CH, ogonki",v:3}];
+  const LL=LSETS.map((x,i)=>({n:x[0],s:x[1].slice(0,8).join(" ")+(x[1].length>8?"…":""),v:i}));
+  const ENTER={words:["czytanka-slowa",LW,v=>{level=v;try{localStorage.setItem("czytanka_level",v)}catch(e){}}],quiz:["czytanka-slowa",LW,v=>{level=v;try{localStorage.setItem("czytanka_level",v)}catch(e){}}],build:["czytanka-slowa",LW,v=>{level=v;try{localStorage.setItem("czytanka_level",v)}catch(e){}}],
+    showSay:["czytanka-litery",LL,v=>{lset=v;try{localStorage.setItem("czytanka_lset",v)}catch(e){}}],hearPick:["czytanka-litery",LL,v=>{lset=v;try{localStorage.setItem("czytanka_lset",v)}catch(e){}}],firstLetter:["czytanka-litery",LL,v=>{lset=v;try{localStorage.setItem("czytanka_lset",v)}catch(e){}}],
+    syllables:["czytanka-sylaby",[{n:"Łatwe",s:"M, T, L, P, B, D, N, S",v:0},{n:"Średnie",s:"K, W, R, Z, G, J, F, C, H, Ł",v:1},{n:"Trudne",s:"Ż, SZ, CZ, RZ, CH, DZ",v:2},{n:"Wszystkie",s:"cała tabela",v:3}],v=>{try{localStorage.setItem("czytanka_syllv",v)}catch(e){}}],
+    sentences:["czytanka-zdania",[{n:"Krótkie zdania",s:"2–3 słowa",v:0},{n:"Średnie zdania",s:"4 słowa",v:1},{n:"Długie zdania",s:"5 i więcej słów",v:2}],v=>{sentLv=v;try{localStorage.setItem("czytanka_sentlv",v)}catch(e){}}],
+    sentPic:["czytanka-zdania",[{n:"Krótkie zdania",s:"2–3 słowa",v:0},{n:"Średnie zdania",s:"4 słowa",v:1},{n:"Długie zdania",s:"5 i więcej słów",v:2}],v=>{sentLv=v;try{localStorage.setItem("czytanka_sentlv",v)}catch(e){}}],
+    stories:["czytanka-czytanki",[{n:"Krótkie czytanki",s:"na początek",v:0},{n:"Dłuższe czytanki",s:"więcej zdań",v:1},{n:"Wszystkie czytanki",s:"",v:2}],v=>{storyLv=v;try{localStorage.setItem("czytanka_storylv",v)}catch(e){}}]};
+  app.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{const m=t.dataset.m,E=ENTER[m];if(E&&window.Bystrzaki&&Bystrzaki.levels){Bystrzaki.levels({key:E[0],title:t.querySelector(".ic").textContent+" "+t.childNodes[1].textContent.trim(),items:E[1],cb:v=>{E[2](v);MODES[m]()}})}else MODES[m]()});
   setTimeout(()=>{ try{ if(!("speechSynthesis" in window) || (speechSynthesis.getVoices().length && !plVoice)) $("#warn") && ($("#warn").style.display="block"); }catch(e){} },800);
 }
 
@@ -282,7 +291,8 @@ function syllables(){
     list.forEach(s=>{const b=document.createElement("button"); b.className="key uc"; b.innerHTML=`${cur}<span style="color:var(--s1)">${s.slice(cur.length)}</span>`; b.style.color="var(--ink)"; b.onclick=()=>say(s,0.88); $("#sg").appendChild(b)});
     $("#all").onclick=()=>sayParts(list);
   };
-  CONS.forEach(c=>{const b=document.createElement("button"); b.className="key uc"+(c===cur?" sel":""); b.textContent=c;
+  const CL=[["M","T","L","P","B","D","N","S"],["K","W","R","Z","G","J","F","C","H","Ł"],["Ż","SZ","CZ","RZ","CH","DZ"],CONS][+(localStorage.getItem("czytanka_syllv")||3)]||CONS;cur=CL[0];
+  CL.forEach(c=>{const b=document.createElement("button"); b.className="key uc"+(c===cur?" sel":""); b.textContent=c;
     b.onclick=()=>{cur=c; document.querySelectorAll("#cg .key").forEach(k=>k.classList.remove("sel")); b.classList.add("sel"); render();};
     $("#cg").appendChild(b)});
   render();
@@ -455,8 +465,10 @@ function sentHTML(t,size=40){
   return `<div class="word" style="font-size:${size}px;letter-spacing:1px;line-height:1.5">`+t.split(" ").map(w=>`<span style="white-space:nowrap;display:inline-block;margin-right:.38em">`+w.split("-").map(s=>`<span class="syl uc" data-s="${s}" style="padding:0 1px;color:${(k++)%2?"var(--s2)":"var(--s1)"}">${s}</span>`).join("")+`</span>`).join("")+`</div>`;
 }
 function bindSyl(){ app.querySelectorAll(".syl[data-s]").forEach(s=>s.onclick=()=>{s.classList.add("hi");setTimeout(()=>s.classList.remove("hi"),600);say(s.dataset.s.replace(/[.,!?]/g,""),0.85)}); }
+let sentLv=+(localStorage.getItem("czytanka_sentlv")||0);
+const sentPool=()=>{const n=t=>t.split(/\s+/).length;const f=SENT.filter(x=>sentLv===0?n(x[0])<=3:sentLv===1?n(x[0])===4:n(x[0])>=5);return f.length>=4?f:SENT};
 function sentences(){
-  let list=shuffle(SENT),i=0;
+  let list=shuffle(sentPool()),i=0;
   const draw=()=>{const [t,e]=list[i];
     app.innerHTML=topBar("✍️ Zdania")+`<div class="progress"><i style="width:${i/list.length*100}%"></i></div><div class="panel">
       ${sentHTML(t)}<p class="hint">Przeczytaj zdanie sam(a) 👀 – dotknij sylaby, żeby ją usłyszeć</p>
@@ -466,7 +478,7 @@ function sentences(){
     bindBack(); bindSyl();
     $("#hear").onclick=()=>say(plain(t),0.9);
     $("#show").onclick=ev=>{$("#em").textContent=e;say(plain(t),0.9);cheer(ev.clientX,ev.clientY);$("#show").disabled=true;$("#show").style.opacity=.5};
-    $("#next").onclick=()=>{i++;if(i>=list.length){list=shuffle(SENT);i=0}draw()};
+    $("#next").onclick=()=>{i++;if(i>=list.length){list=shuffle(sentPool());i=0}draw()};
   };
   draw();
 }
@@ -475,7 +487,7 @@ function sentPic(){
   const next=()=>{
     if(n>=ROUND){app.innerHTML=topBar("🖼️ Zdanie i obrazek")+`<div class="panel"><div class="emoji">🏆</div><div class="word" style="font-size:48px">${score} / ${ROUND}</div>
       <div class="row"><button class="btn go" id="again">🔁 Jeszcze raz</button></div></div>`;bindBack();$("#again").onclick=sentPic;say(score>=6?"Świetnie czytasz!":"Dobra robota!");return;}
-    const [t,e]=pick(SENT);const opts=shuffle([e,...shuffle(SENT.filter(x=>x[1]!==e)).slice(0,2).map(x=>x[1])]);let tries=0;
+    const [t,e]=pick(sentPool());const opts=shuffle([e,...shuffle(SENT.filter(x=>x[1]!==e)).slice(0,2).map(x=>x[1])]);let tries=0;
     app.innerHTML=topBar("🖼️ Zdanie i obrazek")+`<div class="progress"><i style="width:${n/ROUND*100}%"></i></div><div class="panel">
       ${sentHTML(t,34)}<p class="hint">Przeczytaj i wybierz pasujący obrazek</p>
       <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}" style="font-size:44px">${o}</button>`).join("")}</div>
@@ -489,15 +501,19 @@ function sentPic(){
   };
   next();
 }
+let storyLv=+(localStorage.getItem("czytanka_storylv")||0);
+const storyLen=S=>S.s.join(" ").split(/[\s-]+/).length;
 function stories(){
-  app.innerHTML=topBar("📚 Czytanki")+`<div class="menu">${STORIES.map((s,i)=>`<button class="tile" style="background:${["var(--c1)","var(--c2)","var(--c3)","var(--c4)","var(--c6)","#a7f3d0"][i%6]}" data-i="${i}"><span class="ic">${s.e}</span>${plain(s.t)}</button>`).join("")}</div>`;
+  const lens=STORIES.map(storyLen).sort((a,b)=>a-b),mid=lens[Math.floor(lens.length/2)];
+  const LIST=STORIES.map((s,i)=>[s,i]).filter(([s])=>storyLv===2||(storyLv===0?storyLen(s)<=mid:storyLen(s)>mid));
+  app.innerHTML=topBar("📚 Czytanki")+`<div class="menu">${LIST.map(([s,i])=>`<button class="tile" style="background:${["var(--c1)","var(--c2)","var(--c3)","var(--c4)","var(--c6)","#a7f3d0"][i%6]}" data-i="${i}"><span class="ic">${s.e}</span>${plain(s.t)}</button>`).join("")}</div>`;
   bindBack(); app.querySelectorAll(".tile").forEach(b=>b.onclick=()=>story(STORIES[+b.dataset.i]));
 }
 function story(S){
   app.innerHTML=topBar("📚 "+plain(S.t))+`<div class="panel" style="text-align:left"><div class="emoji" style="text-align:center">${S.e}</div>
     <div style="text-align:center">${sentHTML(S.t,40)}</div>${S.s.map(x=>sentHTML(x,30)).join("")}
     <div class="row"><button class="btn" id="hear">🔊 Przeczytaj mi</button><button class="btn go" id="qs">❓ Pytania</button></div></div>`;
-  bindBack(); bindSyl();
+  bindBack(); $("#bk").onclick=stories; bindSyl();
   $("#hear").onclick=()=>say(S.s.map(plain).join(" "),0.9);
   $("#qs").onclick=()=>{let k=0,score=0;
     const ask=()=>{
@@ -611,6 +627,7 @@ function firstLetter(){
 menu();
 </script>
 <a href="../index.html" id="homeBtn" aria-label="Wszystkie gry" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#2b2d42;color:#fff;text-decoration:none;font:700 15px system-ui,sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.25)">🏠 Wszystkie gry</a>
+<script>window.BZ_VP="w|"</script>
 <script src="../glos.js"></script>
 </body>
 </html>

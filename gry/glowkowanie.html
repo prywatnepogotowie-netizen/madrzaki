@@ -272,6 +272,8 @@ function menu(){
     {ic:"👨‍👩‍👦",name:"Dla rodzica",sub:"jak ćwiczyć",bg:"#fff",go:parents}
   ],seg);
   app.querySelectorAll(".sg").forEach(b=>b.onclick=()=>{level=+b.dataset.l;store("level",level);menu()});
+  app.querySelectorAll(".tile").forEach(b=>{const t=b.textContent;if(/Dla rodzica/.test(t))return;const go=b.onclick;b.onclick=()=>{if(!window.Bystrzaki||!Bystrzaki.levels)return go();
+    Bystrzaki.levels({key:"logika",title:b.querySelector(".ic").textContent+" "+b.childNodes[1].textContent.trim(),items:[{n:"Łatwe",s:"krótsze wzory, mniej kart",v:0},{n:"Trudniejsze",s:"dłuższe wzory, więcej kart i kamieni",v:1}],cb:v=>{level=v;store("level",level);go()}})}});
 }
 function parents(){parentsPage(`<div class="tip"><h3>Jak korzystać</h3><ul>
  <li><b>Poziom</b> nad menu: <b>Łatwe</b> / <b>Trudniejsze</b> (dłuższe wzory, 8 par w memory, więcej kamieni i dłuższa droga robota).</li>

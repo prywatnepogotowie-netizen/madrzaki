@@ -166,7 +166,9 @@ function win(){var k=Ls.k,last=Ls.li===P[k].lv.length-1;drawL();star(1);
  say((promo?"Pionek doszedł do końca i zamienia się w hetmana! ":"")+"Brawo! "+sn(k)+(k==="wieza"?" zebrała":" zebrał")+" wszystkie gwiazdki!"+(last?" Znasz już tę postać!":""));}
 // ---- bitwa pionków ----
 var B=null;
-function battle(){B={w:[],b:[],turn:"w",sel:null,over:false,last:null};for(var c=0;c<6;c++){B.w.push([4,c]);B.b.push([1,c]);}drawB();
+var BLV=+(ls("bystrzaki-szachy-blv")||0);
+function battle(go){if(!go&&window.Bystrzaki&&Bystrzaki.levels){Bystrzaki.levels({key:"szachy-b",title:"⚔️ Bitwa pionków",items:[{n:"Łatwy",s:"komputer gra na chybił trafił",v:0},{n:"Średni",s:"komputer trochę uważa",v:1},{n:"Trudny",s:"komputer pilnuje pionków",v:2}],cb:function(v){BLV=v;ls("bystrzaki-szachy-blv",v);battle(1)}});return}
+ B={w:[],b:[],turn:"w",sel:null,over:false,last:null};for(var c=0;c<6;c++){B.w.push([4,c]);B.b.push([1,c]);}drawB();
  say("Bitwa pionków! Twoje białe pionki idą do góry. Wygrywa ten, kto pierwszy dojdzie do końca planszy albo zbije wszystkie pionki przeciwnika. Pamiętaj: pionek bije na ukos!");}
 function at(list,r,c){for(var i=0;i<list.length;i++)if(list[i][0]===r&&list[i][1]===c)return i;return -1}
 function pmoves(side,r,c){var f=side==="w"?-1:1,start=side==="w"?4:1,op=side==="w"?B.b:B.w,out=[];
@@ -187,7 +189,7 @@ function tapB(r,c){if(B.over||B.turn!=="w")return;
 function doMove(side,from,to){var me=side==="w"?B.w:B.b,op=side==="w"?B.b:B.w,i=at(me,from[0],from[1]),j=at(op,to[0],to[1]);
  if(j>-1){op.splice(j,1);if(side==="w")say("Bach! Zbity!");}me[i]=[to[0],to[1]];B.last=[to[0],to[1]];}
 function ai(){var ms=allMoves("b");if(!ms.length){end("w","Komputer nie ma ruchu. Wygrałeś!");return}
- function score(m){var s=Math.random();if(m.to[2])s+=5;if(m.to[0]===5)s+=100;
+ function score(m){var s=Math.random()*[8,2,.3][BLV];if(m.to[2])s+=5;if(m.to[0]===5)s+=100;
   // nie wchodź tam, gdzie biały może zbić
   var r=m.to[0],c=m.to[1];if(at(B.w,r+1,c-1)>-1||at(B.w,r+1,c+1)>-1)s-=3;return s}
  ms.sort(function(a,b){return score(b)-score(a)});doMove("b",ms[0].from,ms[0].to);if(check())return;B.turn="w";
@@ -195,7 +197,7 @@ function ai(){var ms=allMoves("b");if(!ms.length){end("w","Komputer nie ma ruchu
 function check(){if(B.w.some(function(p){return p[0]===0})||!B.b.length){end("w","🏆 Wygrałeś! Twój pionek zostaje hetmanem!");return true}
  if(B.b.some(function(p){return p[0]===5})||!B.w.length){end("b","Tym razem wygrał komputer. Spróbuj jeszcze raz!");return true}return false}
 function end(who,msg){B.over=true;drawB(msg);if(who==="w")star(3);say(msg.replace(/[🏆]/g,""));
- var nx=document.createElement("div");nx.className="row";nx.innerHTML='<button class="btn main" onclick="battle()">🔁 Jeszcze raz</button><button class="btn main" onclick="puzzles()">🧩 Zagadki</button><button class="btn main" onclick="game()">♚\uFE0E Mini partia</button><button class="btn" onclick="menu()">Postacie</button>';document.getElementById("fb").after(nx);}
+ var nx=document.createElement("div");nx.className="row";nx.innerHTML='<button class="btn main" onclick="battle(1)">🔁 Jeszcze raz</button><button class="btn main" onclick="puzzles()">🧩 Zagadki</button><button class="btn main" onclick="game()">♚\uFE0E Mini partia</button><button class="btn" onclick="menu()">Postacie</button>';document.getElementById("fb").after(nx);}
 // ---- wspólne: figury na planszy ----
 var GL={K:"♚︎",Q:"♛︎",R:"♜︎",B:"♝︎",N:"♞︎"},KEY={K:"krol",Q:"hetman",R:"wieza",B:"goniec",N:"skoczek",P:"pion"},VAL={P:1,N:3,B:3,R:5,Q:9,K:100};
 function pc(p){if(!p)return"";return p.k==="P"?PW(p.s):p.k==="K"?KG(p.s):'<span class="'+p.s+'">'+GL[p.k]+'</span>'}
@@ -241,7 +243,9 @@ function tapPz(r,c){var p=Z.p,x=p.bd[r][c];if(Z.done||!x||x.s!=="w")return;
 // ---- mini partia 6x6 ----
 var G=null;
 function saveP(){ls("bystrzaki-szachy-save",G&&!G.over?JSON.stringify({bd:G.bd,last:G.last}):"")}
-function game(fresh){var sv=null;try{sv=!fresh&&JSON.parse(ls("bystrzaki-szachy-save")||"null")}catch(e){}
+var AIL=+(ls("bystrzaki-szachy-ai")||0);
+function game(fresh,go){var sv=null;try{sv=!fresh&&JSON.parse(ls("bystrzaki-szachy-save")||"null")}catch(e){}
+ if(!(sv&&sv.bd)&&!go&&window.Bystrzaki&&Bystrzaki.levels){Bystrzaki.levels({key:"szachy",title:"♚ Mini partia",items:[{n:"Łatwy",s:"komputer często się myli",v:0},{n:"Średni",s:"komputer gra uważniej",v:1},{n:"Trudny",s:"komputer gra najlepiej, jak umie",v:2}],cb:function(v){AIL=v;ls("bystrzaki-szachy-ai",v);game(1,1)}});return}
  if(sv&&sv.bd){G={bd:sv.bd,turn:"w",sel:null,over:false,last:sv.last};drawG();say("Kontynuujemy partię. Twój ruch.");return}
  var bd=emptyB(),row="RNQKNR";for(var c=0;c<6;c++){bd[0][c]={s:"b",k:row[c]};bd[1][c]={s:"b",k:"P"};bd[4][c]={s:"w",k:"P"};bd[5][c]={s:"w",k:row[c]}}
  G={bd:bd,turn:"w",sel:null,over:false,last:null};drawG();
@@ -283,7 +287,7 @@ function warnG(m){var e=evalW(m),b=bestW();if(!b.m)return null;if(b.s-e.s<15)ret
 function playAnyway(){var p=G.pend;if(!p)return;G.force=true;G.sel=p.f;G.coach='';G.hint=null;say("Dobrze, gramy dalej.");tapG(p.t[0],p.t[1])}
 function hintG(){if(G.over||G.turn!=="w")return;var b=bestW();if(!b.m)return;G.hint=b.m;G.sel=null;G.coach='<div class="coach">💡 Podpowiedź: dotknij figury na <b>żółtym polu</b> i przesuń ją na drugie żółte pole.</div>';drawG();say("Podpowiedź: zobacz żółte pola.")}
 function aiG(){G.hint=null;var ms=allLegal(G.bd,"b");
- function sc(m){var bd=G.bd,p=bd[m.f[0]][m.f[1]],t=bd[m.t[0]][m.t[1]],s=Math.random()*12;if(t)s+=VAL[t.k]*10;var nb=apply(bd,m.f,m.t);
+ function sc(m){var bd=G.bd,p=bd[m.f[0]][m.f[1]],t=bd[m.t[0]][m.t[1]],s=Math.random()*[12,4,.6][AIL];if(t)s+=VAL[t.k]*10;var nb=apply(bd,m.f,m.t);
   if(!allLegal(nb,"w").length&&inCheck(nb,"w"))s+=10000;if(inCheck(nb,"w"))s+=2;
   if(attacked(nb,m.t[0],m.t[1],"w"))s-=VAL[nb[m.t[0]][m.t[1]].k]*9;
   if(p.k==="P")s+=m.t[0]*.3;return s}

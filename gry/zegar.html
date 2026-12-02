@@ -86,7 +86,8 @@ function clockSVG(h,m,id){var s='<svg class="clock" id="'+(id||"ck")+'" viewBox=
  s+='<circle cx="110" cy="110" r="8" fill="#2b2d42"/></svg>';return s}
 var app=document.getElementById("app"),G={};
 function lvBar(){return '<div class="lv">'+LEVELS.map(function(l,i){return '<button class="'+(i===LV?"on":"")+'" onclick="LV='+i+';ls(\'bystrzaki-zegar-lv\','+i+');menu()">'+l.n+'</button>'}).join("")+'</div>'}
-function menu(){try{speechSynthesis.cancel()}catch(e){}
+function wrapLv(){if(!window.Bystrzaki||!Bystrzaki.levels)return;document.querySelectorAll("#app .tile[onclick]").forEach(function(t){var f=t.getAttribute("onclick");if(/parent|rodzic/i.test(f))return;t.removeAttribute("onclick");t.onclick=function(){Bystrzaki.levels({key:"zegar",title:((t.querySelector(".ic")||{}).textContent||"")+" "+((t.querySelector("b")||{}).textContent||""),items:LEVELS.map(function(l,i){return {n:l.n,s:"",v:i}}),cb:function(v){LV=v;ls("bystrzaki-zegar-lv",v);(new Function(f))()}})}})}
+function menu(){setTimeout(wrapLv,0);try{speechSynthesis.cancel()}catch(e){}
  app.innerHTML='<p class="hello">Naucz się, która jest godzina! Krótka czerwona wskazówka pokazuje <b>godzinę</b>, a długa niebieska <b>minuty</b>.</p>'+lvBar()+
  '<div class="menu"><button class="tile" style="background:#ffd166" onclick="quiz()"><span class="ic">❓</span><b>Która godzina?</b><small>Odczytaj zegar</small></button>'+
  '<button class="tile" style="background:#bde0fe" onclick="setGame()"><span class="ic">🖐️</span><b>Ustaw zegar</b><small>Przesuń wskazówki</small></button>'+

@@ -64,23 +64,24 @@ function say(t,q){try{if(!q)speechSynthesis.cancel();var u=new SpeechSynthesisUt
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function chooseLv(title,set,go){if(!window.Bystrzaki||!Bystrzaki.levels||typeof LV==="undefined")return go();Bystrzaki.levels({key:SK.replace(/-stars$/,""),title:title,items:LV.map(function(L,i){return {n:L.n,s:L.t||"",v:i}}),cb:function(v){set(v);go()}})}
 var PRAISE=["Brawo!","Super!","Świetnie!","Pięknie!","Doskonale!","Wspaniale!"];
 
 var N=[{n:"do",f:261.63,c:"#e63946"},{n:"re",f:293.66,c:"#f77f00"},{n:"mi",f:329.63,c:"#fcbf49"},{n:"fa",f:349.23,c:"#2a9d8f"},{n:"sol",f:392,c:"#219ebc"},{n:"la",f:440,c:"#5e60ce"},{n:"si",f:493.88,c:"#9d4edd"},{n:"do",f:523.25,c:"#e63946",hi:1}];
 var AC=null;function tone(i,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();var t=AC.currentTime,o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain();o.type="triangle";o2.type="sine";o.frequency.value=N[i].f;o2.frequency.value=N[i].f*2;var g2=AC.createGain();g2.gain.value=.15;o2.connect(g2);g2.connect(g);o.connect(g);g.connect(AC.destination);
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+(d||1.1));o.start(t);o2.start(t);o.stop(t+(d||1.1)+.05);o2.stop(t+(d||1.1)+.05)}catch(e){}}
-var SONGS=[{n:"Gama w górę i w dół",ic:"🪜",s:[0,1,2,3,4,5,6,7,7,6,5,4,3,2,1,0]},{n:"Wlazł kotek na płotek",ic:"🐱",s:[4,2,2,3,1,1,0,2,4,4,2,2,3,1,1,0,2,0]},{n:"Panie Janie",ic:"🔔",s:[0,1,2,0,0,1,2,0,2,3,4,2,3,4]},{n:"Sto lat",ic:"🎂",s:[4,2,4,2,4,5,4,3,2,3,1,3,1,3,4,3,2]}];
+var SONGS=[{n:"Gama w górę i w dół",lv:"⭐ łatwa",ic:"🪜",s:[0,1,2,3,4,5,6,7,7,6,5,4,3,2,1,0]},{n:"Wlazł kotek na płotek",lv:"⭐⭐ średnia",ic:"🐱",s:[4,2,2,3,1,1,0,2,4,4,2,2,3,1,1,0,2,0]},{n:"Panie Janie",lv:"⭐ łatwa",ic:"🔔",s:[0,1,2,0,0,1,2,0,2,3,4,2,3,4]},{n:"Sto lat",lv:"⭐⭐⭐ trudna",ic:"🎂",s:[4,2,4,2,4,5,4,3,2,3,1,3,1,3,4,3,2]}];
 var M=null,G=null,colors=ls("bystrzaki-nuty-kolory")!=="0";
 function piano(h){return '<div class="piano">'+N.map(function(x,i){return '<button class="key'+(colors?"":" plain")+'" id="k'+i+'" style="background:'+x.c+'" onpointerdown="press('+i+')">'+x.n+'</button>'}).join("")+'</div>'}
 function menu(){try{speechSynthesis.cancel()}catch(e){}M=null;
  app.innerHTML='<p class="hello">Poznaj nuty i zagraj na pianinku! 🎹</p><div class="tiles">'+
  '<button class="tile" style="background:#ffd6a5" onclick="free()"><span class="ic">🎹</span><b>Pianinko</b><small>graj i słuchaj nazw nut</small></button>'+
- '<button class="tile" style="background:#bde0fe" onclick="where(0)"><span class="ic">🎼</span><b>Gdzie mieszka nuta?</b><small>nuta na pięciolinii</small></button>'+
- '<button class="tile" style="background:#caffbf" onclick="hear(0)"><span class="ic">👂</span><b>Usłysz nutę</b><small>która to nuta?</small></button>'+
+ '<button class="tile" style="background:#bde0fe" onclick="pickL(\'where\')"><span class="ic">🎼</span><b>Gdzie mieszka nuta?</b><small>nuta na pięciolinii</small></button>'+
+ '<button class="tile" style="background:#caffbf" onclick="pickL(\'hear\')"><span class="ic">👂</span><b>Usłysz nutę</b><small>która to nuta?</small></button>'+
  '<button class="tile" style="background:#ffc6ff" onclick="songs()"><span class="ic">🎵</span><b>Zagraj piosenkę</b><small>graj po kolorach</small></button></div>'+
  '<div class="row"><button class="btn'+(colors?" on":"")+'" onclick="colors=!colors;ls(\'bystrzaki-nuty-kolory\',colors?\'1\':\'0\');menu()">🎨 Kolorowe klawisze: '+(colors?"TAK":"NIE")+'</button></div>'+
  '<div class="parent">👨‍👩‍👧 <b>Dla rodzica:</b> Zacznijcie od „Pianinka” – dziecko dotyka klawiszy, słyszy dźwięk i nazwę nuty (do, re, mi, fa, sol, la, si). Każda nuta ma swój kolor, tak jak w kolorowych dzwonkach w przedszkolu. W „Gdzie mieszka nuta?” dziecko uczy się, gdzie nuta stoi na pięciolinii: nuta „do” ma własną kreseczkę pod pięciolinią, „mi” leży na pierwszej linii. Gdy kolory przestaną być potrzebne, wyłączcie je przyciskiem 🎨 – wtedy dziecko naprawdę czyta nuty. Włączcie dźwięk w telefonie.</div>'}
-function bar(t){return '<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>'+t+'</h2></div>'}
+function bar(t,bk){return '<div class="top"><button class="btn" onclick="'+(bk||'menu()')+'">⬅</button><h2>'+t+'</h2></div>'}
 function press(i){var k=document.getElementById("k"+i);if(k){k.classList.add("down");setTimeout(function(){k.classList.remove("down")},160)}tone(i);if(M==="free"){say(N[i].n);document.getElementById("nm").textContent=N[i].n;document.getElementById("nm").style.color=N[i].c;drawStaff([i])}else if(M&&G&&G.on)G.on(i)}
 function free(){M="free";app.innerHTML=bar("🎹 Pianinko")+'<div class="panel"><div id="nm" style="font:800 60px Baloo\\ 2;min-height:80px">🎵</div><div id="st"></div>'+piano()+'<p style="color:var(--muted)">Dotknij klawisza. Usłyszysz dźwięk i nazwę nuty.</p></div>';drawStaff([]);say("Dotknij klawisza. Usłyszysz dźwięk i nazwę nuty.")}
 // pięciolinia: krok 0=do(C4) ... 7=do(C5)
@@ -92,6 +93,7 @@ function drawStaff(notes,hl){var el=document.getElementById("st");if(!el)return;
   if(st===7)s+='';s+='<ellipse cx="'+x+'" cy="'+y+'" rx="15" ry="11" transform="rotate(-20 '+x+' '+y+')" fill="'+c+'" stroke="#2b2d42" stroke-width="2"/><line x1="'+(x+14)+'" x2="'+(x+14)+'" y1="'+y+'" y2="'+(y-60)+'" stroke="#2b2d42" stroke-width="2.5"/>'});
  el.innerHTML=s+'</svg>'}
 function quizStart(mode,title,lv){M=mode;var pool=lv===0?[0,2,4]:lv===1?[0,1,2,3,4]:[0,1,2,3,4,5,6,7];G={lv:lv,pool:pool,i:0,ok:0,N:10,title:title};qNext()}
+function pickL(m){var f=m==='where'?where:hear;if(!window.Bystrzaki||!Bystrzaki.levels)return f(0);Bystrzaki.levels({key:'nuty',title:m==='where'?'🎼 Gdzie mieszka nuta?':'👂 Usłysz nutę',items:[{n:'Łatwy',s:'3 nuty: do, mi, sol',v:0},{n:'Średni',s:'5 nut: do – sol',v:1},{n:'Trudny',s:'wszystkie nuty',v:2}],cb:function(v){f(v)}})}
 function where(lv){quizStart("where","🎼 Gdzie mieszka nuta?",lv)}
 function hear(lv){quizStart("hear","👂 Usłysz nutę",lv)}
 function lvRow(){return '<div class="row">'+["do mi sol","do – sol","wszystkie"].map(function(t,i){return '<button class="btn'+(G.lv===i?" on":"")+'" style="font-size:15px;padding:8px 12px" onclick="'+(M==="where"?"where":"hear")+'('+i+')">'+t+'</button>'}).join("")+'</div>'}
@@ -105,7 +107,7 @@ function qNext(){if(G.i>=G.N)return qEnd();var n;do{n=G.pool[Math.floor(Math.ran
 function qEnd(){var s=G.ok+G.lv;star(s);app.innerHTML=bar(G.title)+'<div class="panel"><div class="big">🏆</div><h2>'+G.ok+' / '+G.N+' za pierwszym razem</h2><p style="font-size:20px">+'+s+' ⭐</p><div class="row"><button class="btn main" onclick="'+(M==="where"?"where":"hear")+'('+G.lv+')">🔁 Jeszcze raz</button><button class="btn" onclick="menu()">🏠 Menu</button></div></div>';say(G.ok>=8?"Brawo! Świetnie znasz nuty!":"Dobra robota! Ćwiczymy dalej!")}
 function songs(){M="songs";app.innerHTML=bar("🎵 Zagraj piosenkę")+'<div class="tiles">'+SONGS.map(function(s,i){return '<button class="tile" style="background:#fff" onclick="song('+i+')"><span class="ic">'+s.ic+'</span><b>'+s.n+'</b><small>'+s.s.length+' nut</small></button>'}).join("")+'</div>';say("Wybierz piosenkę. Graj klawisz, który świeci.")}
 function song(k){M="song";var S=SONGS[k];G={k:k,i:0,err:0};
- app.innerHTML=bar("🎵 "+S.n)+'<div class="panel"><div class="seq" id="seq">'+S.s.map(function(x,i){return '<span id="q'+i+'" style="background:'+N[x].c+'">'+N[x].n+'</span>'}).join("")+'</div>'+piano()+'<div class="fb" id="fb">Graj klawisz, który świeci ✨</div><div class="row"><button class="btn" onclick="demo()">▶ Posłuchaj całej</button><button class="btn" onclick="song(G.k)">🔁 Od początku</button></div></div>';
+ app.innerHTML=bar("🎵 "+S.n,"songs()")+'<div class="panel"><div class="seq" id="seq">'+S.s.map(function(x,i){return '<span id="q'+i+'" style="background:'+N[x].c+'">'+N[x].n+'</span>'}).join("")+'</div>'+piano()+'<div class="fb" id="fb">Graj klawisz, który świeci ✨</div><div class="row"><button class="btn" onclick="demo()">▶ Posłuchaj całej</button><button class="btn" onclick="song(G.k)">🔁 Od początku</button></div></div>';
  mark();say("Graj klawisz, który świeci.");
  G.on=function(i){var want=S.s[G.i];if(i===want){document.getElementById("q"+G.i).className="done";G.i++;if(G.i>=S.s.length){G.on=null;var st=G.err<=2?3:2;star(st);document.getElementById("fb").className="fb ok";document.getElementById("fb").textContent="🏆 Brawo! Zagrałeś całą piosenkę! +"+st+" ⭐";say("Brawo! Zagrałeś całą piosenkę!");document.querySelectorAll(".key").forEach(function(x){x.classList.remove("glow")});return}mark()}else{G.err++}}}
 function mark(){var S=SONGS[G.k];document.querySelectorAll(".key").forEach(function(x){x.classList.remove("glow")});var q=document.getElementById("q"+G.i);if(q)q.className="now";var k=document.getElementById("k"+S.s[G.i]);if(k)k.classList.add("glow")}

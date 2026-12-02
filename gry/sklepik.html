@@ -80,7 +80,8 @@ var LV=+ls("bystrzaki-sklepik-lv")||0;
 function money(v,click){var cls=v>=10?"note n"+v:"coin c"+v;return '<button class="'+cls+'"'+(click?' onclick="'+click+'"':'')+'>'+v+(v>=10?" zł":"<small style=\"font-size:11px;display:block;margin-top:-6px\">zł</small>")+'</button>'}
 var app=document.getElementById("app"),G={};
 function lvBar(){return '<div class="lv">'+LEVELS.map(function(l,i){return '<button class="'+(i===LV?"on":"")+'" onclick="LV='+i+';ls(\'bystrzaki-sklepik-lv\','+i+');menu()">'+l.n+'</button>'}).join("")+'</div>'}
-function menu(){try{speechSynthesis.cancel()}catch(e){}
+function wrapLv(){if(!window.Bystrzaki||!Bystrzaki.levels)return;document.querySelectorAll("#app .tile[onclick]").forEach(function(t){var f=t.getAttribute("onclick");if(/parent|rodzic/i.test(f))return;t.removeAttribute("onclick");t.onclick=function(){Bystrzaki.levels({key:"sklepik",title:((t.querySelector(".ic")||{}).textContent||"")+" "+((t.querySelector("b")||{}).textContent||""),items:LEVELS.map(function(l,i){return {n:l.n,s:"",v:i}}),cb:function(v){LV=v;ls("bystrzaki-sklepik-lv",v);(new Function(f))()}})}})}
+function menu(){setTimeout(wrapLv,0);try{speechSynthesis.cancel()}catch(e){}
  app.innerHTML='<p class="hello">Witaj w Sklepiku Cioci Mądrali! Płać, wydawaj resztę i rób zakupy. 🛍️</p>'+lvBar()+
  '<div class="menu"><button class="tile" style="background:#ffd166" onclick="pay()"><span class="ic">🪙</span><b>Zapłać</b><small>Odlicz dokładnie tyle, ile kosztuje</small></button>'+
  '<button class="tile" style="background:#bde0fe" onclick="change()"><span class="ic">💱</span><b>Ile reszty?</b><small>Zapłaciłem więcej, ile dostanę?</small></button>'+

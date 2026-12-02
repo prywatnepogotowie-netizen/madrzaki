@@ -75,12 +75,14 @@ function menu(){try{speechSynthesis.cancel()}catch(e){}
  for(var k in MODES){var m=MODES[k];h+='<button class="tile" style="background:'+m.c+'" onclick="start(\''+k+'\')"><span class="ic">'+m.ic+'</span><b>'+m.n+'</b></button>';}
  h+='</div><div class="parent">👨‍👩‍👧 <b>Dla rodzica:</b> mecz to 10 rzutów. Za trafienie są 2 punkty, a za mecz gwiazdki. Zacznijcie od „Dodawania do 10”. Na podwórku zagrajcie w mini-koszykówkę: za każdy celny rzut dziecko dodaje punkty na głos.</div>';
  app.innerHTML=h;}
-function start(k){G={m:MODES[k],k:k,shot:0,pts:0,hits:0};round();}
+var KLV=0;try{KLV=+localStorage.getItem("bystrzaki-kosz-lv")||0}catch(e){}
+function start(k,go){if(!go&&window.Bystrzaki&&Bystrzaki.levels){var m=MODES[k];Bystrzaki.levels({key:"kosz",title:m.ic+" "+m.n,items:[{n:"Łatwy",s:"2 piłki do wyboru",v:0},{n:"Średni",s:"3 piłki do wyboru",v:1},{n:"Trudny",s:"4 piłki, wyniki bardzo podobne",v:2}],cb:function(v){KLV=v;try{localStorage.setItem("bystrzaki-kosz-lv",v)}catch(e){}start(k,1)}});return}
+ G={m:MODES[k],k:k,shot:0,pts:0,hits:0};round();}
 function round(){
  if(G.shot>=10){var s=Math.round(G.hits/2);star(s);
-  app.innerHTML='<div class="panel"><div style="font-size:90px">🏆</div><h2 style="font-size:34px;margin:6px 0">Koniec meczu!</h2><p style="font-size:22px">Trafienia: <b>'+G.hits+'/10</b> · Punkty: <b>'+G.pts+'</b></p><p style="font-size:20px">Zdobyte gwiazdki: ⭐ '+s+'</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn main" onclick="start(\''+G.k+'\')">🔁 Rewanż</button><button class="btn" onclick="menu()">Inne zadania</button></div></div>';
+  app.innerHTML='<div class="panel"><div style="font-size:90px">🏆</div><h2 style="font-size:34px;margin:6px 0">Koniec meczu!</h2><p style="font-size:22px">Trafienia: <b>'+G.hits+'/10</b> · Punkty: <b>'+G.pts+'</b></p><p style="font-size:20px">Zdobyte gwiazdki: ⭐ '+s+'</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn main" onclick="start(\''+G.k+'\',1)">🔁 Rewanż</button><button class="btn" onclick="menu()">Inne zadania</button></div></div>';
   say("Koniec meczu! Zdobyłeś "+G.pts+" punktów!");return;}
- var t=G.m.gen();G.t=t;var opts=[t.a];while(opts.length<3){var x=t.a+rnd(-3,3);if(x>=0&&x<=20&&opts.indexOf(x)<0)opts.push(x)}shuffle(opts);
+ var t=G.m.gen();G.t=t;var opts=[t.a],NB=KLV+2,SP=KLV===2?2:4,tr=0;while(opts.length<NB&&tr++<200){var x=t.a+rnd(-SP,SP);if(x>=0&&x<=100&&opts.indexOf(x)<0)opts.push(x)}shuffle(opts);
  app.innerHTML='<div class="score"><span>Rzut '+(G.shot+1)+' / 10</span><span class="pts">'+String(G.pts).padStart(2,"0")+'</span></div>'+
  '<div class="court" id="court"><div class="board"></div><div class="rim" id="rim"></div><div class="net" id="net"></div><div class="q">'+t.q+'</div>'+
  '<div class="balls">'+opts.map(function(o){return '<button class="ball" onclick="shoot(this,'+o+')"><span>'+o+'</span></button>'}).join("")+'</div></div><div class="fb" id="fb"></div>';

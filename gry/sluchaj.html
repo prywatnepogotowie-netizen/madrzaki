@@ -61,16 +61,18 @@ function say(t,q){try{if(!q)speechSynthesis.cancel();var u=new SpeechSynthesisUt
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function chooseLv(title,set,go){if(!window.Bystrzaki||!Bystrzaki.levels||typeof LV==="undefined")return go();Bystrzaki.levels({key:SK.replace(/-stars$/,""),title:title,items:LV.map(function(L,i){return {n:L.n,s:L.t||"",v:i}}),cb:function(v){set(v);go()}})}
 var PRAISE=["Brawo!","Super!","Świetnie!","Pięknie!","Doskonale!","Wspaniale!"];
 
-var LV=[{n:"Do 10",a:0,b:10},{n:"Do 20",a:0,b:20},{n:"Do 100",a:10,b:100},{n:"Do 1000",a:100,b:999}],lv=+ls("bystrzaki-sluchaj-lv")||0,M="pick",G=null;
+var LV=[{n:"Do 10",t:"łatwy",a:0,b:10},{n:"Do 20",t:"średni",a:0,b:20},{n:"Do 100",t:"trudny",a:10,b:100},{n:"Do 1000",t:"dla mistrzów",a:100,b:999}],lv=+ls("bystrzaki-sluchaj-lv")||0,M="pick",G=null;
 function menu(){try{speechSynthesis.cancel()}catch(e){}
  var h='<p class="hello">Posłuchaj liczby i pokaż, którą słyszysz! 👂</p><div class="row">'+LV.map(function(L,i){return '<button class="btn'+(i===lv?" on":"")+'" onclick="setLv('+i+')">'+L.n+'</button>'}).join("")+'</div>'+
  (ld()?'<div class="row"><button class="btn main" style="font-size:20px" onclick="resume()">▶ Kontynuuj – zadanie '+(ld().G.i+1)+' z 10</button></div>':'')+
- '<div class="tiles"><button class="tile" style="background:#ffd166" onclick="start(\'pick\')"><span class="ic">👆</span><b>Wskaż liczbę</b><small>słuchaj i dotknij</small></button>'+
- '<button class="tile" style="background:#9bf6ff" onclick="start(\'type\')"><span class="ic">⌨️</span><b>Wpisz liczbę</b><small>słuchaj i wybierz cyfry</small></button></div>'+
+ '<div class="tiles"><button class="tile" style="background:#ffd166" onclick="chooseLv(\'👆 Wskaż liczbę\',setLvQ,function(){start(\'pick\')})"><span class="ic">👆</span><b>Wskaż liczbę</b><small>słuchaj i dotknij</small></button>'+
+ '<button class="tile" style="background:#9bf6ff" onclick="chooseLv(\'⌨️ Wpisz liczbę\',setLvQ,function(){start(\'type\')})"><span class="ic">⌨️</span><b>Wpisz liczbę</b><small>słuchaj i wybierz cyfry</small></button></div>'+
  '<div class="parent">👨‍👩‍👧 <b>Dla rodzica:</b> Lektor mówi liczbę. W „Wskaż liczbę” dziecko wybiera ją spośród kilku kafelków. W „Wpisz liczbę” sam układa ją z cyfr – to dobre ćwiczenie, żeby zrozumieć, że „dwadzieścia trzy” to 2 i 3. Zacznijcie od poziomu „Do 10”. Przycisk 🔊 powtarza liczbę.</div>';
  app.innerHTML=h}
+function setLvQ(i){lv=i;ls("bystrzaki-sluchaj-lv",i)}
 function setLv(i){lv=i;ls("bystrzaki-sluchaj-lv",i);menu()}
 function near(n,L){var c={};c[n]=1;var out=[],t=0,cand=[n+1,n-1,n+10,n-10,n+2,n-2];
  if(n>=10){var s=String(n);if(s.length===2&&s[0]!==s[1])cand.unshift(+(s[1]+s[0]));if(s.length===3)cand.unshift(+(s[0]+s[2]+s[1]),+(s[1]+s[0]+s[2]))}

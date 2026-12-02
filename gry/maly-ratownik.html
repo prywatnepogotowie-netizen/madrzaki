@@ -188,13 +188,13 @@ const NUMS=[["Numer alarmowy do wszystkich służb","112"],["Pogotowie ratunkowe
 function sceneTasks(){
   let order=shuffle(SCENES),k=0;
   return ()=>{const [e,s,ok,bad,why]=order[k++%order.length];
-    const opts=shuffle([ok,...bad]).map(x=>({label:x,val:x}));
+    const opts=shuffle([ok,...bad.slice(0,MRLV?2:1)]).map(x=>({label:x,val:x}));
     return {html:`<div class="scene">${e}</div><div class="sit">${s}</div><p class="hint">Co zrobisz?</p>`,opts,ans:ok,cols:1,
       speak:s+" Co zrobisz?",after:`<div style="font-size:18px;font-weight:400;color:#14532d;margin-top:6px">${why}</div>`,afterSpeak:why,wait:5200};};
 }
 function numTask(){
   const [d,n]=pick(NUMS); const opts=["112","999","998","997","911"].filter(x=>x!==n);
-  return {html:`<div class="scene">☎️</div><div class="sit">${d}</div>`,opts:shuffle([n,...shuffle(opts).slice(0,2)]).map(x=>({label:x,val:x})),ans:n,cols:3,
+  return {html:`<div class="scene">☎️</div><div class="sit">${d}</div>`,opts:shuffle([n,...shuffle(opts).slice(0,MRLV?3:1)]).map(x=>({label:x,val:x})),ans:n,cols:3,
     speak:d+". Jaki to numer?",after:"",afterSpeak:n.split("").join(" "),
     hint:"112 działa zawsze, z każdego telefonu"};
 }
@@ -209,7 +209,7 @@ const STEPS=[
 ];
 function stepTasks(){let k=0;return ()=>{const [e,s,ok,bad]=STEPS[k++];
   return {html:`<div class="scene">${e}</div><p class="hint">Krok ${k} z ${STEPS.length}</p><div class="sit">${s}</div>`,
-    opts:shuffle([ok,...bad]).map(x=>({label:x,val:x})),ans:ok,cols:1,speak:s,after:"",afterSpeak:"",wait:2600};}}
+    opts:shuffle([ok,...bad.slice(0,MRLV?2:1)]).map(x=>({label:x,val:x})),ans:ok,cols:1,speak:s,after:"",afterSpeak:"",wait:2600};}}
 // symulacja telefonu
 function getMe(){return {name:store("name")||"",addr:store("addr")||"",city:store("city")||""}}
 function phone(){
@@ -244,7 +244,7 @@ function dispatcher(){
     if(k>=Q.length){app.innerHTML=bar("📱 Rozmowa z 112")+`<div class="panel"><div class="big-emoji">🚑🏅</div><div class="sit">Świetnie! Ratownicy medyczni już jadą.</div>
       <p>Pamiętaj: mów spokojnie, podaj adres, odpowiadaj na pytania i nie rozłączaj się.</p><button class="btn" id="ag">🔁 Jeszcze raz</button><button class="btn y" id="mn">🏠 Menu</button></div>`;
       bindBar();$("#ag").onclick=phone;$("#mn").onclick=menu;say("Świetnie! Ratownicy medyczni już jadą.");cheer();return;}
-    const q=Q[k]; const opts=shuffle([q.ok,...q.bad]);
+    const q=Q[k]; const opts=shuffle([q.ok,...q.bad.slice(0,MRLV?2:1)]);
     app.innerHTML=bar("📱 Rozmowa z 112",true)+`<div class="panel"><div class="scene">👩‍💼🎧</div><div class="disp"><b>Dyspozytor:</b> ${q.d}</div>
       <p class="hint">Co odpowiesz?</p><div class="opts c1">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")}</div><div class="msg" id="msg"></div></div>`;
     addSpk(opts); const sq=()=>{say(q.d);readOpts(opts)}; bindBar(sq); sq();
@@ -268,12 +268,14 @@ function myData(){
   $("#sv").onclick=()=>{store("name",$("#fn").value.trim());store("addr",$("#fa").value.trim());store("city",$("#fc").value.trim());$("#msg").className="msg ok";$("#msg").textContent="Zapisane ✔"};
   $("#hear").onclick=speakMe;
 }
+let MRLV=+(store("lv")||0);
+function withLv(name,go){return ()=>{if(!window.Bystrzaki||!Bystrzaki.levels)return go();Bystrzaki.levels({key:"ratownik",title:name,items:[{n:"Łatwy",s:"2 odpowiedzi do wyboru",v:0},{n:"Trudny",s:"3 odpowiedzi do wyboru",v:1}],cb:v=>{MRLV=v;store("lv",v);go()}})}}
 function menu(){
   menuOf("Cześć! Zostań małym ratownikiem 🚑",[
-    {ic:"📱",name:"Zadzwoń pod 112",sub:"rozmowa z dyspozytorem",bg:"var(--c4)",go:phone},
-    {ic:"🧸",name:"Pomóż misiowi",sub:"krok po kroku",bg:"var(--c1)",go:()=>game("🧸 Pomóż misiowi",stepTasks(),STEPS.length)},
-    {ic:"🤔",name:"Co zrobisz?",sub:"scenki",bg:"var(--c2)",go:()=>game("🤔 Co zrobisz?",sceneTasks(),10)},
-    {ic:"☎️",name:"Numery alarmowe",sub:"112, 999, 998, 997",bg:"var(--c3)",go:()=>game("☎️ Numery alarmowe",numTask,8)},
+    {ic:"📱",name:"Zadzwoń pod 112",sub:"rozmowa z dyspozytorem",bg:"var(--c4)",go:withLv("📱 Zadzwoń pod 112",phone)},
+    {ic:"🧸",name:"Pomóż misiowi",sub:"krok po kroku",bg:"var(--c1)",go:withLv("🧸 Pomóż misiowi",()=>game("🧸 Pomóż misiowi",stepTasks(),STEPS.length))},
+    {ic:"🤔",name:"Co zrobisz?",sub:"scenki",bg:"var(--c2)",go:withLv("🤔 Co zrobisz?",()=>game("🤔 Co zrobisz?",sceneTasks(),10))},
+    {ic:"☎️",name:"Numery alarmowe",sub:"112, 999, 998, 997",bg:"var(--c3)",go:withLv("☎️ Numery alarmowe",()=>game("☎️ Numery alarmowe",numTask,8))},
     {ic:"🏠",name:"Mój adres",sub:"naucz się na pamięć",bg:"var(--c6)",go:myData},
     {ic:"👨‍👩‍👦",name:"Dla rodzica",sub:"jak ćwiczyć",bg:"#fff",go:parents}
   ]);
