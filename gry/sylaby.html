@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<script src="../profil.js"></script>
+<script src="../premium.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Sylaby na odwrót – karta pracy i gra dla dzieci – Bystrzaki</title>
+<meta name="description" content="Obrazek i poprzestawiane sylaby: dziecko pisze słowo na kartce, czyta je i zaznacza w grze. Gotowa karta pracy do druku.">
+<link rel="canonical" href="https://bystrzaki.online/gry/sylaby.html">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../ikona.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2d42;--muted:#6b7090;--g:#06d6a0;--y:#ffd166;--r:#ef476f;--b:#4cc9f0;--v:#b197fc;--bg:#fff9db}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Andika",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:"Baloo 2","Andika",sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.07);position:sticky;top:0;z-index:5}
+header h1{font-size:22px;margin:0;flex:1;cursor:pointer}
+.stars{font-weight:800;font-size:18px}
+main{max-width:760px;margin:0 auto;padding:16px 14px 110px}
+.hello{text-align:center;font-size:19px;margin:6px 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.tile{border:none;border-radius:24px;padding:18px 10px;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.13);text-align:center}
+.tile .ic{font-size:48px;display:block}.tile b{display:block;font:800 21px "Baloo 2"}.tile small{font-size:14px;color:#3d405b}
+.btn{border:none;border-radius:16px;padding:12px 18px;font:800 18px "Baloo 2";cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.btn.on{background:var(--y)}.btn.main{background:var(--g)}.btn:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.top h2{margin:0;flex:1;font-size:23px}
+.panel{background:#fff;border-radius:26px;padding:18px 14px;box-shadow:0 6px 0 rgba(0,0,0,.08);text-align:center}
+.prog{height:12px;background:#e9ecef;border-radius:8px;overflow:hidden;margin:0 0 12px}.prog i{display:block;height:100%;background:var(--g);transition:width .3s}
+.fb{text-align:center;font:800 22px "Baloo 2";min-height:34px;margin:10px 0}
+.fb.ok{color:#118a5c}.fb.no{color:#c9184a}
+.big{font-size:70px;line-height:1.1}
+.hear{border:none;background:var(--b);color:#fff;border-radius:50%;width:110px;height:110px;font-size:52px;cursor:pointer;box-shadow:0 6px 0 #2a9bc0}
+.parent{background:#fff;border-radius:20px;padding:14px 16px;margin-top:20px;color:#444;line-height:1.5;font-size:15px}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.wrong{animation:shake .35s}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+.good{animation:pop .4s;background:var(--g)!important;color:#fff!important}
+.pic{font-size:90px;line-height:1.1;cursor:pointer}
+.mix{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.sy{border:none;border-radius:16px;background:var(--y);font:800 34px "Baloo 2";padding:10px 18px;cursor:pointer;box-shadow:0 4px 0 #d7a300;color:var(--ink)}
+.sy.used{opacity:.25;pointer-events:none}
+.ans{display:flex;justify-content:center;gap:4px;min-height:66px;margin:8px 0;flex-wrap:wrap}
+.ans span{font:800 38px "Baloo 2";background:#d3f9d8;border-radius:12px;padding:6px 12px}
+.steps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px;font-size:15px}
+.steps span{background:#f1f3f5;border-radius:999px;padding:5px 11px}.steps span.on{background:var(--b);color:#fff;font-weight:700}
+#sheet{display:none}
+@media print{header,#app,#bzbar,#home,#bzp,#bzg,#bzgl,.no-print{display:none!important}body{background:#fff}#sheet{display:block}
+ #sheet h1{font:800 26px "Baloo 2";margin:0 0 4px}#sheet p{margin:0 0 10px;font-size:13px}
+ .wr{display:grid;grid-template-columns:64px 1.3fr 1.4fr 80px;align-items:center;gap:10px;border-bottom:1px solid #ccc;padding:9px 0;page-break-inside:avoid}
+ .wr .e{font-size:44px;text-align:center}.wr .m{font:800 26px "Baloo 2";letter-spacing:2px;white-space:nowrap}.wr .l{border-bottom:2px dotted #333;height:38px}.wr .c{font-size:13px;text-align:center}.wr .c b{display:block;font-size:28px;line-height:1}}
+</style>
+</head>
+<body>
+<header><h1 onclick="menu()">🔄 Sylaby na odwrót</h1><span class="stars">⭐ <span id="stars">0</span></span></header>
+<main id="app"></main>
+<script>
+var app=document.getElementById("app");
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var SK="bystrzaki-sylaby-stars",stars=+ls(SK)||0;document.getElementById("stars").textContent=stars;
+function star(n){stars+=n;document.getElementById("stars").textContent=stars;ls(SK,stars)}
+function say(t,q){try{if(!q)speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t));u.lang="pl-PL";u.rate=0.95;speechSynthesis.speak(u)}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+var PRAISE=["Brawo!","Super!","Świetnie!","Pięknie!","Doskonale!","Wspaniale!"];
+
+var WL=[["LA-MA", "🦙", 1], ["KO-ZA", "🐐", 1], ["SO-WA", "🦉", 1], ["NO-GA", "🦵", 1], ["RY-BA", "🐟", 1], ["KU-RA", "🐔", 1], ["WO-DA", "💧", 1], ["LO-DY", "🍦", 1], ["BU-TY", "👟", 1], ["NU-TY", "🎵", 1], ["KA-WA", "☕", 1], ["AU-TO", "🚗", 1], ["O-KO", "👁️", 1], ["MO-RZE", "🌊", 1], ["DY-NIA", "🎃", 1], ["ŻA-BA", "🐸", 1], ["RĘ-KA", "✋", 1], ["BA-NAN", "🍌", 2], ["RO-WER", "🚲", 2], ["ZE-GAR", "⏰", 2], ["KRO-WA", "🐄", 2], ["PIŁ-KA", "⚽", 2], ["JAJ-KO", "🥚", 3], ["JABŁ-KO", "🍎", 3], ["GRUSZ-KA", "🍐", 3], ["KACZ-KA", "🦆", 3], ["ŚWI-NIA", "🐷", 3], ["MAR-CHEW", "🥕", 3], ["KSIĄŻ-KA", "📖", 3], ["SŁOŃ-CE", "☀️", 3], ["KSIĘ-ŻYC", "🌙", 3], ["GWIAZ-DA", "⭐", 3], ["CZAP-KA", "🧢", 3], ["SZA-CHY", "♟️", 3], ["RZE-KA", "🏞️", 3], ["PI-ŁA", "🪚", 1], ["WA-ZA", "🏺", 1], ["MA-PA", "🗺️", 1], ["LU-PA", "🔍", 1], ["FO-KA", "🦭", 1], ["BU-DA", "🛖", 1], ["ZĘ-BY", "🦷", 1], ["GO-RYL", "🦍", 2], ["PU-MA", "🐆", 1], ["RA-KIE-TA", "🚀", 1], ["KA-NA-PA", "🛋️", 1], ["MO-TY-LE", "🦋", 1], ["LA-WA", "🌋", 1], ["PA-PU-GA", "🦜", 1], ["LO-KO-MO-TY-WA", "🚂", 1], ["KO-RO-NA", "👑", 1], ["SA-ŁA-TA", "🥬", 1], ["BA-LO-NY", "🎈", 1], ["GI-TA-RA", "🎸", 1], ["CE-BU-LA", "🧅", 1], ["KI-WI", "🥝", 1], ["SA-MO-LOT", "✈️", 2], ["PO-MI-DOR", "🍅", 2], ["ZA-MEK", "🏰", 2], ["BĘ-BEN", "🥁", 2], ["TRĄB-KA", "🎺", 2], ["PA-JĄK", "🕷️", 2], ["KAN-GUR", "🦘", 2], ["AR-BUZ", "🍉", 2], ["MAN-GO", "🥭", 2], ["TY-GRYS", "🐯", 2], ["ZE-BRA", "🦓", 2], ["PIN-GWIN", "🐧", 2], ["KRÓ-LIK", "🐰", 2], ["NA-MIOT", "⛺", 2], ["PA-RA-SOL", "☂️", 2], ["MU-CHA", "🪰", 3], ["NIEDŹ-WIEDŹ", "🐻", 3], ["NO-ŻYCZ-KI", "✂️", 3], ["SZCZOT-KA", "🪥", 3], ["CZE-KO-LA-DA", "🍫", 3], ["SZA-LIK", "🧣", 3], ["RĘ-KA-WICZ-KI", "🧤", 3], ["DRZE-WO", "🌳", 3], ["CHO-IN-KA", "🎄", 3], ["ŻY-RA-FA", "🦒", 3], ["CZE-REŚ-NIE", "🍒", 3], ["PSZCZO-ŁA", "🐝", 3], ["ŚLI-MAK", "🐌", 3], ["CHMU-RA", "☁️", 3], ["SZKO-ŁA", "🏫", 3]];
+var LV=[{n:"2 sylaby",f:function(w){return w[0].split("-").length===2}},{n:"3 sylaby",f:function(w){return w[0].split("-").length===3}},{n:"Mieszanka",f:function(w){return true}}],lv=+ls("bystrzaki-sylaby-lv")||0,G=null;
+function mix(syl){if(syl.length===2)return [syl[1],syl[0]];var m;do{m=shuffle(syl)}while(m.join("")===syl.join(""));return m}
+function menu(){try{speechSynthesis.cancel()}catch(e){}
+ app.innerHTML='<p class="hello">Sylaby się poprzestawiały! Napisz słowo dobrze na kartce, przeczytaj je i zaznacz w grze. 🔄✏️</p><div class="row">'+LV.map(function(L,i){return '<button class="btn'+(i===lv?" on":"")+'" onclick="setLv('+i+')">'+L.n+'</button>'}).join("")+'</div>'+
+ '<div class="tiles"><button class="tile" style="background:#ffd166" onclick="start()"><span class="ic">🔄</span><b>Graj</b><small>kartka + gra</small></button>'+
+ '<button class="tile" style="background:#caffbf" onclick="printSheet()"><span class="ic">🖨️</span><b>Drukuj kartę</b><small>10 słów na kartce A4</small></button></div>'+
+ '<div class="parent">👨‍👩‍👧 <b>Jak się bawić:</b><br>1️⃣ Dziecko widzi obrazek i poprzestawiane sylaby, np. <b>TA-KO</b> zamiast <b>KO-TA</b>.<br>2️⃣ Pisze słowo prawidłowo na kartce.<br>3️⃣ Czyta je głośno.<br>4️⃣ Zaznacza w grze sylaby w dobrej kolejności. Gra czyta słowo i sprawdza.<br>Możecie też wydrukować gotową kartę pracy (przycisk 🖨️) – są na niej obrazki, poprzestawiane sylaby i linia do pisania. Na dole karty są odpowiedzi do sprawdzenia przez rodzica. Ćwiczenie uczy składania sylab, pisania i czytania ze zrozumieniem.</div>'}
+function setLv(i){lv=i;ls("bystrzaki-sylaby-lv",i);menu()}
+function pool(){return shuffle(WL.filter(LV[lv].f)).slice(0,8)}
+function start(){G={list:pool(),i:0,ok:0};next()}
+function next(){if(G.i>=G.list.length)return end();var w=G.list[G.i],syl=w[0].split("-");G.syl=syl;G.mix=mix(syl);G.pos=0;G.err=0;G.step=1;draw();say("Sylaby się poprzestawiały. Napisz słowo dobrze na kartce.")}
+function draw(){var w=G.list[G.i];
+ var h='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>🔄 Słowo '+(G.i+1)+' / '+G.list.length+'</h2></div><div class="prog"><i style="width:'+(G.i/G.list.length*100)+'%"></i></div>'+
+ '<div class="steps"><span class="'+(G.step===1?"on":"")+'">1. ✏️ Napisz na kartce</span><span class="'+(G.step===2?"on":"")+'">2. 👄 Przeczytaj</span><span class="'+(G.step===3?"on":"")+'">3. 👆 Zaznacz</span></div>'+
+ '<div class="panel"><div class="pic">'+w[1]+'</div><div class="mix" style="opacity:.9">'+G.mix.map(function(s){return '<span style="font:800 40px Baloo\\ 2;background:#ffe3e3;border-radius:14px;padding:6px 14px">'+s+'</span>'}).join('<span style="font:800 40px Baloo\\ 2">-</span>')+'</div>';
+ if(G.step===1)h+='<p style="font-size:19px">Weź kartkę i napisz to słowo <b>w dobrej kolejności</b>.</p><button class="btn main" onclick="G.step=2;draw();say(\'Teraz przeczytaj głośno słowo, które napisałeś.\')">✅ Napisałem</button>';
+ else if(G.step===2)h+='<p style="font-size:19px">Przeczytaj głośno słowo z kartki 👄</p><button class="btn main" onclick="G.step=3;draw();say(\'Teraz dotknij sylab po kolei, tak jak napisałeś.\')">✅ Przeczytałem</button>';
+ else{h+='<p style="font-size:19px">Dotknij sylab po kolei – tak jak napisałeś:</p><div class="ans" id="ans">'+G.syl.slice(0,G.pos).map(function(s){return '<span>'+s+'</span>'}).join("")+'</div><div class="mix">'+G.mix.map(function(s,i){return '<button class="sy'+(G.used&&G.used[i]?" used":"")+'" onclick="tapS('+i+')">'+s+'</button>'}).join("")+'</div>'}
+ h+='<div class="fb" id="fb"></div></div>';app.innerHTML=h;if(G.step===3&&!G.used)G.used=G.mix.map(function(){return 0})}
+function tapS(i){var s=G.mix[i];if(s===G.syl[G.pos]&&!G.used[i]){G.used[i]=1;G.pos++;say(s.toLowerCase());if(G.pos>=G.syl.length){draw();win();return}draw()}
+ else{G.err++;var f=document.getElementById("fb");f.className="fb no";f.textContent="Spróbuj innej sylaby 🙂";say("Spróbuj jeszcze raz.")}}
+function win(){var w=G.list[G.i][0].replace(/-/g,""),p=pick(PRAISE),f=document.getElementById("fb");if(!G.err)G.ok++;f.className="fb ok";f.innerHTML="⭐ "+p+" "+w+"<br><small style='font:400 16px Andika;color:#495057'>Sprawdź na kartce – czy napisałeś tak samo? ✏️</small>";say(p);say(w.toLowerCase(),true);G.used=null;G.i++;
+ var b=document.createElement("div");b.className="row";b.innerHTML='<button class="btn main" onclick="next()">▶ Dalej</button>';f.after(b)}
+function end(){var s=G.ok+lv+1;star(s);app.innerHTML='<div class="panel"><div class="big">🏆</div><h2>'+G.ok+' / '+G.list.length+' bez pomyłki</h2><p style="font-size:20px">+'+s+' ⭐</p><div class="row"><button class="btn main" onclick="start()">🔁 Jeszcze raz</button><button class="btn" onclick="printSheet()">🖨️ Drukuj kartę</button><button class="btn" onclick="menu()">🏠 Menu</button></div></div>';say(G.ok>=6?"Brawo! Świetnie układasz słowa!":"Dobra robota! Ćwiczymy dalej!")}
+function printSheet(){var L=shuffle(WL.filter(LV[lv].f)).slice(0,10),el=document.getElementById("sheet");
+ el.innerHTML='<h1>🔄 Sylaby na odwrót – karta pracy</h1><p>Imię: ............................................ &nbsp; Data: .................. &nbsp; Popatrz na obrazek. Sylaby się poprzestawiały. Napisz słowo dobrze, przeczytaj je i postaw ✔ w kratce.</p>'+
+ L.map(function(w){return '<div class="wr"><div class="e">'+w[1]+'</div><div class="m">'+mix(w[0].split("-")).join(" - ")+'</div><div class="l"></div><div class="c">przeczytane<b>☐</b></div></div>'}).join("")+
+ '<p style="margin-top:14px;font-size:11px;color:#666">Odpowiedzi dla rodzica: '+L.map(function(w){return w[0].replace(/-/g,"").toLowerCase()}).join(", ")+' · bystrzaki.online</p>';
+ setTimeout(function(){window.print()},150)}
+var sh=document.createElement("div");sh.id="sheet";document.body.appendChild(sh);
+menu();
+</script>
+<script src="../glos.js"></script>
+</body>
+</html>

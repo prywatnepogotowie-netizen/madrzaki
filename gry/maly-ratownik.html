@@ -74,7 +74,8 @@ button{font-family:inherit}
 .tip h3{margin:0 0 6px;font-size:18px}.tip ul{margin:6px 0 0;padding-left:20px}
 .burst{position:fixed;pointer-events:none;font-size:32px;z-index:20;animation:fly 1s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
-.opts.c1 .opt{font-size:21px;text-align:left;padding:14px 16px}
+.opts.c1 .opt{font-size:21px;text-align:left;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.osp{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
 .scene{font-size:72px;line-height:1.1}
 .sit{font-size:22px;font-weight:700;margin:6px 0 12px}
 .why{background:#ecfdf5;border-radius:16px;padding:10px 12px;font-size:17px;margin-top:10px;text-align:left;display:none}
@@ -119,6 +120,9 @@ function cheer(x,y,add=true){
 function bar(title,speak){return `<div class="bar"><button class="back" id="bk">⬅</button><h2>${title}</h2>${speak?'<button class="spk" id="sp">🔊</button>':""}</div>`}
 function bindBar(onSpeak){$("#bk").onclick=menu; if(onSpeak&&$("#sp"))$("#sp").onclick=onSpeak;}
 // silnik quizu: task = {html, opts:[{label,val}], ans, speak, speakLang, after, afterSpeak, hint, cols, onShow}
+// czytanie odpowiedzi dla dzieci, które nie czytają
+function addSpk(texts){app.querySelectorAll('.opt').forEach((b,i)=>{const s=document.createElement('span');s.className='osp';s.textContent='🔊';s.onclick=e=>{e.stopPropagation();say(texts[i])};b.prepend(s)})}
+function readOpts(texts){texts.forEach(t=>say(t,'pl',0.95,true))}
 function game(title,makeTask,ROUND=10){
   let n=0,score=0;
   const next=()=>{
@@ -128,7 +132,8 @@ function game(title,makeTask,ROUND=10){
       <div class="panel">${t.html}
       <div class="opts ${t.cols?"c"+t.cols:""}">${t.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o.label}</button>`).join("")}</div>
       <div class="msg" id="msg"></div></div>`;
-    const sp=()=>say(t.speak,t.speakLang||"pl",t.rate||0.85);
+    const txt1=t.cols===1;if(txt1)addSpk(t.opts.map(o=>o.label));
+    const sp=()=>{say(t.speak,t.speakLang||"pl",t.rate||0.85);if(txt1)readOpts(t.opts.map(o=>o.label))};
     bindBar(sp); if(t.speak) sp(); if(t.onShow) t.onShow();
     app.querySelectorAll(".opt").forEach(b=>b.onclick=e=>{
       const o=t.opts[+b.dataset.i];
@@ -164,7 +169,7 @@ $("#home").onclick=()=>menu();
 // sytuacje: [emoji, sytuacja, poprawna, [złe...], wyjaśnienie]
 const SCENES=[
  ["👵💤","Babcia leży na podłodze i nie odpowiada.","Wołam dorosłego i dzwonimy pod 112",["Idę dalej się bawić","Daję jej cukierka"],"Gdy ktoś nie odpowiada, od razu wołamy pomoc i dzwonimy pod 112."],
- ["🚗🧍","Ktoś leży na ulicy, a obok jeżdżą samochody.","Najpierw patrzę, czy jest bezpiecznie, i wołam dorosłego",["Biegnę od razu na jezdnię","Uciekam do domu i nic nie mówię"],"Ratownik najpierw dba o siebie. Na ulicę wchodzi tylko dorosły, gdy jest bezpiecznie."],
+ ["🚗🧍","Ktoś leży na ulicy, a obok jeżdżą samochody.","Najpierw patrzę, czy jest bezpiecznie, i wołam dorosłego",["Biegnę od razu na jezdnię","Uciekam do domu i nic nie mówię"],"Ratownik medyczny najpierw dba o siebie. Na ulicę wchodzi tylko dorosły, gdy jest bezpiecznie."],
  ["👂😮‍💨","Jak sprawdzić, czy ktoś oddycha?","Pochylam się: patrzę na klatkę piersiową, słucham i czuję oddech na policzku",["Szczypię go mocno w nos","Dmucham mu w ucho"],"Patrz, słuchaj i czuj – przez 10 sekund."],
  ["😴","Kolega oddycha, ale nie da się go obudzić.","Dorosły układa go na boku i dzwoni pod 112",["Zostawiamy go na plecach i idziemy","Dajemy mu się napić wody"],"Na boku język nie zatka mu gardła, a wymioty wypłyną. Taka pozycja nazywa się pozycją boczną."],
  ["☕🖐️","Oblałeś rękę gorącą herbatą.","Polewam chłodną wodą z kranu przez długi czas i wołam dorosłego",["Smaruję masłem","Przykładam kostkę lodu"],"Chłodna (nie lodowata) woda przez około 20 minut. Masło i lód szkodzą."],
@@ -177,7 +182,7 @@ const SCENES=[
  ["🐝","Użądliła cię osa w rękę.","Mówię dorosłemu i przykładamy coś chłodnego",["Drapię mocno","Nic nikomu nie mówię"],"Chłodny okład zmniejsza ból. Gdy puchnie twarz albo trudno oddychać – od razu 112."],
  ["🐕","Na podwórku jest obcy pies bez pana.","Nie podchodzę i nie dotykam go",["Głaszczę go","Uciekam z krzykiem i machaniem rękami"],"Obcego psa nie dotykamy. Stój spokojnie albo powoli odejdź i zawołaj dorosłego."],
  ["📞😜","Czy można zadzwonić pod 112 dla żartu?","Nie, bo wtedy ktoś, kto naprawdę potrzebuje pomocy, musi czekać",["Tak, to fajna zabawa","Tak, jeśli się nudzę"],"Dyspozytor 112 pomaga ludziom w niebezpieczeństwie. Dzwonimy tylko naprawdę."],
- ["⚡","Z gniazdka wystaje kabel, a obok leży ktoś nieprzytomny.","Nie dotykam go i wołam dorosłego",["Ciągnę go za rękę","Dotykam kabla"],"Prąd może porazić też ratownika. Dorosły najpierw wyłącza prąd."]
+ ["⚡","Z gniazdka wystaje kabel, a obok leży ktoś nieprzytomny.","Nie dotykam go i wołam dorosłego",["Ciągnę go za rękę","Dotykam kabla"],"Prąd może porazić też ratownika medycznego. Dorosły najpierw wyłącza prąd."]
 ];
 const NUMS=[["Numer alarmowy do wszystkich służb","112"],["Pogotowie ratunkowe 🚑","999"],["Straż pożarna 🚒","998"],["Policja 🚓","997"]];
 function sceneTasks(){
@@ -232,17 +237,17 @@ function dispatcher(){
    {d:"Jak masz na imię?",ok:me.name?`Mam na imię ${me.name}`:"Mówię swoje imię i nazwisko",bad:["Nie powiem","Batman"]},
    {d:"Czy mama oddycha? Pochyl się, patrz na klatkę piersiową, słuchaj i poczuj oddech.",ok:"Tak, oddycha",bad:["Nie wiem, nie sprawdzałem","Mama śpi, więc nic nie robię"]},
    {d:"Dobrze. Karetka już jedzie. Czy jest ktoś dorosły obok?",ok:"Nie, jestem sam z mamą",bad:["Rozłączam się","Idę do kolegi"]},
-   {d:"Zostań przy mamie i nie rozłączaj się. Otwórz drzwi, gdy przyjadą ratownicy.",ok:"Dobrze, czekam przy telefonie",bad:["Rozłączam się i idę oglądać bajki","Zamykam drzwi na klucz"]}
+   {d:"Zostań przy mamie i nie rozłączaj się. Otwórz drzwi, gdy przyjadą ratownicy medyczni.",ok:"Dobrze, czekam przy telefonie",bad:["Rozłączam się i idę oglądać bajki","Zamykam drzwi na klucz"]}
   ];
   let k=0;
   const ask=()=>{
-    if(k>=Q.length){app.innerHTML=bar("📱 Rozmowa z 112")+`<div class="panel"><div class="big-emoji">🚑🏅</div><div class="sit">Świetnie! Ratownicy już jadą.</div>
+    if(k>=Q.length){app.innerHTML=bar("📱 Rozmowa z 112")+`<div class="panel"><div class="big-emoji">🚑🏅</div><div class="sit">Świetnie! Ratownicy medyczni już jadą.</div>
       <p>Pamiętaj: mów spokojnie, podaj adres, odpowiadaj na pytania i nie rozłączaj się.</p><button class="btn" id="ag">🔁 Jeszcze raz</button><button class="btn y" id="mn">🏠 Menu</button></div>`;
-      bindBar();$("#ag").onclick=phone;$("#mn").onclick=menu;say("Świetnie! Ratownicy już jadą.");cheer();return;}
+      bindBar();$("#ag").onclick=phone;$("#mn").onclick=menu;say("Świetnie! Ratownicy medyczni już jadą.");cheer();return;}
     const q=Q[k]; const opts=shuffle([q.ok,...q.bad]);
     app.innerHTML=bar("📱 Rozmowa z 112",true)+`<div class="panel"><div class="scene">👩‍💼🎧</div><div class="disp"><b>Dyspozytor:</b> ${q.d}</div>
       <p class="hint">Co odpowiesz?</p><div class="opts c1">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")}</div><div class="msg" id="msg"></div></div>`;
-    bindBar(()=>say(q.d)); say(q.d);
+    addSpk(opts); const sq=()=>{say(q.d);readOpts(opts)}; bindBar(sq); sq();
     app.querySelectorAll(".opt").forEach(b=>b.onclick=e=>{
       if(opts[+b.dataset.i]===q.ok){b.classList.add("good");cheer(e.clientX,e.clientY);k++;setTimeout(ask,1500)}
       else{b.classList.add("wrong");$("#msg").className="msg no";$("#msg").textContent="Pomyśl jeszcze raz 🙂";say("Pomyśl jeszcze raz")}

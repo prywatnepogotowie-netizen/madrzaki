@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<script src="../profil.js"></script>
+<script src="../premium.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Piszę słowa – nauka pisania dla dzieci z obrazkami – Bystrzaki</title>
+<meta name="description" content="Gra dla dzieci 5–8 lat: obrazek i lektor, a dziecko układa słowo z liter, szuka liter w alfabecie albo pisze palcem po śladzie.">
+<link rel="canonical" href="https://bystrzaki.online/gry/pisz.html">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../ikona.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2d42;--muted:#6b7090;--g:#06d6a0;--y:#ffd166;--r:#ef476f;--b:#4cc9f0;--v:#b197fc;--bg:#f3f0ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Andika",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:"Baloo 2","Andika",sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.07);position:sticky;top:0;z-index:5}
+header h1{font-size:22px;margin:0;flex:1;cursor:pointer}
+.stars{font-weight:800;font-size:18px}
+main{max-width:760px;margin:0 auto;padding:16px 14px 110px}
+.hello{text-align:center;font-size:19px;margin:6px 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.tile{border:none;border-radius:24px;padding:18px 10px;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.13);text-align:center}
+.tile .ic{font-size:48px;display:block}.tile b{display:block;font:800 21px "Baloo 2"}.tile small{font-size:14px;color:#3d405b}
+.btn{border:none;border-radius:16px;padding:12px 18px;font:800 18px "Baloo 2";cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.btn.on{background:var(--y)}.btn.main{background:var(--g)}.btn:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.top h2{margin:0;flex:1;font-size:23px}
+.panel{background:#fff;border-radius:26px;padding:18px 14px;box-shadow:0 6px 0 rgba(0,0,0,.08);text-align:center}
+.prog{height:12px;background:#e9ecef;border-radius:8px;overflow:hidden;margin:0 0 12px}.prog i{display:block;height:100%;background:var(--g);transition:width .3s}
+.fb{text-align:center;font:800 22px "Baloo 2";min-height:34px;margin:10px 0}
+.fb.ok{color:#118a5c}.fb.no{color:#c9184a}
+.big{font-size:70px;line-height:1.1}
+.hear{border:none;background:var(--b);color:#fff;border-radius:50%;width:110px;height:110px;font-size:52px;cursor:pointer;box-shadow:0 6px 0 #2a9bc0}
+.parent{background:#fff;border-radius:20px;padding:14px 16px;margin-top:20px;color:#444;line-height:1.5;font-size:15px}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.wrong{animation:shake .35s}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+.good{animation:pop .4s;background:var(--g)!important;color:#fff!important}
+.pic{font-size:96px;line-height:1.1;cursor:pointer}
+.slots{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:14px 0}
+.slot{width:52px;height:64px;border-radius:14px;background:#f1f3f5;border:3px dashed #ced4da;font:800 38px "Baloo 2";display:flex;align-items:center;justify-content:center}
+.slot.f{background:#d3f9d8;border:3px solid #06d6a0}.slot.cur{border-color:#4cc9f0;background:#e7f8ff}
+.lets{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.let{border:none;border-radius:14px;background:var(--y);font:800 32px "Baloo 2";width:56px;height:60px;cursor:pointer;box-shadow:0 4px 0 #d7a300;color:var(--ink)}
+.let.used{visibility:hidden}
+.lets.abc .let{width:46px;height:52px;font-size:26px;background:#bde0fe;box-shadow:0 4px 0 #8ab6e0}
+.cv{width:100%;max-width:640px;aspect-ratio:2/1;background:#fff;border-radius:18px;box-shadow:inset 0 0 0 3px #e9ecef;touch-action:none;display:block;margin:10px auto}
+</style>
+</head>
+<body>
+<header><h1 onclick="menu()">✍️ Piszę słowa</h1><span class="stars">⭐ <span id="stars">0</span></span></header>
+<main id="app"></main>
+<script>
+var app=document.getElementById("app");
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var SK="bystrzaki-pisz-stars",stars=+ls(SK)||0;document.getElementById("stars").textContent=stars;
+function star(n){stars+=n;document.getElementById("stars").textContent=stars;ls(SK,stars)}
+function say(t,q){try{if(!q)speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t));u.lang="pl-PL";u.rate=0.95;speechSynthesis.speak(u)}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+var PRAISE=["Brawo!","Super!","Świetnie!","Pięknie!","Doskonale!","Wspaniale!"];
+
+var WL=[["MAMA","👩"],["TATA","👨"],["LAMA","🦙"],["KOZA","🐐"],["SOWA","🦉"],["NOGA","🦵"],["RYBA","🐟"],["KURA","🐔"],["WODA","💧"],["LODY","🍦"],["BUTY","👟"],["NUTY","🎵"],["KAWA","☕"],["AUTO","🚗"],["OKO","👁️"],["KOT","🐱"],["DOM","🏠"],["LIS","🦊"],["SER","🧀"],["SOK","🧃"],["NOS","👃"],["TORT","🎂"],["PIES","🐶"],["BANAN","🍌"],["ROWER","🚲"],["ZEGAR","⏰"],["MORZE","🌊"],["DYNIA","🎃"],["ŻABA","🐸"],["RĘKA","✋"],["MYSZ","🐭"],["MIŚ","🧸"],["SŁOŃ","🐘"],["KOŃ","🐴"],["PTAK","🐦"],["KROWA","🐄"],["PIŁKA","⚽"],["CHLEB","🍞"],["JAJKO","🥚"],["JABŁKO","🍎"],["GRUSZKA","🍐"],["KACZKA","🦆"],["ŚWINIA","🐷"],["MARCHEW","🥕"],["KSIĄŻKA","📖"],["SŁOŃCE","☀️"],["GWIAZDA","⭐"],["KWIAT","🌸"],["LIŚĆ","🍃"],["CZAPKA","🧢"],["DZWON","🔔"],["RZEKA","🏞️"]];
+var ABC="AĄBCĆDEĘFGHIJKLŁMNŃOÓPRSŚTUWYZŹŻ".split("");
+var LV=[{n:"Łatwe",t:"krótkie słowa",f:function(w){return w.length<=4&&!/[ĄĆĘŁŃÓŚŹŻ]/.test(w)},x:0},{n:"Średnie",t:"+ 2 litery na niby",f:function(w){return w.length<=5},x:2},{n:"Trudne",t:"długie i z ogonkami",f:function(w){return w.length>=4},x:4}],lv=+ls("bystrzaki-pisz-lv")||0,M="tiles",G=null;
+function menu(){try{speechSynthesis.cancel()}catch(e){}
+ app.innerHTML='<p class="hello">Zobacz obrazek, posłuchaj i napisz słowo! ✍️</p><div class="row">'+LV.map(function(L,i){return '<button class="btn'+(i===lv?" on":"")+'" onclick="setLv('+i+')">'+L.n+'<br><small style="font:400 13px Andika">'+L.t+'</small></button>'}).join("")+'</div>'+
+ '<div class="tiles"><button class="tile" style="background:#ffd166" onclick="start(\'tiles\')"><span class="ic">🔤</span><b>Ułóż z liter</b><small>litery z tego słowa</small></button>'+
+ '<button class="tile" style="background:#bde0fe" onclick="start(\'abc\')"><span class="ic">🅰️</span><b>Cały alfabet</b><small>znajdź litery na klawiaturze</small></button>'+
+ '<button class="tile" style="background:#caffbf" onclick="start(\'trace\')"><span class="ic">✍️</span><b>Pisz palcem</b><small>pisz po śladzie</small></button></div>'+
+ '<div class="parent">👨‍👩‍👧 <b>Dla rodzica:</b> Dziecko widzi obrazek i słyszy słowo. W „Ułóż z liter” wybiera litery po kolei z rozsypanki. W „Cały alfabet” szuka ich na pełnej klawiaturze – to trudniejsze. W „Pisz palcem” pisze słowo palcem po szarym śladzie. Gra sprawdza, czy ślad został zakryty, i chwali za staranne pisanie. Dotknięcie obrazka powtarza słowo. Każda litera jest czytana na głos.</div>'}
+function setLv(i){lv=i;ls("bystrzaki-pisz-lv",i);menu()}
+function start(m){M=m;var pool=shuffle(WL.filter(function(w){return LV[lv].f(w[0])&&(m!=="trace"||w[0].length<=6)}));G={list:pool.slice(0,8),i:0,ok:0};next()}
+function topBar(){return '<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>'+({tiles:"🔤 Ułóż z liter",abc:"🅰️ Cały alfabet",trace:"✍️ Pisz palcem"})[M]+'</h2></div><div class="prog"><i style="width:'+(G.i/G.list.length*100)+'%"></i></div>'}
+function sayW(){say(G.w[0].toLowerCase())}
+function next(){if(G.i>=G.list.length)return end();G.w=G.list[G.i];G.pos=0;G.err=0;var w=G.w[0];
+ var h=topBar()+'<div class="panel"><div class="pic" onclick="sayW()">'+G.w[1]+'</div><p style="margin:0;color:var(--muted)">Dotknij obrazka, żeby usłyszeć słowo</p>';
+ if(M==="trace"){h+='<canvas class="cv" id="cv" width="1200" height="600"></canvas><div class="row"><button class="btn" onclick="clr()">🧽 Zmaż</button><button class="btn main" onclick="judge()">✔ Gotowe</button></div>'}
+ else{h+='<div class="slots">'+w.split("").map(function(c,i){return '<div class="slot'+(i===0?" cur":"")+'" id="s'+i+'"></div>'}).join("")+'</div>';
+  var L=M==="abc"?ABC:shuffle(w.split("").concat(shuffle(ABC.filter(function(c){return w.indexOf(c)<0})).slice(0,LV[lv].x)));
+  h+='<div class="lets'+(M==="abc"?" abc":"")+'">'+L.map(function(c,i){return '<button class="let" data-c="'+c+'" onclick="tap(this)">'+c+'</button>'}).join("")+'</div>'}
+ h+='<div class="fb" id="fb"></div></div>';app.innerHTML=h;
+ say(M==="trace"?"Napisz palcem słowo.":"Ułóż słowo.");say(w.toLowerCase(),true);if(M==="trace"){var fl=document.fonts&&document.fonts.load?document.fonts.load("700 100px Andika"):null;if(fl)fl.then(setupCv,setupCv);else setupCv()}}
+function tap(b){var w=G.w[0],c=b.dataset.c;if(c===w[G.pos]){say(c.toLowerCase());var s=document.getElementById("s"+G.pos);s.textContent=c;s.className="slot f";if(M!=="abc")b.classList.add("used");G.pos++;
+  if(G.pos>=w.length){win();return}document.getElementById("s"+G.pos).classList.add("cur")}
+ else{G.err++;b.classList.remove("wrong");void b.offsetWidth;b.classList.add("wrong");var f=document.getElementById("fb");f.className="fb no";f.textContent="Teraz litera "+w[G.pos]+"? Posłuchaj 👂";say("Posłuchaj jeszcze raz.");say(w.toLowerCase(),true);
+  if(G.err>=3)document.querySelectorAll(".let").forEach(function(x){if(x.dataset.c===w[G.pos]&&!x.classList.contains("used"))x.style.outline="4px solid #06d6a0"})}}
+function win(){if(G.err===0)G.ok++;G.i++;var p=pick(PRAISE),f=document.getElementById("fb");f.className="fb ok";f.textContent="⭐ "+p+" "+G.w[0];say(p);say(G.w[0].toLowerCase(),true);setTimeout(next,2000)}
+// ---- pisanie palcem ----
+var cv,cx,guide,drawing=false,last=null;
+function setupCv(){cv=document.getElementById("cv");cx=cv.getContext("2d");var w=G.w[0],fs=Math.min(330,Math.floor(1100/w.length/0.72));
+ var g=document.createElement("canvas");g.width=1200;g.height=600;var gc=g.getContext("2d");gc.font="700 "+fs+"px Andika, Arial, sans-serif";gc.textAlign="center";gc.textBaseline="middle";gc.fillStyle="#000";gc.fillText(w,600,320);guide=gc.getImageData(0,0,1200,600).data;G.fs=fs;
+ drawGuide();
+ function pos(e){var r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return [(t.clientX-r.left)*1200/r.width,(t.clientY-r.top)*600/r.height]}
+ function st(e){e.preventDefault();drawing=true;last=pos(e);dot(last)}function mv(e){if(!drawing)return;e.preventDefault();var p=pos(e);cx.beginPath();cx.moveTo(last[0],last[1]);cx.lineTo(p[0],p[1]);cx.stroke();last=p}function en(){drawing=false}
+ cv.addEventListener("pointerdown",st);cv.addEventListener("pointermove",mv);window.addEventListener("pointerup",en);cv.addEventListener("pointercancel",en)}
+function drawGuide(){cx.clearRect(0,0,1200,600);cx.font="700 "+G.fs+"px Andika, Arial, sans-serif";cx.textAlign="center";cx.textBaseline="middle";cx.fillStyle="#e3e6ea";cx.fillText(G.w[0],600,320);
+ cx.setLineDash([10,14]);cx.strokeStyle="#adb5bd";cx.lineWidth=3;cx.strokeText(G.w[0],600,320);cx.setLineDash([]);cx.strokeStyle="#7b2cbf";cx.lineWidth=Math.max(22,G.fs*0.13);cx.lineCap="round";cx.lineJoin="round"}
+function dot(p){cx.beginPath();cx.arc(p[0],p[1],cx.lineWidth/2,0,7);cx.fillStyle="#7b2cbf";cx.fill()}
+function clr(){drawGuide()}
+function judge(){var d=cx.getImageData(0,0,1200,600).data,gp=0,cov=0,ink=0,out=0;
+ for(var y=0;y<600;y+=3)for(var x=0;x<1200;x+=3){var i=(y*1200+x)*4,isG=guide[i+3]>128,isI=d[i]>90&&d[i]<150&&d[i+2]>160&&d[i+1]<80;if(isG){gp++;if(isI)cov++}if(isI){ink++;var nb=false;for(var dy=-18;dy<=18&&!nb;dy+=9)for(var dx=-18;dx<=18;dx+=9){var xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<1200&&yy<600&&guide[(yy*1200+xx)*4+3]>128){nb=true;break}}if(!nb)out++}}
+ var c=gp?cov/gp:0,o=ink?out/ink:1,f=document.getElementById("fb");
+ if(c>=0.55&&o<=0.35){f.className="fb ok";G.ok+=c>0.7?1:0;G.i++;var p=c>0.75&&o<0.2?"Pięknie napisane!":pick(PRAISE);f.textContent="⭐ "+p+" "+G.w[0];say(p);say(G.w[0].toLowerCase(),true);setTimeout(next,2200)}
+ else if(ink<20){f.className="fb no";f.textContent="Napisz palcem po szarych literach ✍️";say("Napisz palcem słowo.");say(G.w[0].toLowerCase(),true)}
+ else{f.className="fb no";f.textContent=c<0.55?"Popraw – zakryj całe litery 🙂":"Pisz dokładniej po śladzie 🙂";say("Spróbuj jeszcze raz.")}}
+function end(){var s=G.ok+lv+1;star(s);app.innerHTML='<div class="panel"><div class="big">🏆</div><h2>'+G.ok+' / '+G.list.length+' bez pomyłki</h2><p style="font-size:20px">+'+s+' ⭐</p><div class="row"><button class="btn main" onclick="start(M)">🔁 Jeszcze raz</button><button class="btn" onclick="menu()">🏠 Menu</button></div></div>';say(G.ok>=6?"Brawo! Świetnie piszesz!":"Dobra robota! Ćwiczymy dalej!")}
+menu();
+</script>
+<script src="../glos.js"></script>
+</body>
+</html>

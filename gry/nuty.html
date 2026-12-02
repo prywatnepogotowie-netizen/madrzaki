@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<script src="../profil.js"></script>
+<script src="../premium.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Nuty dla dzieci – nauka nut i pianinko online – Bystrzaki</title>
+<meta name="description" content="Nauka nut dla dzieci od zera: kolorowe pianinko, nuty na pięciolinii, rozpoznawanie dźwięków i proste piosenki do zagrania.">
+<link rel="canonical" href="https://bystrzaki.online/gry/nuty.html">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../ikona.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2d42;--muted:#6b7090;--g:#06d6a0;--y:#ffd166;--r:#ef476f;--b:#4cc9f0;--v:#b197fc;--bg:#fff4e6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Andika",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:"Baloo 2","Andika",sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.07);position:sticky;top:0;z-index:5}
+header h1{font-size:22px;margin:0;flex:1;cursor:pointer}
+.stars{font-weight:800;font-size:18px}
+main{max-width:760px;margin:0 auto;padding:16px 14px 110px}
+.hello{text-align:center;font-size:19px;margin:6px 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.tile{border:none;border-radius:24px;padding:18px 10px;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.13);text-align:center}
+.tile .ic{font-size:48px;display:block}.tile b{display:block;font:800 21px "Baloo 2"}.tile small{font-size:14px;color:#3d405b}
+.btn{border:none;border-radius:16px;padding:12px 18px;font:800 18px "Baloo 2";cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.btn.on{background:var(--y)}.btn.main{background:var(--g)}.btn:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.top h2{margin:0;flex:1;font-size:23px}
+.panel{background:#fff;border-radius:26px;padding:18px 14px;box-shadow:0 6px 0 rgba(0,0,0,.08);text-align:center}
+.prog{height:12px;background:#e9ecef;border-radius:8px;overflow:hidden;margin:0 0 12px}.prog i{display:block;height:100%;background:var(--g);transition:width .3s}
+.fb{text-align:center;font:800 22px "Baloo 2";min-height:34px;margin:10px 0}
+.fb.ok{color:#118a5c}.fb.no{color:#c9184a}
+.big{font-size:70px;line-height:1.1}
+.hear{border:none;background:var(--b);color:#fff;border-radius:50%;width:110px;height:110px;font-size:52px;cursor:pointer;box-shadow:0 6px 0 #2a9bc0}
+.parent{background:#fff;border-radius:20px;padding:14px 16px;margin-top:20px;color:#444;line-height:1.5;font-size:15px}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.wrong{animation:shake .35s}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+.good{animation:pop .4s;background:var(--g)!important;color:#fff!important}
+.piano{display:flex;gap:4px;justify-content:center;margin:14px auto;max-width:640px;user-select:none}
+.key{flex:1;height:190px;border:none;border-radius:0 0 14px 14px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:12px;font:800 20px "Baloo 2";color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .08s}
+.key.plain{background:#fff!important;color:var(--ink);text-shadow:none;border:2px solid #ced4da}
+.key.down{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.key.glow{outline:6px solid #2b2d42;outline-offset:-6px;animation:kg .8s infinite}@keyframes kg{50%{outline-color:#ffd166}}
+.staff{width:100%;max-width:520px;display:block;margin:0 auto;background:#fff;border-radius:18px}
+.seq{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.seq span{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font:800 14px "Baloo 2";opacity:.45}
+.seq span.now{opacity:1;transform:scale(1.25);box-shadow:0 0 0 3px #2b2d42}.seq span.done{opacity:1}
+@media(max-width:480px){.key{height:150px;font-size:16px}}
+</style>
+</head>
+<body>
+<header><h1 onclick="menu()">🎹 Nuty</h1><span class="stars">⭐ <span id="stars">0</span></span></header>
+<main id="app"></main>
+<script>
+var app=document.getElementById("app");
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var SK="bystrzaki-nuty-stars",stars=+ls(SK)||0;document.getElementById("stars").textContent=stars;
+function star(n){stars+=n;document.getElementById("stars").textContent=stars;ls(SK,stars)}
+function say(t,q){try{if(!q)speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t));u.lang="pl-PL";u.rate=0.95;speechSynthesis.speak(u)}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+var PRAISE=["Brawo!","Super!","Świetnie!","Pięknie!","Doskonale!","Wspaniale!"];
+
+var N=[{n:"do",f:261.63,c:"#e63946"},{n:"re",f:293.66,c:"#f77f00"},{n:"mi",f:329.63,c:"#fcbf49"},{n:"fa",f:349.23,c:"#2a9d8f"},{n:"sol",f:392,c:"#219ebc"},{n:"la",f:440,c:"#5e60ce"},{n:"si",f:493.88,c:"#9d4edd"},{n:"do",f:523.25,c:"#e63946",hi:1}];
+var AC=null;function tone(i,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();var t=AC.currentTime,o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain();o.type="triangle";o2.type="sine";o.frequency.value=N[i].f;o2.frequency.value=N[i].f*2;var g2=AC.createGain();g2.gain.value=.15;o2.connect(g2);g2.connect(g);o.connect(g);g.connect(AC.destination);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+(d||1.1));o.start(t);o2.start(t);o.stop(t+(d||1.1)+.05);o2.stop(t+(d||1.1)+.05)}catch(e){}}
+var SONGS=[{n:"Gama w górę i w dół",ic:"🪜",s:[0,1,2,3,4,5,6,7,7,6,5,4,3,2,1,0]},{n:"Wlazł kotek na płotek",ic:"🐱",s:[4,2,2,3,1,1,0,2,4,4,2,2,3,1,1,0,2,0]},{n:"Panie Janie",ic:"🔔",s:[0,1,2,0,0,1,2,0,2,3,4,2,3,4]},{n:"Sto lat",ic:"🎂",s:[4,2,4,2,4,5,4,3,2,3,1,3,1,3,4,3,2]}];
+var M=null,G=null,colors=ls("bystrzaki-nuty-kolory")!=="0";
+function piano(h){return '<div class="piano">'+N.map(function(x,i){return '<button class="key'+(colors?"":" plain")+'" id="k'+i+'" style="background:'+x.c+'" onpointerdown="press('+i+')">'+x.n+'</button>'}).join("")+'</div>'}
+function menu(){try{speechSynthesis.cancel()}catch(e){}M=null;
+ app.innerHTML='<p class="hello">Poznaj nuty i zagraj na pianinku! 🎹</p><div class="tiles">'+
+ '<button class="tile" style="background:#ffd6a5" onclick="free()"><span class="ic">🎹</span><b>Pianinko</b><small>graj i słuchaj nazw nut</small></button>'+
+ '<button class="tile" style="background:#bde0fe" onclick="where(0)"><span class="ic">🎼</span><b>Gdzie mieszka nuta?</b><small>nuta na pięciolinii</small></button>'+
+ '<button class="tile" style="background:#caffbf" onclick="hear(0)"><span class="ic">👂</span><b>Usłysz nutę</b><small>która to nuta?</small></button>'+
+ '<button class="tile" style="background:#ffc6ff" onclick="songs()"><span class="ic">🎵</span><b>Zagraj piosenkę</b><small>graj po kolorach</small></button></div>'+
+ '<div class="row"><button class="btn'+(colors?" on":"")+'" onclick="colors=!colors;ls(\'bystrzaki-nuty-kolory\',colors?\'1\':\'0\');menu()">🎨 Kolorowe klawisze: '+(colors?"TAK":"NIE")+'</button></div>'+
+ '<div class="parent">👨‍👩‍👧 <b>Dla rodzica:</b> Zacznijcie od „Pianinka” – dziecko dotyka klawiszy, słyszy dźwięk i nazwę nuty (do, re, mi, fa, sol, la, si). Każda nuta ma swój kolor, tak jak w kolorowych dzwonkach w przedszkolu. W „Gdzie mieszka nuta?” dziecko uczy się, gdzie nuta stoi na pięciolinii: nuta „do” ma własną kreseczkę pod pięciolinią, „mi” leży na pierwszej linii. Gdy kolory przestaną być potrzebne, wyłączcie je przyciskiem 🎨 – wtedy dziecko naprawdę czyta nuty. Włączcie dźwięk w telefonie.</div>'}
+function bar(t){return '<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>'+t+'</h2></div>'}
+function press(i){var k=document.getElementById("k"+i);if(k){k.classList.add("down");setTimeout(function(){k.classList.remove("down")},160)}tone(i);if(M==="free"){say(N[i].n);document.getElementById("nm").textContent=N[i].n;document.getElementById("nm").style.color=N[i].c;drawStaff([i])}else if(M&&G&&G.on)G.on(i)}
+function free(){M="free";app.innerHTML=bar("🎹 Pianinko")+'<div class="panel"><div id="nm" style="font:800 60px Baloo\\ 2;min-height:80px">🎵</div><div id="st"></div>'+piano()+'<p style="color:var(--muted)">Dotknij klawisza. Usłyszysz dźwięk i nazwę nuty.</p></div>';drawStaff([]);say("Dotknij klawisza. Usłyszysz dźwięk i nazwę nuty.")}
+// pięciolinia: krok 0=do(C4) ... 7=do(C5)
+function drawStaff(notes,hl){var el=document.getElementById("st");if(!el)return;var W=520,H=200,top=50,sp=20,base=top+sp*5;// linia dolna = mi (krok 2) y=top+4*sp
+ var s='<svg class="staff" viewBox="0 0 '+W+' '+H+'">';for(var l=0;l<5;l++)s+='<line x1="20" x2="'+(W-20)+'" y1="'+(top+l*sp)+'" y2="'+(top+l*sp)+'" stroke="#2b2d42" stroke-width="2"/>';
+ s+='<text x="28" y="'+(top+4*sp+12)+'" font-size="118" font-family="serif" fill="#2b2d42">𝄞</text>';
+ notes.forEach(function(st,j){var x=notes.length===1?W/2+30:140+j*((W-180)/Math.max(1,notes.length-1)),y=top+4*sp-(st-2)*sp/2,c=colors?N[st].c:"#2b2d42";
+  if(st===0)s+='<line x1="'+(x-26)+'" x2="'+(x+26)+'" y1="'+y+'" y2="'+y+'" stroke="#2b2d42" stroke-width="2"/>';
+  if(st===7)s+='';s+='<ellipse cx="'+x+'" cy="'+y+'" rx="15" ry="11" transform="rotate(-20 '+x+' '+y+')" fill="'+c+'" stroke="#2b2d42" stroke-width="2"/><line x1="'+(x+14)+'" x2="'+(x+14)+'" y1="'+y+'" y2="'+(y-60)+'" stroke="#2b2d42" stroke-width="2.5"/>'});
+ el.innerHTML=s+'</svg>'}
+function quizStart(mode,title,lv){M=mode;var pool=lv===0?[0,2,4]:lv===1?[0,1,2,3,4]:[0,1,2,3,4,5,6,7];G={lv:lv,pool:pool,i:0,ok:0,N:10,title:title};qNext()}
+function where(lv){quizStart("where","🎼 Gdzie mieszka nuta?",lv)}
+function hear(lv){quizStart("hear","👂 Usłysz nutę",lv)}
+function lvRow(){return '<div class="row">'+["do mi sol","do – sol","wszystkie"].map(function(t,i){return '<button class="btn'+(G.lv===i?" on":"")+'" style="font-size:15px;padding:8px 12px" onclick="'+(M==="where"?"where":"hear")+'('+i+')">'+t+'</button>'}).join("")+'</div>'}
+function qNext(){if(G.i>=G.N)return qEnd();var n;do{n=G.pool[Math.floor(Math.random()*G.pool.length)]}while(n===G.last&&G.pool.length>1);G.last=n;G.n=n;G.tries=0;
+ app.innerHTML=bar(G.title)+'<div class="prog"><i style="width:'+(G.i/G.N*100)+'%"></i></div>'+lvRow()+'<div class="panel">'+(M==="where"?'<div id="st"></div><p>Która to nuta? Dotknij klawisza.</p>':'<button class="hear" onclick="tone(G.n)">🔊</button><p>Posłuchaj i znajdź ten dźwięk na pianinku.</p>')+piano()+'<div class="fb" id="fb"></div></div>';
+ if(M==="where"){drawStaff([n]);say("Która to nuta? Dotknij klawisza.")}else{say("Posłuchaj i znajdź ten dźwięk.");setTimeout(function(){tone(n)},1400)}
+ G.on=function(i){var ok=M==="hear"?(i%7===n%7):(i===n||(n%7===0&&i%7===0&&M!=="where"));var f=document.getElementById("fb");
+  if(ok){if(!G.tries)G.ok++;G.i++;G.on=null;f.className="fb ok";var p=pick(PRAISE);f.textContent="⭐ "+p+" To nuta "+N[n].n;say(p);say(N[n].n,true);setTimeout(qNext,1700)}
+  else{G.tries++;f.className="fb no";f.textContent=M==="where"?"To nuta "+N[i].n+". Spróbuj jeszcze 🙂":"Posłuchaj jeszcze raz 🙂";say(M==="where"?"Spróbuj jeszcze raz.":"Posłuchaj jeszcze raz.");if(M==="hear")setTimeout(function(){tone(n)},900);
+   if(G.tries>=2){var k=document.getElementById("k"+n);if(k)k.classList.add("glow")}}}}
+function qEnd(){var s=G.ok+G.lv;star(s);app.innerHTML=bar(G.title)+'<div class="panel"><div class="big">🏆</div><h2>'+G.ok+' / '+G.N+' za pierwszym razem</h2><p style="font-size:20px">+'+s+' ⭐</p><div class="row"><button class="btn main" onclick="'+(M==="where"?"where":"hear")+'('+G.lv+')">🔁 Jeszcze raz</button><button class="btn" onclick="menu()">🏠 Menu</button></div></div>';say(G.ok>=8?"Brawo! Świetnie znasz nuty!":"Dobra robota! Ćwiczymy dalej!")}
+function songs(){M="songs";app.innerHTML=bar("🎵 Zagraj piosenkę")+'<div class="tiles">'+SONGS.map(function(s,i){return '<button class="tile" style="background:#fff" onclick="song('+i+')"><span class="ic">'+s.ic+'</span><b>'+s.n+'</b><small>'+s.s.length+' nut</small></button>'}).join("")+'</div>';say("Wybierz piosenkę. Graj klawisz, który świeci.")}
+function song(k){M="song";var S=SONGS[k];G={k:k,i:0,err:0};
+ app.innerHTML=bar("🎵 "+S.n)+'<div class="panel"><div class="seq" id="seq">'+S.s.map(function(x,i){return '<span id="q'+i+'" style="background:'+N[x].c+'">'+N[x].n+'</span>'}).join("")+'</div>'+piano()+'<div class="fb" id="fb">Graj klawisz, który świeci ✨</div><div class="row"><button class="btn" onclick="demo()">▶ Posłuchaj całej</button><button class="btn" onclick="song(G.k)">🔁 Od początku</button></div></div>';
+ mark();say("Graj klawisz, który świeci.");
+ G.on=function(i){var want=S.s[G.i];if(i===want){document.getElementById("q"+G.i).className="done";G.i++;if(G.i>=S.s.length){G.on=null;var st=G.err<=2?3:2;star(st);document.getElementById("fb").className="fb ok";document.getElementById("fb").textContent="🏆 Brawo! Zagrałeś całą piosenkę! +"+st+" ⭐";say("Brawo! Zagrałeś całą piosenkę!");document.querySelectorAll(".key").forEach(function(x){x.classList.remove("glow")});return}mark()}else{G.err++}}}
+function mark(){var S=SONGS[G.k];document.querySelectorAll(".key").forEach(function(x){x.classList.remove("glow")});var q=document.getElementById("q"+G.i);if(q)q.className="now";var k=document.getElementById("k"+S.s[G.i]);if(k)k.classList.add("glow")}
+function demo(){var S=SONGS[G.k];S.s.forEach(function(x,i){setTimeout(function(){tone(x,.5);var k=document.getElementById("k"+x);if(k){k.classList.add("down");setTimeout(function(){k.classList.remove("down")},200)}},i*450)})}
+menu();
+</script>
+<script src="../glos.js"></script>
+</body>
+</html>

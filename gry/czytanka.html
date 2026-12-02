@@ -127,7 +127,7 @@ const DIGRAPHS = [
  ["DZ","dzwon","🔔"],["DŹ","dźwig","🏗️"],["DŻ","dżem","🍓"]
 ];
 const VOWELS = "AĄEĘIOÓUY";
-const CONS = ["M","T","L","P","B","D","K","S","N","W","R","Z","G","J","F","C","H","Ł"];
+const CONS = ["M","T","L","P","B","D","K","S","N","W","R","Z","G","J","F","C","H","Ł","Ż","SZ","CZ","RZ","CH","DZ"];
 // słowa: sylaby rozdzielone "-", emoji, poziom
 const WORDS = [
  // poziom 1: proste sylaby otwarte
@@ -145,7 +145,21 @@ const WORDS = [
  ["KACZ-KA","🦆",3],["ŚWI-NIA","🐷",3],["MAR-CHEW","🥕",3],["KSIĄŻ-KA","📖",3],
  ["SŁOŃ-CE","☀️",3],["KSIĘ-ŻYC","🌙",3],["GWIAZ-DA","⭐",3],["DESZCZ","🌧️",3],
  ["KWIAT","🌸",3],["LIŚĆ","🍃",3],["CZAP-KA","🧢",3],["SZA-CHY","♟️",3],["DZWON","🔔",3],
- ["RZE-KA","🏞️",3],["DŻEM","🍓",3]
+ ["RZE-KA","🏞️",3],["DŻEM","🍓",3],
+ // nowe słowa – poziom 1
+ ["PI-ŁA","🪚",1],["WA-ZA","🏺",1],["MA-PA","🗺️",1],["LU-PA","🔍",1],["FO-KA","🦭",1],["BU-DA","🛖",1],
+ ["ZĘ-BY","🦷",1],["GO-RYL","🦍",2],["PU-MA","🐆",1],["RA-KIE-TA","🚀",1],["KA-NA-PA","🛋️",1],["MO-TY-LE","🦋",1],
+ ["LA-WA","🌋",1],["PA-PU-GA","🦜",1],["LO-KO-MO-TY-WA","🚂",1],["KO-RO-NA","👑",1],["SA-ŁA-TA","🥬",1],["BA-LO-NY","🎈",1],
+ ["GI-TA-RA","🎸",1],["CE-BU-LA","🧅",1],["KI-WI","🥝",1],["TA-LERZ","🍽️",9],
+ // nowe słowa – poziom 2
+ ["SA-MO-LOT","✈️",2],["PO-MI-DOR","🍅",2],["ZA-MEK","🏰",2],["LEW","🦁",2],["ŻÓŁW","🐢",2],["WĄŻ","🐍",2],
+ ["BÓBR","🦫",2],["BĘ-BEN","🥁",2],["TRĄB-KA","🎺",2],["PA-JĄK","🕷️",2],["JEŻ","🦔",2],["KRAB","🦀",2],
+ ["KAN-GUR","🦘",2],["AR-BUZ","🍉",2],["MAN-GO","🥭",2],["TY-GRYS","🐯",2],["ZE-BRA","🦓",2],["PIN-GWIN","🐧",2],
+ ["KRÓ-LIK","🐰",2],["MOST","🌉",2],["NA-MIOT","⛺",2],["PAR-ASOL","☂️",9],["PA-RA-SOL","☂️",2],
+ // nowe słowa – poziom 3
+ ["MU-CHA","🪰",3],["NIEDŹ-WIEDŹ","🐻",3],["NO-ŻYCZ-KI","✂️",3],["SZCZOT-KA","🪥",3],["CZE-KO-LA-DA","🍫",3],["SZA-LIK","🧣",3],
+ ["RĘ-KA-WICZ-KI","🧤",3],["DRZE-WO","🌳",3],["CHO-IN-KA","🎄",3],["ŻY-RA-FA","🦒",3],["CZE-REŚ-NIE","🍒",3],["GRZYB","🍄",3],
+ ["PSZCZO-ŁA","🐝",3],["ŚLI-MAK","🐌",3],["SZCZUR","🐀",3],["DŹWIG","🏗️",3],["CHMU-RA","☁️",3],["SZKO-ŁA","🏫",3]
 ].filter(w=>w[2]!==9).map(([s,e,l])=>({syl:s.split("-"),word:s.replace(/-/g,""),emoji:e,level:l}));
 
 // ---------- STAN ----------
@@ -256,7 +270,7 @@ function syllables(){
   <div class="row"><button class="btn alt" id="all">🔊 Przeczytaj wszystkie</button></div></div>`;
   bindBack();
   const render=()=>{
-    const vs=["K","G","J"].includes(cur)?"AEIOU":"AEIOUY";
+    const vs=["K","G","J"].includes(cur)?"AEIOU":["SZ","CZ","RZ","Ż"].includes(cur)?"AEOUY":"AEIOUY";
     const list=[...vs].map(v=>cur+v);
     $("#sg").innerHTML="";
     list.forEach(s=>{const b=document.createElement("button"); b.className="key uc"; b.innerHTML=`${cur}<span style="color:var(--s1)">${s.slice(cur.length)}</span>`; b.style.color="var(--ink)"; b.onclick=()=>say(s,0.88); $("#sg").appendChild(b)});
@@ -408,7 +422,11 @@ const SENT=[
  ["Kot pi-je mle-ko.","🐱🥛"],["Pies ma pił-kę.","🐶⚽"],["Ma-ma czy-ta książ-kę.","👩📖"],["Ta-ta je-dzie au-tem.","👨🚗"],
  ["Ry-ba pły-wa w wo-dzie.","🐟💧"],["Ptak sie-dzi na drze-wie.","🐦🌳"],["O-la je lo-dy.","👧🍦"],["Ku-ba ma ro-wer.","👦🚲"],
  ["Pa-da śnieg.","❄️"],["Słoń-ce świe-ci.","☀️"],["Ża-ba ska-cze.","🐸"],["Miś śpi w łóż-ku.","🧸🛏️"],
- ["Bab-cia pie-cze tort.","👵🎂"],["Kro-wa da-je mle-ko.","🐄🥛"],["Lis ma ru-dy o-gon.","🦊"],["Dzie-ci le-pią bał-wa-na.","⛄"]
+ ["Bab-cia pie-cze tort.","👵🎂"],["Kro-wa da-je mle-ko.","🐄🥛"],["Lis ma ru-dy o-gon.","🦊"],["Dzie-ci le-pią bał-wa-na.","⛄"],
+ ["Lew ma du-żą grzy-wę.","🦁"],["Ra-kie-ta le-ci do gwiazd.","🚀⭐"],["Pa-pu-ga u-mie mó-wić.","🦜"],["Żółw cho-dzi bar-dzo wol-no.","🐢"],
+ ["Lo-ko-mo-ty-wa ma wa-go-ny.","🚂"],["Ma-ma ro-bi sa-ła-tę.","👩🥬"],["Ku-ba gra na gi-ta-rze.","👦🎸"],["Ża-ba sie-dzi na liś-ciu.","🐸🍃"],
+ ["Jeż je jabł-ko.","🦔🍎"],["Pszczo-ła lu-bi kwia-ty.","🐝🌸"],["Na nie-bie jest chmu-ra.","☁️"],["O-la i-dzie do szko-ły.","👧🏫"],
+ ["Pies śpi w bu-dzie.","🐶🛖"],["Ta-ta je-dzie po-cią-giem.","👨🚂"],["Mo-tyl sie-dzi na kwiat-ku.","🦋🌸"],["Zi-mą no-si-my sza-lik.","🧣❄️"]
 ];
 const STORIES=[
  {t:"Mru-czek",e:"🐱",s:["To jest Mru-czek.","Mru-czek to ma-ły kot.","Ma czer-wo-ną pił-kę.","Pił-ka wpa-dła pod stół.","Mru-czek ją zna-lazł."],
@@ -419,8 +437,8 @@ const STORIES=[
   q:[["Ile lat ma Kuba?",["sześć","trzy","dziesięć"]],["Co upiekła mama?",["tort","chleb","pizzę"]],["Co dostał Kuba?",["rower","lalkę","rybkę"]]]},
  {t:"Zi-ma",e:"⛄",s:["Jest zi-ma.","Pa-da śnieg.","Dzie-ci le-pią bał-wa-na.","Bał-wan ma nos z mar-chew-ki.","Po-tem dzie-ci pi-ją go-rą-cą her-ba-tę."],
   q:[["Jaka jest pora roku?",["zima","lato","wiosna"]],["Z czego bałwan ma nos?",["z marchewki","z banana","z kamienia"]],["Co piją dzieci?",["herbatę","sok","mleko"]]]},
- {t:"Ka-ret-ka",e:"🚑",s:["Ta-ta A-ni jest ra-tow-ni-kiem.","Jeź-dzi ka-ret-ką.","Ka-ret-ka ma nie-bie-skie świa-tła.","Gdy ktoś jest cho-ry, ta-ta je-dzie mu po-móc.","A-nia jest dum-na z ta-ty."],
-  q:[["Kim jest tata Ani?",["ratownikiem","piekarzem","pilotem"]],["Czym jeździ tata?",["karetką","rowerem","statkiem"]],["Jakie światła ma karetka?",["niebieskie","zielone","różowe"]]]},
+ {t:"Ka-ret-ka",e:"🚑",s:["Ta-ta A-ni jest ra-tow-ni-kiem me-dycz-nym.","Jeź-dzi ka-ret-ką.","Ka-ret-ka ma nie-bie-skie świa-tła.","Gdy ktoś jest cho-ry, ta-ta je-dzie mu po-móc.","A-nia jest dum-na z ta-ty."],
+  q:[["Kim jest tata Ani?",["ratownikiem medycznym","piekarzem","pilotem"]],["Czym jeździ tata?",["karetką","rowerem","statkiem"]],["Jakie światła ma karetka?",["niebieskie","zielone","różowe"]]]},
  {t:"O-gród bab-ci",e:"🍓",s:["Bab-cia ma o-gród.","W o-gro-dzie ro-sną tru-skaw-ki.","Ku-ba i O-la zbie-ra-ją tru-skaw-ki do ko-szy-ka.","Po-tem je-dzą je ze śmie-ta-ną."],
   q:[["Kto ma ogród?",["babcia","pani ze sklepu","pies"]],["Co rośnie w ogrodzie?",["truskawki","banany","ananasy"]],["Z czym jedzą truskawki?",["ze śmietaną","z ketchupem","z chlebem"]]]}
 ];

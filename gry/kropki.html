@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<script src="../profil.js"></script>
+<script src="../premium.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Połącz kropki – rysowanie po numerkach dla dzieci – Bystrzaki</title>
+<meta name="description" content="Łącz kropki po numerkach i odkryj obrazek: gwiazda, domek, rybka, rakieta, motyl i więcej. Poziomy do 10, 20 i 30.">
+<link rel="canonical" href="https://bystrzaki.online/gry/kropki.html">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../ikona.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2d42;--muted:#6b7090;--g:#06d6a0;--y:#ffd166;--r:#ef476f;--b:#4cc9f0;--v:#b197fc;--bg:#fff0f6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Andika",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:"Baloo 2","Andika",sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.07);position:sticky;top:0;z-index:5}
+header h1{font-size:22px;margin:0;flex:1;cursor:pointer}
+.stars{font-weight:800;font-size:18px}
+main{max-width:760px;margin:0 auto;padding:16px 14px 110px}
+.hello{text-align:center;font-size:19px;margin:6px 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.tile{border:none;border-radius:24px;padding:18px 10px;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.13);text-align:center}
+.tile .ic{font-size:48px;display:block}.tile b{display:block;font:800 21px "Baloo 2"}.tile small{font-size:14px;color:#3d405b}
+.btn{border:none;border-radius:16px;padding:12px 18px;font:800 18px "Baloo 2";cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.btn.on{background:var(--y)}.btn.main{background:var(--g)}.btn:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.top h2{margin:0;flex:1;font-size:23px}
+.panel{background:#fff;border-radius:26px;padding:18px 14px;box-shadow:0 6px 0 rgba(0,0,0,.08);text-align:center}
+.prog{height:12px;background:#e9ecef;border-radius:8px;overflow:hidden;margin:0 0 12px}.prog i{display:block;height:100%;background:var(--g);transition:width .3s}
+.fb{text-align:center;font:800 22px "Baloo 2";min-height:34px;margin:10px 0}
+.fb.ok{color:#118a5c}.fb.no{color:#c9184a}
+.big{font-size:70px;line-height:1.1}
+.hear{border:none;background:var(--b);color:#fff;border-radius:50%;width:110px;height:110px;font-size:52px;cursor:pointer;box-shadow:0 6px 0 #2a9bc0}
+.parent{background:#fff;border-radius:20px;padding:14px 16px;margin-top:20px;color:#444;line-height:1.5;font-size:15px}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.wrong{animation:shake .35s}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+.good{animation:pop .4s;background:var(--g)!important;color:#fff!important}
+.cv{width:100%;max-width:560px;aspect-ratio:1;display:block;margin:0 auto;background:#fff;border-radius:22px;box-shadow:0 5px 0 rgba(0,0,0,.08);touch-action:none}
+.pv{font-size:40px}
+</style>
+</head>
+<body>
+<header><h1 onclick="menu()">✏️ Połącz kropki</h1><span class="stars">⭐ <span id="stars">0</span></span></header>
+<main id="app"></main>
+<script>
+var app=document.getElementById("app");
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var SK="bystrzaki-kropki-stars",stars=+ls(SK)||0;document.getElementById("stars").textContent=stars;
+function star(n){stars+=n;document.getElementById("stars").textContent=stars;ls(SK,stars)}
+function say(t,q){try{if(!q)speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t));u.lang="pl-PL";u.rate=0.95;speechSynthesis.speak(u)}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+var PRAISE=["Brawo!","Super!","Świetnie!","Pięknie!","Doskonale!","Wspaniale!"];
+
+// kontury (0-100), rysowane po kolei; c = kolor wypełnienia, e = emoji nagrody
+var SH=[
+ {n:"Gwiazda",e:"⭐",c:"#ffd166",p:[[50,5],[61,38],[96,38],[68,59],[79,93],[50,72],[21,93],[32,59],[4,38],[39,38]]},
+ {n:"Domek",e:"🏠",c:"#f4a261",p:[[15,92],[15,45],[50,12],[85,45],[85,92],[60,92],[60,65],[40,65],[40,92]]},
+ {n:"Serce",e:"❤️",c:"#ef476f",p:[[50,90],[20,62],[8,40],[12,22],[26,12],[42,16],[50,30],[58,16],[74,12],[88,22],[92,40],[80,62]]},
+ {n:"Rybka",e:"🐟",c:"#4cc9f0",p:[[10,50],[25,32],[45,24],[65,28],[78,40],[94,24],[90,50],[94,76],[78,60],[65,72],[45,76],[25,68]]},
+ {n:"Rakieta",e:"🚀",c:"#b197fc",p:[[50,4],[62,20],[64,58],[78,72],[78,90],[63,80],[58,92],[42,92],[37,80],[22,90],[22,72],[36,58],[38,20]]},
+ {n:"Żaglówka",e:"⛵",c:"#06d6a0",p:[[52,6],[84,62],[52,62],[52,70],[92,70],[78,90],[22,90],[8,70],[48,70],[48,14],[20,62],[48,62]]},
+ {n:"Kotek",e:"🐱",c:"#ff9f1c",p:[[22,30],[18,6],[38,20],[62,20],[82,6],[78,30],[86,50],[80,72],[62,88],[38,88],[20,72],[14,50]]},
+ {n:"Motyl",e:"🦋",c:"#f78fb3",p:[[50,24],[40,8],[22,6],[8,16],[6,34],[18,46],[34,50],[16,58],[10,76],[22,90],[38,88],[50,70],[62,88],[78,90],[90,76],[84,58],[66,50],[82,46],[94,34],[92,16],[78,6],[60,8]]},
+ {n:"Choinka",e:"🎄",c:"#2d6a4f",p:[[50,4],[70,28],[60,28],[80,52],[68,52],[90,78],[56,78],[56,94],[44,94],[44,78],[10,78],[32,52],[20,52],[40,28],[30,28]]},
+ {n:"Bałwanek",e:"⛄",c:"#e7f5ff",p:[[50,6],[62,10],[68,22],[62,34],[74,42],[82,58],[78,76],[64,90],[36,90],[22,76],[18,58],[26,42],[38,34],[32,22],[38,10]]}
+];
+var LV=[{n:"Do 10",k:10},{n:"Do 20",k:20},{n:"Do 30",k:30}],lv=+ls("bystrzaki-kropki-lv")||0,G=null;
+function resample(p,k){var segs=[],tot=0;for(var i=0;i<p.length;i++){var a=p[i],b=p[(i+1)%p.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);segs.push(l);tot+=l}
+ if(k<=p.length){var q=p.slice();while(q.length>k){var bi=0,ba=1e9;for(var i=0;i<q.length;i++){var a=q[(i-1+q.length)%q.length],b=q[i],c=q[(i+1)%q.length],ar=Math.abs((b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1]));if(ar<ba){ba=ar;bi=i}}q.splice(bi,1)}return q}var out=[],extra=k-p.length;// wierzchołki zawsze + dodatkowe punkty proporcjonalnie
+ var add=segs.map(function(l){return Math.floor(l/tot*extra)}),rest=extra-add.reduce(function(a,b){return a+b},0);
+ var ord=segs.map(function(l,i){return [l/tot*extra-add[i],i]}).sort(function(a,b){return b[0]-a[0]});for(var r=0;r<rest;r++)add[ord[r][1]]++;
+ p.forEach(function(a,i){out.push(a);var b=p[(i+1)%p.length];for(var j=1;j<=add[i];j++){var t=j/(add[i]+1);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}});return out}
+function menu(){try{speechSynthesis.cancel()}catch(e){}
+ app.innerHTML='<p class="hello">Łącz kropki po kolei: 1, 2, 3… i zobacz, co powstanie! ✏️</p><div class="row">'+LV.map(function(L,i){return '<button class="btn'+(i===lv?" on":"")+'" onclick="setLv('+i+')">'+L.n+'</button>'}).join("")+'</div><div class="tiles">'+
+ SH.map(function(s,i){var d=ls("bystrzaki-kropki-d"+i);return '<button class="tile" style="background:#fff" onclick="start('+i+')"><span class="ic">'+(d?s.e:"❓")+'</span><b>Obrazek '+(i+1)+'</b><small>'+(d?s.n+" ✅":"co to będzie?")+'</small></button>'}).join("")+'</div>'+
+ '<div class="parent">👨‍👩‍👧 <b>Dla rodzica:</b> Dziecko dotyka kropek po kolei albo rysuje palcem od kropki do kropki. Lektor czyta numer każdej kropki. Następna kropka świeci, gdy dziecko się zgubi. Poziom „Do 10” jest dla przedszkolaka, „Do 20” i „Do 30” ćwiczą liczenie dalej. Po połączeniu wszystkich kropek obrazek się koloruje.</div>'}
+function setLv(i){lv=i;ls("bystrzaki-kropki-lv",i);menu()}
+var cv,cx,S=1000;
+function start(i){var sh=SH[i],k=Math.max(LV[lv].k,0),pts=resample(sh.p,k).map(function(q){return [80+q[0]*8.4,80+q[1]*8.4]});G={i:i,pts:pts,at:0,miss:0,done:false};
+ app.innerHTML='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>✏️ Obrazek '+(i+1)+' · '+LV[lv].n+'</h2><button class="btn" onclick="start(G.i)">🔁</button></div><canvas class="cv" id="cv" width="1000" height="1000"></canvas><div class="fb" id="fb">Zacznij od kropki numer 1 👆</div>';
+ cv=document.getElementById("cv");cx=cv.getContext("2d");draw();say("Zacznij od kropki numer 1.");
+ var drag=false;function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*S/r.width,(e.clientY-r.top)*S/r.height]}
+ cv.addEventListener("pointerdown",function(e){drag=true;try{cv.setPointerCapture(e.pointerId)}catch(_){ }hit(pos(e),true)});cv.addEventListener("pointermove",function(e){if(drag)hit(pos(e),false)});cv.addEventListener("pointerup",function(){drag=false});cv.addEventListener("pointercancel",function(){drag=false})}
+function hit(p,tap){if(G.done)return;var t=G.pts[G.at],R=tap?58:44;if(Math.hypot(p[0]-t[0],p[1]-t[1])<R){say(G.at+1);G.at++;if(G.at>=G.pts.length){G.done=true;win()}draw();return}
+ if(tap){var near=G.pts.some(function(q,i){return i!==G.at&&Math.hypot(p[0]-q[0],p[1]-q[1])<R});if(near){G.miss++;var f=document.getElementById("fb");f.textContent="Teraz kropka numer "+(G.at+1)+" ✨";say("Teraz kropka numer "+(G.at+1)+".");draw(true)}}}
+function draw(glow){var sh=SH[G.i];cx.clearRect(0,0,S,S);
+ if(G.done){cx.fillStyle=sh.c;cx.beginPath();G.pts.forEach(function(q,i){i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1])});cx.closePath();cx.fill()}
+ cx.strokeStyle="#7b2cbf";cx.lineWidth=10;cx.lineCap="round";cx.lineJoin="round";cx.beginPath();for(var i=0;i<G.at;i++){var q=G.pts[i];i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1])}if(G.done)cx.closePath();cx.stroke();
+ var big=G.pts.length<=10?1:G.pts.length<=20?.85:.72;
+ G.pts.forEach(function(q,i){var done=i<G.at,nx=i===G.at;cx.beginPath();cx.arc(q[0],q[1],(nx?22:15)*big+(nx&&glow?8:0),0,7);cx.fillStyle=done?"#7b2cbf":nx?"#06d6a0":"#2b2d42";cx.fill();
+  if(!G.done){cx.font="800 "+Math.round(40*big)+"px \"Baloo 2\", Arial, sans-serif";cx.fillStyle=nx?"#06d6a0":"#495057";var dx=q[0]-500,dy=q[1]-500,l=Math.hypot(dx,dy)||1;cx.textAlign="center";cx.textBaseline="middle";cx.fillText(i+1,q[0]+dx/l*46*big,q[1]+dy/l*46*big)}});
+ if(G.done){cx.font="220px serif";cx.textAlign="center";cx.textBaseline="middle";cx.globalAlpha=.9;cx.fillText(sh.e,500,520);cx.globalAlpha=1}}
+function win(){var sh=SH[G.i],s=lv+(G.miss<3?2:1);star(s);ls("bystrzaki-kropki-d"+G.i,"1");var f=document.getElementById("fb");f.className="fb ok";f.innerHTML="🏆 To "+sh.n.toLowerCase()+"! +"+s+" ⭐<div class='row'><button class='btn main' onclick='start((G.i+1)%SH.length)'>▶ Następny obrazek</button><button class='btn' onclick='menu()'>🏠 Menu</button></div>";say("Brawo! To "+sh.n.toLowerCase()+"!")}
+menu();
+</script>
+<script src="../glos.js"></script>
+</body>
+</html>
