@@ -18,7 +18,7 @@
   szachy:{t:["Hetman","Król","Skoczek","Pionek","Bitwa pionków","Zagadki","Mini partia"]},
   zegar:{t:["Kwadranse","Co 5 minut"]},
   sklepik:{t:["Do 50 zł","Do 100 zł"]},
-  kosz:{fn:[/start\('(to10|add20)'\)/,0]},
+  kosz:{fn:[/start\('(to10|add20|mul)'\)/,0]},
   robot:{fn:[/level\((\d+)\)/,4],lv:4}
  };
  var page=(location.pathname.match(/gry\/([a-z-]+)\.html/)||[])[1],cfg=LOCK[page];
