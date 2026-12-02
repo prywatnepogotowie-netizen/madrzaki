@@ -74,4 +74,11 @@
   var day=new Date().toISOString().slice(0,10),snap;try{snap=JSON.parse(S.getItem("bystrzaki-day")||"null")}catch(e){snap=null}
   if(!snap||snap.d!==day){var st={};STAR_KEYS.forEach(function(k){st[k]=starsOf(k)});S.setItem("bystrzaki-day",JSON.stringify({d:day,s:st,done:0}))}}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+ // ---- ostatnia gra: „Kontynuuj” na stronie głównej ----
+ try{if(/\/gry\/[a-z-]+\.html/.test(location.pathname)){var LAST=function(){try{var t=(document.title||"").split(/ [–-] /)[0].trim();S.setItem("bystrzaki-last",JSON.stringify({u:"gry/"+location.pathname.split("/").pop(),t:t,ts:Date.now()}))}catch(e){}};
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",LAST);else LAST()}}catch(e){}
+ window.Bystrzaki.last=function(){try{return JSON.parse(S.getItem("bystrzaki-last")||"null")}catch(e){return null}};
+ window.Bystrzaki.save=function(k,o){try{if(o==null)S.removeItem("bystrzaki-save-"+k);else S.setItem("bystrzaki-save-"+k,JSON.stringify(o))}catch(e){}};
+ window.Bystrzaki.load=function(k){try{return JSON.parse(S.getItem("bystrzaki-save-"+k)||"null")}catch(e){return null}};
+
 })();
