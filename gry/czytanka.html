@@ -159,7 +159,13 @@ const WORDS = [
  // nowe słowa – poziom 3
  ["MU-CHA","🪰",3],["NIEDŹ-WIEDŹ","🐻",3],["NO-ŻYCZ-KI","✂️",3],["SZCZOT-KA","🪥",3],["CZE-KO-LA-DA","🍫",3],["SZA-LIK","🧣",3],
  ["RĘ-KA-WICZ-KI","🧤",3],["DRZE-WO","🌳",3],["CHO-IN-KA","🎄",3],["ŻY-RA-FA","🦒",3],["CZE-REŚ-NIE","🍒",3],["GRZYB","🍄",3],
- ["PSZCZO-ŁA","🐝",3],["ŚLI-MAK","🐌",3],["SZCZUR","🐀",3],["DŹWIG","🏗️",3],["CHMU-RA","☁️",3],["SZKO-ŁA","🏫",3]
+ ["PSZCZO-ŁA","🐝",3],["ŚLI-MAK","🐌",3],["SZCZUR","🐀",3],["DŹWIG","🏗️",3],["CHMU-RA","☁️",3],["SZKO-ŁA","🏫",3],
+ // słowa 3- i 4-sylabowe
+ ["WA-GO-NY","🚃",1],["MU-ZY-KA","🎶",1],["KO-ME-TA","☄️",1],["PLA-NE-TA","🪐",1],["CY-TRY-NA","🍋",1],["DRA-BI-NA","🪜",1],["BA-LE-RI-NA","🩰",1],["MA-TE-MA-TY-KA","🔢",1],
+ ["KA-PE-LUSZ","🎩",2],["TE-LE-FON","📱",2],["KA-RET-KA","🚑",2],["TU-LI-PAN","🌷",2],["KRO-KO-DYL","🐊",2],["SA-MO-CHÓD","🚙",2],["HE-LI-KOP-TER","🚁",2],["TE-LE-WI-ZOR","📺",2],
+ ["O-ŁÓ-WEK","✏️",2],["DI-NO-ZAUR","🦖",2],["MO-TO-CYKL","🏍️",2],["WA-KA-CJE","🏖️",2],["PRE-ZEN-TY","🎁",2],["O-GÓ-REK","🥒",2],["BAŁ-WA-NEK","⛄",2],["KRÓ-LEW-NA","👸",2],
+ ["LA-TAR-KA","🔦",2],["SKAR-PET-KI","🧦",2],["TO-REB-KA","👜",2],["MI-KRO-FON","🎤",2],
+ ["WIE-WIÓR-KA","🐿️",3],["PO-MA-RAŃ-CZA","🍊",3],["TRUS-KAW-KA","🍓",3],["KA-LEN-DARZ","📅",3],["KO-SZY-KÓW-KA","🏀",3],["ZIEM-NIA-KI","🥔",3],["JED-NO-RO-ŻEC","🦄",3],["KO-NI-CZY-NA","🍀",3],["KU-KU-RY-DZA","🌽",3]
 ].filter(w=>w[2]!==9).map(([s,e,l])=>({syl:s.split("-"),word:s.replace(/-/g,""),emoji:e,level:l}));
 
 // ---------- STAN ----------
@@ -283,11 +289,11 @@ function syllables(){
 }
 
 // ---------- POZIOM ----------
-let level=1;
+let level=1;try{level=+localStorage.getItem("czytanka_level")||1}catch(e){}
 function levelBar(cb){
   return `<div class="levels">${[1,2,3].map(l=>`<button class="lv ${l===level?"on":""}" data-l="${l}">${"⭐".repeat(l)}</button>`).join("")}</div>`;
 }
-function bindLevels(cb){ app.querySelectorAll(".lv").forEach(b=>b.onclick=()=>{level=+b.dataset.l; cb();}); }
+function bindLevels(cb){ app.querySelectorAll(".lv").forEach(b=>b.onclick=()=>{level=+b.dataset.l;try{localStorage.setItem("czytanka_level",level)}catch(e){} cb();}); }
 const pool=()=>WORDS.filter(w=>w.level===level);
 
 // ---------- CZYTAM SŁOWA ----------

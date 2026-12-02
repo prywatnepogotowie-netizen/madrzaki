@@ -66,6 +66,7 @@ var PRAISE=["Brawo!","Super!","Świetnie!","Pięknie!","Doskonale!","Wspaniale!"
 var LV=[{n:"Do 10",a:0,b:10},{n:"Do 20",a:0,b:20},{n:"Do 100",a:10,b:100},{n:"Do 1000",a:100,b:999}],lv=+ls("bystrzaki-sluchaj-lv")||0,M="pick",G=null;
 function menu(){try{speechSynthesis.cancel()}catch(e){}
  var h='<p class="hello">Posłuchaj liczby i pokaż, którą słyszysz! 👂</p><div class="row">'+LV.map(function(L,i){return '<button class="btn'+(i===lv?" on":"")+'" onclick="setLv('+i+')">'+L.n+'</button>'}).join("")+'</div>'+
+ (ld()?'<div class="row"><button class="btn main" style="font-size:20px" onclick="resume()">▶ Kontynuuj – zadanie '+(ld().G.i+1)+' z 10</button></div>':'')+
  '<div class="tiles"><button class="tile" style="background:#ffd166" onclick="start(\'pick\')"><span class="ic">👆</span><b>Wskaż liczbę</b><small>słuchaj i dotknij</small></button>'+
  '<button class="tile" style="background:#9bf6ff" onclick="start(\'type\')"><span class="ic">⌨️</span><b>Wpisz liczbę</b><small>słuchaj i wybierz cyfry</small></button></div>'+
  '<div class="parent">👨‍👩‍👧 <b>Dla rodzica:</b> Lektor mówi liczbę. W „Wskaż liczbę” dziecko wybiera ją spośród kilku kafelków. W „Wpisz liczbę” sam układa ją z cyfr – to dobre ćwiczenie, żeby zrozumieć, że „dwadzieścia trzy” to 2 i 3. Zacznijcie od poziomu „Do 10”. Przycisk 🔊 powtarza liczbę.</div>';
@@ -76,10 +77,13 @@ function near(n,L){var c={};c[n]=1;var out=[],t=0,cand=[n+1,n-1,n+10,n-10,n+2,n-
  cand=shuffle(cand.slice(0,4)).concat(shuffle(cand.slice(4)));
  for(var i=0;i<cand.length;i++){var x=cand[i];if(x>=L.a&&x<=L.b&&!c[x]&&String(x)[0]!=="0"){c[x]=1;out.push(x)}}
  while(out.length<5&&t++<200){var y=rnd(L.a,L.b);if(!c[y]){c[y]=1;out.push(y)}}return out}
+function sv(){ls("bystrzaki-sluchaj-save",G&&G.i<G.N?JSON.stringify({M:M,lv:lv,G:{i:G.i,ok:G.ok,N:G.N,last:-1}}):"")}
+function ld(){try{var o=JSON.parse(ls("bystrzaki-sluchaj-save")||"null");return o&&o.G&&o.G.i<o.G.N?o:null}catch(e){return null}}
+function resume(){var o=ld();if(!o)return;M=o.M;lv=o.lv;G=o.G;next()}
 function start(m){M=m;G={i:0,ok:0,N:10,last:-1};next()}
 function bar(){return '<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>'+(M==="pick"?"👆 Wskaż liczbę":"⌨️ Wpisz liczbę")+' · '+LV[lv].n+'</h2></div><div class="prog"><i style="width:'+(G.i/G.N*100)+'%"></i></div>'}
 function speak(){say(M==="pick"?"Wskaż liczbę.":"Napisz liczbę, którą słyszysz.");say(G.n,true)}
-function next(){if(G.i>=G.N)return end();var L=LV[lv],n;do{n=rnd(L.a,L.b)}while(n===G.last);G.last=n;G.n=n;G.tries=0;G.typed="";
+function next(){sv();if(G.i>=G.N)return end();var L=LV[lv],n;do{n=rnd(L.a,L.b)}while(n===G.last);G.last=n;G.n=n;G.tries=0;G.typed="";
  var h=bar()+'<div class="panel"><button class="hear" onclick="say(G.n)" aria-label="Posłuchaj">🔊</button><p style="margin:8px 0 0;color:var(--muted)">Dotknij głośnika, żeby usłyszeć jeszcze raz</p>';
  if(M==="pick"){var k=lv<2?3:5,o=shuffle([n].concat(near(n,L).slice(0,k)));h+='<div class="opts'+(o.length>4?" six":"")+'">'+o.map(function(x){return '<button class="opt" data-v="'+x+'" onclick="choose(this)">'+x+'</button>'}).join("")+'</div>'}
  else{h+='<div class="scr" id="scr">&nbsp;</div><div class="keys">'+[1,2,3,4,5,6,7,8,9].map(function(d){return '<button class="key" onclick="dig('+d+')">'+d+'</button>'}).join("")+'<button class="key del" onclick="dig(-1)">⌫</button><button class="key" onclick="dig(0)">0</button><button class="key ok" onclick="check()">✔</button></div>'}

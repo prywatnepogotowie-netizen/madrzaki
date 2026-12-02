@@ -174,13 +174,14 @@ var L_STEPS=[
  {t:"Brawo! Umiesz już liczyć na sorobanie! Teraz pobaw się sam albo ułóż liczby w zadaniach.",end:1}
 ];
 var L={i:0};
-function lekcja(){sMode="learn";L={i:0};state=[0,0,0];
+function lekcja(){sMode="learn";var si=+ls_("bystrzaki-soroban-lekcja")||0;if(si>=L_STEPS.length-1)si=0;L={i:si};state=[0,0,0];
  app.innerHTML='<div class="top"><button class="back" onclick="go(\'menu\')">⬅</button><h2>🎓 Naucz mnie</h2></div>'+
  '<div class="panel"><div class="prog" style="height:12px;background:#e9ecef;border-radius:8px;overflow:hidden;margin-bottom:10px"><i id="lprog" style="display:block;height:100%;background:#06d6a0;width:0"></i></div>'+
  '<div class="task" id="stask" style="font-size:18px;line-height:1.35;margin-bottom:8px"></div>'+
  '<div class="abacus" id="abacus"></div><div class="val" id="sval">0</div><div class="row"><button class="btn" onclick="say(L_STEPS[L.i].t)">🔊 Powtórz</button><button class="btn main" id="lnext" onclick="lGo(L.i+1)" style="display:none">▶ Dalej</button></div></div>';
- lGo(0)}
-function lGo(i){L.i=i;var st=L_STEPS[i];if(!st)return;if(st.demo)state=st.demo.slice();
+ var pv=L.i>0?L_STEPS[L.i-1].goal:undefined;if(pv!==undefined)state=[Math.floor(pv/100),Math.floor(pv/10)%10,pv%10];lGo(L.i);if(L.i>0)say("Kontynuujemy lekcję.",true)}
+function ls_(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function lGo(i){L.i=i;var st=L_STEPS[i];if(!st)return;ls_("bystrzaki-soroban-lekcja",st.end?0:i);if(st.demo)state=st.demo.slice();
  document.getElementById("stask").innerHTML=(st.goal!==undefined?'<b style="font-size:34px;margin-right:8px">🎯 '+st.goal+'</b>':st.end?'<span style="font-size:60px">🏆</span><br>':'')+st.t;
  document.getElementById("lprog").style.width=(i/(L_STEPS.length-1)*100)+"%";
  var nb=document.getElementById("lnext");nb.style.display=(st.next||st.end)?"":"none";nb.textContent=st.end?"🏠 Menu":"▶ Dalej";nb.onclick=st.end?function(){go("menu")}:function(){lGo(L.i+1)};

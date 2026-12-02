@@ -80,7 +80,8 @@ function rname(){return RNAME||"Robocik"}
 function cap(){return L&&LV[L.i].lim||16}
 function menu(){clearTimeout(AUTO);app.classList.remove("play");document.body.classList.remove("playing");try{speechSynthesis.cancel()}catch(e){}
  if(!RNAME){naming();return;}
- var h='<p class="hint" style="font-size:19px;color:#2b2d42">🤖 '+rname()+' potrzebuje baterii 🔋! Wybierz poziom:</p><div class="levels">';
+ var nx=0;while(nx<LV.length-1&&done.indexOf(nx)>-1)nx++;
+ var h=(done.length?'<div class="row"><button class="btn main" style="font-size:20px" onclick="level('+nx+')">▶ Kontynuuj – poziom '+(nx+1)+'</button></div>':'')+'<p class="hint" style="font-size:19px;color:#2b2d42">🤖 '+rname()+' potrzebuje baterii 🔋! Wybierz poziom:</p><div class="levels">';
  LV.forEach(function(_,i){var unlocked=i===0||done.indexOf(i-1)>-1||done.indexOf(i)>-1;h+='<button class="'+(done.indexOf(i)>-1?"done":"")+(unlocked?"":" lock")+'" '+(unlocked?'onclick="level('+i+')"':'onclick="say(\'Najpierw przejdź poprzedni poziom\')"')+'>'+(unlocked?(i+1):"🔒")+'</button>'});
  h+='</div><p class="hint">Poziomy 1–8: plansza 5×5 · 9–12: większa plansza i powtórzenia · 13–16: zbieranie gwiazdek ⭐ · 17–20: mało klocków, trzeba użyć powtórzeń.</p><div class="row"><button class="btn" onclick="naming()">✏️ Zmień imię robota</button></div>'+
  '<div class="parent">👨‍👩‍👧 <b>Dla rodzica:</b> to pierwsze programowanie, bez czytania. Dziecko układa najpierw cały „program” ze strzałek, a dopiero potem robot go wykonuje. Od poziomu 9 jest przycisk powtórzeń (×2, ×3, ×4), czyli pierwsza „pętla”. Od poziomu 13 robot musi zebrać gwiazdki przed baterią, a od 17 program może mieć tylko kilka klocków. Uczy to planowania, kolejności i szukania błędów („debugowania”). Jeśli robot nie doszedł, zapytaj: „Który krok był zły?”</div>';

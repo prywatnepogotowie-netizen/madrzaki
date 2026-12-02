@@ -70,15 +70,19 @@ var ABC="AĄBCĆDEĘFGHIJKLŁMNŃOÓPRSŚTUWYZŹŻ".split("");
 var LV=[{n:"Łatwe",t:"krótkie słowa",f:function(w){return w.length<=4&&!/[ĄĆĘŁŃÓŚŹŻ]/.test(w)},x:0},{n:"Średnie",t:"+ 2 litery na niby",f:function(w){return w.length<=5},x:2},{n:"Trudne",t:"długie i z ogonkami",f:function(w){return w.length>=4},x:4}],lv=+ls("bystrzaki-pisz-lv")||0,M="tiles",G=null;
 function menu(){try{speechSynthesis.cancel()}catch(e){}
  app.innerHTML='<p class="hello">Zobacz obrazek, posłuchaj i napisz słowo! ✍️</p><div class="row">'+LV.map(function(L,i){return '<button class="btn'+(i===lv?" on":"")+'" onclick="setLv('+i+')">'+L.n+'<br><small style="font:400 13px Andika">'+L.t+'</small></button>'}).join("")+'</div>'+
+ (ld()?'<div class="row"><button class="btn main" style="font-size:20px" onclick="resume()">▶ Kontynuuj – słowo '+(ld().G.i+1)+' z '+ld().G.list.length+'</button></div>':'')+
  '<div class="tiles"><button class="tile" style="background:#ffd166" onclick="start(\'tiles\')"><span class="ic">🔤</span><b>Ułóż z liter</b><small>litery z tego słowa</small></button>'+
  '<button class="tile" style="background:#bde0fe" onclick="start(\'abc\')"><span class="ic">🅰️</span><b>Cały alfabet</b><small>znajdź litery na klawiaturze</small></button>'+
  '<button class="tile" style="background:#caffbf" onclick="start(\'trace\')"><span class="ic">✍️</span><b>Pisz palcem</b><small>pisz po śladzie</small></button></div>'+
  '<div class="parent">👨‍👩‍👧 <b>Dla rodzica:</b> Dziecko widzi obrazek i słyszy słowo. W „Ułóż z liter” wybiera litery po kolei z rozsypanki. W „Cały alfabet” szuka ich na pełnej klawiaturze – to trudniejsze. W „Pisz palcem” pisze słowo palcem po szarym śladzie. Gra sprawdza, czy ślad został zakryty, i chwali za staranne pisanie. Dotknięcie obrazka powtarza słowo. Każda litera jest czytana na głos.</div>'}
 function setLv(i){lv=i;ls("bystrzaki-pisz-lv",i);menu()}
-function start(m){M=m;var pool=shuffle(WL.filter(function(w){return LV[lv].f(w[0])&&(m!=="trace"||w[0].length<=6)}));G={list:pool.slice(0,8),i:0,ok:0};next()}
+function sv(){ls("bystrzaki-pisz-save",G&&G.i<G.list.length?JSON.stringify({M:M,lv:lv,G:{list:G.list,i:G.i,ok:G.ok}}):"")}
+function ld(){try{var o=JSON.parse(ls("bystrzaki-pisz-save")||"null");return o&&o.G&&o.G.i<o.G.list.length?o:null}catch(e){return null}}
+function resume(){var o=ld();if(!o)return;M=o.M;lv=o.lv;G=o.G;next()}
+function start(m){M=m;var pool=shuffle(WL.filter(function(w){return LV[lv].f(w[0])&&(m!=="trace"||w[0].length<=6)}));G={list:pool.slice(0,8),i:0,ok:0};sv();next()}
 function topBar(){return '<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>'+({tiles:"🔤 Ułóż z liter",abc:"🅰️ Cały alfabet",trace:"✍️ Pisz palcem"})[M]+'</h2></div><div class="prog"><i style="width:'+(G.i/G.list.length*100)+'%"></i></div>'}
 function sayW(){say(G.w[0].toLowerCase())}
-function next(){if(G.i>=G.list.length)return end();G.w=G.list[G.i];G.pos=0;G.err=0;var w=G.w[0];
+function next(){sv();if(G.i>=G.list.length)return end();G.w=G.list[G.i];G.pos=0;G.err=0;var w=G.w[0];
  var h=topBar()+'<div class="panel"><div class="pic" onclick="sayW()">'+G.w[1]+'</div><p style="margin:0;color:var(--muted)">Dotknij obrazka, żeby usłyszeć słowo</p>';
  if(M==="trace"){h+='<canvas class="cv" id="cv" width="1200" height="600"></canvas><div class="row"><button class="btn" onclick="clr()">🧽 Zmaż</button><button class="btn main" onclick="judge()">✔ Gotowe</button></div>'}
  else{h+='<div class="slots">'+w.split("").map(function(c,i){return '<div class="slot'+(i===0?" cur":"")+'" id="s'+i+'"></div>'}).join("")+'</div>';

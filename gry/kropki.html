@@ -78,9 +78,12 @@ function resample(p,k){var segs=[],tot=0;for(var i=0;i<p.length;i++){var a=p[i],
  var ord=segs.map(function(l,i){return [l/tot*extra-add[i],i]}).sort(function(a,b){return b[0]-a[0]});for(var r=0;r<rest;r++)add[ord[r][1]]++;
  p.forEach(function(a,i){out.push(a);var b=p[(i+1)%p.length];for(var j=1;j<=add[i];j++){var t=j/(add[i]+1);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}});return out}
 function menu(){try{speechSynthesis.cancel()}catch(e){}
- app.innerHTML='<p class="hello">Łącz kropki po kolei: 1, 2, 3… i zobacz, co powstanie! ✏️</p><div class="row">'+LV.map(function(L,i){return '<button class="btn'+(i===lv?" on":"")+'" onclick="setLv('+i+')">'+L.n+'</button>'}).join("")+'</div><div class="tiles">'+
+ app.innerHTML='<p class="hello">Łącz kropki po kolei: 1, 2, 3… i zobacz, co powstanie! ✏️</p><div class="row">'+LV.map(function(L,i){return '<button class="btn'+(i===lv?" on":"")+'" onclick="setLv('+i+')">'+L.n+'</button>'}).join("")+'</div>'+(ld()?'<div class="row"><button class="btn main" style="font-size:20px" onclick="resume()">▶ Kontynuuj obrazek '+(ld().i+1)+' – kropka '+(ld().at+1)+'</button></div>':'')+'<div class="tiles">'+
  SH.map(function(s,i){var d=ls("bystrzaki-kropki-d"+i);return '<button class="tile" style="background:#fff" onclick="start('+i+')"><span class="ic">'+(d?s.e:"❓")+'</span><b>Obrazek '+(i+1)+'</b><small>'+(d?s.n+" ✅":"co to będzie?")+'</small></button>'}).join("")+'</div>'+
  '<div class="parent">👨‍👩‍👧 <b>Dla rodzica:</b> Dziecko dotyka kropek po kolei albo rysuje palcem od kropki do kropki. Lektor czyta numer każdej kropki. Następna kropka świeci, gdy dziecko się zgubi. Poziom „Do 10” jest dla przedszkolaka, „Do 20” i „Do 30” ćwiczą liczenie dalej. Po połączeniu wszystkich kropek obrazek się koloruje.</div>'}
+function ld(){try{var o=JSON.parse(ls("bystrzaki-kropki-save")||"null");return o&&o.at>0?o:null}catch(e){return null}}
+function sv(){ls("bystrzaki-kropki-save",G&&!G.done&&G.at>0?JSON.stringify({i:G.i,lv:lv,at:G.at}):"")}
+function resume(){var o=ld();if(!o)return;lv=o.lv;start(o.i);G.at=o.at;draw();document.getElementById("fb").textContent="Teraz kropka numer "+(G.at+1)+" ✨";say("Teraz kropka numer "+(G.at+1)+".")}
 function setLv(i){lv=i;ls("bystrzaki-kropki-lv",i);menu()}
 var cv,cx,S=1000;
 function start(i){var sh=SH[i],k=Math.max(LV[lv].k,0),pts=resample(sh.p,k).map(function(q){return [80+q[0]*8.4,80+q[1]*8.4]});G={i:i,pts:pts,at:0,miss:0,done:false};
@@ -88,7 +91,7 @@ function start(i){var sh=SH[i],k=Math.max(LV[lv].k,0),pts=resample(sh.p,k).map(f
  cv=document.getElementById("cv");cx=cv.getContext("2d");draw();say("Zacznij od kropki numer 1.");
  var drag=false;function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*S/r.width,(e.clientY-r.top)*S/r.height]}
  cv.addEventListener("pointerdown",function(e){drag=true;try{cv.setPointerCapture(e.pointerId)}catch(_){ }hit(pos(e),true)});cv.addEventListener("pointermove",function(e){if(drag)hit(pos(e),false)});cv.addEventListener("pointerup",function(){drag=false});cv.addEventListener("pointercancel",function(){drag=false})}
-function hit(p,tap){if(G.done)return;var t=G.pts[G.at],R=tap?58:44;if(Math.hypot(p[0]-t[0],p[1]-t[1])<R){say(G.at+1);G.at++;if(G.at>=G.pts.length){G.done=true;win()}draw();return}
+function hit(p,tap){if(G.done)return;var t=G.pts[G.at],R=tap?58:44;if(Math.hypot(p[0]-t[0],p[1]-t[1])<R){say(G.at+1);G.at++;if(G.at>=G.pts.length){G.done=true;win()}sv();draw();return}
  if(tap){var near=G.pts.some(function(q,i){return i!==G.at&&Math.hypot(p[0]-q[0],p[1]-q[1])<R});if(near){G.miss++;var f=document.getElementById("fb");f.textContent="Teraz kropka numer "+(G.at+1)+" ✨";say("Teraz kropka numer "+(G.at+1)+".");draw(true)}}}
 function draw(glow){var sh=SH[G.i];cx.clearRect(0,0,S,S);
  if(G.done){cx.fillStyle=sh.c;cx.beginPath();G.pts.forEach(function(q,i){i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1])});cx.closePath();cx.fill()}
