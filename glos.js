@@ -14,9 +14,11 @@
   if(wait)setTimeout(function(){orig0(u)},wait);else orig0(u);try{if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}}
  try{speechSynthesis.cancel=function(){lastCancel=Date.now();try{stopRec()}catch(e){}return oCancel()}}catch(e){}
  try{speechSynthesis.speak=function(u){
+  var pl=!u.lang||/^pl/i.test(u.lang);if(pl&&recOn()&&MLEFT>0){Q.push({u:u,pend:1});return}
   var hs=null;try{hs=recCan(u)}catch(e){}
-  if(!hs){try{if(!u.lang||/^pl/i.test(u.lang)){var v=chosen();if(v)u.voice=v;if(cfg.rate)u.rate=Math.max(.5,Math.min(1.6,(u.rate||1)*cfg.rate));if(cfg.pitch)u.pitch=cfg.pitch;}}catch(e){}}
+  if(!hs)applyV(u);
   Q.push({u:u,hs:hs});playNext()}}catch(e){}
+ function applyV(u){try{if(!u.lang||/^pl/i.test(u.lang)){var v=chosen();if(v)u.voice=v;if(cfg.rate)u.rate=Math.max(.5,Math.min(1.6,(u.rate||1)*cfg.rate));if(cfg.pitch)u.pitch=cfg.pitch;}}catch(e){}}
 
  // ---- Nagrany głos Cioci Mądrali (Google Chirp HD), z plików /glos/ ----
  var BASE=(document.currentScript&&document.currentScript.src||"").replace(/glos\.js.*$/,"")||"/";
@@ -26,7 +28,10 @@
  function sents(t){return nrm(t).replace(/([.!?…])\s+/g,"$1\n").split("\n").map(function(x){return x.trim()}).filter(Boolean)}
  function hh(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return ("0000000"+h.toString(16)).slice(-8)}
  function shardOf(h){return MAN[h][0]}
- var PRI={};["m.json?v=3","m2.json?v=3","m3.json?v=6","m4.json?v=1","m5.json?v=1","m6.json?v=1"].forEach(function(f,pi){try{fetch(BASE+"glos/"+f).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.i){MAN=MAN||{};for(var k in j.i){if(!(PRI[k]>pi)){MAN[k]=j.i[k];PRI[k]=pi}}}}).catch(function(){})}catch(e){}});
+ var PRI={},MF=["m.json?v=3","m2.json?v=3","m3.json?v=6","m4.json?v=1","m5.json?v=1","m6.json?v=1","m7.json?v=1"],MLEFT=MF.length;function mdone(){MLEFT--;if(MLEFT<=0){MLEFT=0;resolvePend()}}setTimeout(function(){if(MLEFT>0){MLEFT=0;resolvePend()}},7000);
+ function getM(f,pi,tr){fetch(BASE+"glos/"+f).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(j&&j.i){MAN=MAN||{};for(var k in j.i){if(!(PRI[k]>pi)){MAN[k]=j.i[k];PRI[k]=pi}}}mdone()}).catch(function(){if(tr<2)setTimeout(function(){getM(f,pi,tr+1)},800);else mdone()})}
+ MF.forEach(function(f,pi){try{getM(f,pi,0)}catch(e){mdone()}});
+ function resolvePend(){for(var i=0;i<Q.length;i++){var it=Q[i];if(it.pend){it.pend=0;try{it.hs=recCan(it.u)}catch(e){it.hs=null}if(!it.hs)applyV(it.u)}}playNext()}
  function loadShard(n){if(SH[n])return Promise.resolve(SH[n]);if(SHL[n])return SHL[n];
   SHL[n]=fetch(BASE+"glos/"+(typeof n==="number"?"s"+n:n)+".bin?v="+(String(n).charAt(0)==="u"?6:2)).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){SH[n]=b;return b});SHL[n].catch(function(){SHL[n]=null});return SHL[n]}
  var SIL="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABQAAAqAAbW1tbW1tbW1tbW1tbW1tbW1tbZKSkpKSkpKSkpKSkpKSkpKSkpKStra2tra2tra2tra2tra2tra2trbb29vb29vb29vb29vb29vb29vb2///////////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQEUAAAAAAAAAKgvT9A1gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV";
@@ -36,21 +41,21 @@
  function recCan(u){if(!recOn()||!MAN)return null;try{if(u.lang&&!/^pl/i.test(u.lang))return null}catch(e){}
   var ss=sents(u.text);if(!ss.length)return null;var hs=[];for(var i=0;i<ss.length;i++){var r=look(ss[i]);if(!r)return null;hs=hs.concat(r)}return hs}
  function cl(x){return String(x).replace(/^[\s,.:;!?…–—-]+|[\s,.:;!?…–—-]+$/g,"")}
- function one(x){var a=x.toLowerCase(),h=hh(a);if(MAN[h])return h;h=hh(cl(a));return MAN[h]?h:null}
+ function one(x){var a=x.toLowerCase(),h;if(window.BZ_VP){h=hh(window.BZ_VP+cl(a));if(MAN[h])return h}h=hh(a);if(MAN[h])return h;h=hh(cl(a));return MAN[h]?h:null}
  function pieces(x,re){var ps=x.split(re),out=[];for(var i=0;i<ps.length;i++){var t=cl(ps[i]);if(!t)continue;var h=one(t);if(!h)return null;out.push(h)}return out.length?out:null}
  function look(x){var h=one(x);if(h)return [h];return pieces(x,/(\d+)/)||pieces(x,/,\s*/)||(function(){var ps=x.split(/,\s*/),out=[];for(var i=0;i<ps.length;i++){var t=cl(ps[i]);if(!t)continue;var r=one(t)?[one(t)]:pieces(t,/(\d+)/);if(!r)return null;out=out.concat(r)}return out.length?out:null})()}
  function fire(u,ev){try{if(typeof u["on"+ev]==="function")u["on"+ev]({type:ev,utterance:u})}catch(e){}}
  function ttsItem(it,g){var done=false;function fin(){if(done)return;done=true;if(g!==GEN)return;CUR=null;playNext()}
   try{it.u.addEventListener("end",fin);it.u.addEventListener("error",fin)}catch(e){}
   setTimeout(fin,Math.min(20000,1800+String(it.u.text||"").length*120/(it.u.rate||1)));orig(it.u)}
- function playNext(){if(CUR||!Q.length)return;var it=Q.shift();CUR=it;var g=GEN;
+ function playNext(){if(CUR||!Q.length||Q[0].pend)return;var it=Q.shift();CUR=it;var g=GEN;
   if(!it.hs){ttsItem(it,g);return}
   Promise.all(it.hs.map(function(h){return loadShard(shardOf(h))})).then(function(){if(g!==GEN)return;
    if(!AU){AU=new Audio();AU.preload="auto"}var k=0;fire(it.u,"start");
    function step(){if(g!==GEN)return;if(k>=it.hs.length){CUR=null;fire(it.u,"end");playNext();return}
     var h=it.hs[k++],e=MAN[h],buf=SH[e[0]];if(!buf){step();return}if(AU.__u)try{URL.revokeObjectURL(AU.__u)}catch(x){}AU.__u=URL.createObjectURL(new Blob([buf.slice(e[1],e[1]+e[2])],{type:"audio/mpeg"}));AU.src=AU.__u;try{var rr=(it.u.rate||1)/0.95;AU.playbackRate=Math.max(.6,Math.min(1.4,rr))*(cfg.rate||1)}catch(x){}
-    AU.onended=function(){setTimeout(step,k<it.hs.length?120:0)};var p=AU.play();if(p&&p.catch)p.catch(function(){if(g!==GEN)return;it.hs=null;ttsItem(it,g)})}
-   step()}).catch(function(){if(g!==GEN)return;it.hs=null;ttsItem(it,g)})}
+    AU.onended=function(){setTimeout(step,k<it.hs.length?120:0)};var p=AU.play();if(p&&p.catch)p.catch(function(){if(g!==GEN)return;setTimeout(function(){if(g!==GEN)return;var p2=AU.play();if(p2&&p2.catch)p2.catch(function(){if(g!==GEN)return;it.hs=null;applyV(it.u);ttsItem(it,g)})},250)})}
+   step()}).catch(function(){if(g!==GEN)return;if(!it.rt){it.rt=1;CUR=null;Q.unshift(it);setTimeout(playNext,600);return}it.hs=null;applyV(it.u);ttsItem(it,g)})}
  var SAMPLE="Cześć! Jestem Ciocia Mądrala. Zagramy razem?";
  function css(){if(document.getElementById("bz-glos-css"))return;var s=document.createElement("style");s.id="bz-glos-css";
   s.textContent="#bzg{position:fixed;right:12px;bottom:12px;z-index:9999;background:#2b2d42;color:#fff;border:none;font:700 15px system-ui,sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.25);cursor:pointer}"+

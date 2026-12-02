@@ -68,7 +68,7 @@
   if(u>seen){seen=u;S.setItem("bystrzaki-seen",u);toast(u);var c=document.getElementById("bzp");if(c)c.lastChild&&(c.innerHTML='<span class="a">'+me().a+'</span>'+(me().n||"Kto gra?")+' · ⭐'+total())}}
  function bar(){if(!document.getElementById("bzbar")){var d=document.createElement("div");d.id="bzbar";document.body.appendChild(d)}}
  function back(){if(!inGame)return;var h=document.querySelector("header");if(!h||document.getElementById("bzback"))return;var b=document.createElement("button");b.id="bzback";b.type="button";b.innerHTML="⬅<span class=\"bzt\"> Menu</span>";b.setAttribute("aria-label","Wróć do menu gry");
-  b.onclick=function(e){e.stopPropagation();try{speechSynthesis.cancel()}catch(_){}document.querySelectorAll("#bzpw,#bzpp,#bzgp").forEach(function(x){x.remove()});if(typeof window.menu==="function"&&!window.__bzAtMenu){try{window.menu()}catch(_){}window.__bzAtMenu=true;window.scrollTo(0,0)}else location.href="../index.html"};h.insertBefore(b,h.firstChild)}
+  b.onclick=function(e){e.stopPropagation();try{speechSynthesis.cancel()}catch(_){}document.querySelectorAll("#bzpw,#bzpp,#bzgp").forEach(function(x){x.remove()});var lv=document.getElementById("bzlv");if(lv){lv.remove();return}var ib=[].slice.call(document.querySelectorAll("main button,#app button,main .back,#app .back")).filter(function(x){return x.offsetParent&&!x.closest("header,#bzbar")&&/^\s*(⬅|←)/.test(x.textContent||"")})[0];if(ib){ib.click();window.scrollTo(0,0);setTimeout(function(){var still=[].slice.call(document.querySelectorAll("main button,#app button,main .back,#app .back")).some(function(x){return x.offsetParent&&!x.closest("header,#bzbar")&&/^\s*(⬅|←)/.test(x.textContent||"")});window.__bzAtMenu=!still},0);return}if(typeof window.menu==="function"&&!window.__bzAtMenu){try{window.menu()}catch(_){}window.__bzAtMenu=true;window.scrollTo(0,0)}else location.href="../index.html"};h.insertBefore(b,h.firstChild)}
  function start(){bar();back();window.__bzAtMenu=true;document.addEventListener("click",function(e){if(!e.target.closest("#bzback,#bzbar,#bzp,#home,#bzg,#bzgl,#bzpw,#bzpp,#bzgp,#bzt"))window.__bzAtMenu=false},true);chip();tick();setInterval(tick,2500);
   // zadanie dnia: zapisz stan gwiazdek na początku dnia
   var day=new Date().toISOString().slice(0,10),snap;try{snap=JSON.parse(S.getItem("bystrzaki-day")||"null")}catch(e){snap=null}
@@ -80,5 +80,18 @@
  window.Bystrzaki.last=function(){try{return JSON.parse(S.getItem("bystrzaki-last")||"null")}catch(e){return null}};
  window.Bystrzaki.save=function(k,o){try{if(o==null)S.removeItem("bystrzaki-save-"+k);else S.setItem("bystrzaki-save-"+k,JSON.stringify(o))}catch(e){}};
  window.Bystrzaki.load=function(k){try{return JSON.parse(S.getItem("bystrzaki-save-"+k)||"null")}catch(e){return null}};
+
+ // ---- wybór poziomu trudności przy wejściu do gry / podgrupy ----
+ window.Bystrzaki.levels=function(o){var old=document.getElementById("bzlv");if(old)old.remove();
+  var k="bystrzaki-lvl-"+(o.key||"x"),last=S.getItem(k);var it=o.items||[{n:"Łatwy",s:"na początek",v:0},{n:"Średni",s:"trochę trudniej",v:1},{n:"Trudny",s:"dla mistrzów",v:2}];
+  var col=["#06d6a0","#ffd166","#ef476f","#b197fc","#4cc9f0","#ff9f1c"],ic=["🟢","🟡","🔴","🟣","🔵","🟠"];
+  var d=document.createElement("div");d.id="bzlv";d.setAttribute("style","position:fixed;inset:0;z-index:9000;background:rgba(43,45,66,.55);display:flex;align-items:center;justify-content:center;padding:14px");
+  d.innerHTML='<div style="background:#fff;border-radius:26px;padding:18px 16px;width:min(460px,100%);max-height:92vh;overflow:auto;text-align:center;font-family:Andika,system-ui,sans-serif;color:#2b2d42"><div style="font:800 24px \'Baloo 2\',sans-serif;margin-bottom:4px">'+(o.title||"")+'</div><div style="font-size:17px;margin-bottom:12px">Wybierz poziom 👇</div>'+
+   it.map(function(x,i){var on=last!==null&&String(x.v)===last;return '<button data-i="'+i+'" style="display:flex;align-items:center;gap:12px;width:100%;margin:8px 0;border:none;border-radius:18px;padding:12px 14px;cursor:pointer;text-align:left;background:'+col[i%6]+'22;box-shadow:inset 0 0 0 '+(on?4:2)+'px '+col[i%6]+';font-family:inherit;color:#2b2d42"><span style="font-size:30px">'+(x.ic||ic[i%6])+'</span><span style="flex:1"><b style="font:800 21px \'Baloo 2\',sans-serif;display:block">'+x.n+(on?' ⭐':'')+'</b><small style="font-size:14px">'+(x.s||"")+'</small></span></button>'}).join("")+
+   '<button data-x="1" style="margin-top:6px;border:none;background:none;font:700 16px inherit;color:#6b7090;cursor:pointer">⬅ Wróć</button></div>';
+  document.body.appendChild(d);
+  d.addEventListener("click",function(e){var b=e.target.closest("button");if(!b){if(e.target===d)d.remove();return}if(b.dataset.x){d.remove();return}var x=it[+b.dataset.i];S.setItem(k,String(x.v));d.remove();try{o.cb(x.v,x)}catch(er){console.error(er)}});
+  try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance("Wybierz poziom.");u.lang="pl-PL";speechSynthesis.speak(u)}catch(e){}};
+ window.Bystrzaki.lastLevel=function(key,def){var v=S.getItem("bystrzaki-lvl-"+key);return v===null?def:v};
 
 })();
