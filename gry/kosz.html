@@ -55,6 +55,7 @@ main{max-width:760px;margin:0 auto;padding:16px 14px 110px}
 .ball{width:74px;height:74px;border-radius:50%;border:none;cursor:grab;font:800 28px "Baloo 2";color:#fff;position:relative;touch-action:none;box-shadow:inset 0 0 0 3px #7a2e00,0 5px 0 rgba(0,0,0,.25)}
 .ball::before{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(90deg,transparent 47%,rgba(122,46,0,.6) 47% 53%,transparent 53%),linear-gradient(0deg,transparent 47%,rgba(122,46,0,.6) 47% 53%,transparent 53%)}
 .ball span{position:relative;z-index:1;text-shadow:0 2px 0 #7a2e00}
+.court .fb{position:absolute;left:10px;right:10px;top:150px;z-index:8;margin:0;pointer-events:none;font:800 22px "Baloo 2";text-align:center;min-height:0}.court .fb:empty{display:none}.court .fb{background:rgba(255,255,255,.92);border-radius:16px;padding:6px 10px;box-shadow:0 3px 0 rgba(0,0,0,.1)}.court .fb.ok{color:#06a77d}.court .fb.no{color:#d62839}
 .fly{position:absolute;z-index:7;pointer-events:none;width:64px;height:64px;border-radius:50%;box-shadow:inset 0 0 0 3px #7a2e00;display:flex;align-items:center;justify-content:center;font:800 24px "Baloo 2";color:#fff}
 .sb{display:flex;align-items:center;justify-content:space-between;background:#2b2d42;color:#fff;border-radius:18px;padding:8px 12px;margin-bottom:10px;font:800 18px "Baloo 2"}
 .sb .pts{font:800 30px monospace;color:#ffd166;min-width:46px;text-align:center}.sb .mid{font-size:14px;color:#cbd5e1;text-align:center}
@@ -88,7 +89,7 @@ var PRAISE=["Brawo!","Super!","Świetnie!","Pięknie!","Doskonale!","Wspaniale!"
 var COURTS=[{id:"podworko",n:"Podwórko",e:"🏡",sky:"#bde0fe",fl:"#f4a261",need:0},{id:"hala",n:"Hala",e:"🏟️",sky:"#e9ecef",fl:"#d4a373",need:5},{id:"plaza",n:"Plaża",e:"🏖️",sky:"#90e0ef",fl:"#ffe8a3",need:15},{id:"kosmos",n:"Kosmos",e:"🚀",sky:"#1b1b3a",fl:"#5a189a",need:30},{id:"snieg",n:"Śnieg",e:"❄️",sky:"#dbeafe",fl:"#f8fafc",need:50}];
 var BALLS=[{id:"zwykla",n:"Pomarańczowa",bg:"radial-gradient(circle at 35% 30%,#ffb26b 0 12%,transparent 13%),#e8590c",need:0},{id:"teczowa",n:"Tęczowa",bg:"conic-gradient(#ef476f,#ffd166,#06d6a0,#4cc9f0,#b197fc,#ef476f)",need:10},{id:"zlota",n:"Złota",bg:"radial-gradient(circle at 35% 30%,#fff3bf 0 14%,transparent 15%),#e9b200",need:25},{id:"gwiazdki",n:"W gwiazdki",bg:"radial-gradient(circle at 30% 30%,#fff 0 6%,transparent 7%),radial-gradient(circle at 70% 60%,#fff 0 5%,transparent 6%),#7b2cbf",need:40}];
 var MASC=["🦉","🐯","🦁","🐻","🐼","🐸","🦊","🐶","🐱","🦄"],SHIRT=["#4cc9f0","#ef476f","#06d6a0","#ffd166","#b197fc","#ff8c42"];
-var OPP=[{n:"Lisy",e:"🦊",p:.3},{n:"Żubry",e:"🦬",p:.4},{n:"Orły",e:"🦅",p:.5},{n:"Rekiny",e:"🦈",p:.6},{n:"Smoki",e:"🐉",p:.68}];
+var OPP=[{n:"Lisy",i:"Lisami",e:"🦊",p:.3},{n:"Żubry",i:"Żubrami",e:"🦬",p:.4},{n:"Orły",i:"Orłami",e:"🦅",p:.5},{n:"Rekiny",i:"Rekinami",e:"🦈",p:.6},{n:"Smoki",i:"Smokami",e:"🐉",p:.68}];
 function T(){var d={n:"Bystrzaki",e:"🦉",c:"#4cc9f0",court:"podworko",ball:"zwykla"};try{var o=JSON.parse(ls("bystrzaki-kosz-team")||"null");if(o)for(var k in o)d[k]=o[k]}catch(e){}return d}
 function saveT(t){ls("bystrzaki-kosz-team",JSON.stringify(t))}
 function esc(s){return String(s).replace(/[<>&"]/g,"")}
@@ -118,7 +119,7 @@ function lvThen(title,go){if(!window.Bystrzaki||!Bystrzaki.levels)return go();By
 function tourney(){var tour=+(ls("bystrzaki-kosz-turniej")||0);if(tour>=5){tour=0;ls("bystrzaki-kosz-turniej",0)}
  var h='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>🏆 Turniej Bystrzaków</h2></div><div class="panel">';
  OPP.forEach(function(o,i){var st=i<tour?"✅":i===tour?"▶":"🔒";h+='<div style="display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid #eee;'+(i>tour?"opacity:.45":"")+'"><span style="font-size:30px">'+o.e+'</span><b style="flex:1;text-align:left">Mecz '+(i+1)+': '+o.n+'</b><small>'+TASKS[STAGE[i]].ic+' '+TASKS[STAGE[i]].n+'</small><span style="font-size:24px">'+st+'</span></div>'});
- h+='<div class="row"><button class="btn main" onclick="lvThen(\'🏆 Mecz z '+OPP[tour].n+'\',function(){match({opp:'+tour+',task:\''+STAGE[tour]+'\',tour:1})})">▶ Graj mecz '+(tour+1)+'</button></div></div>';app.innerHTML=h;say("Turniej Bystrzaków. Wygraj pięć meczów i zdobądź puchar!")}
+ h+='<div class="row"><button class="btn main" onclick="lvThen(\'🏆 Mecz z '+OPP[tour].i+'\',function(){match({opp:'+tour+',task:\''+STAGE[tour]+'\',tour:1})})">▶ Graj mecz '+(tour+1)+'</button></div></div>';app.innerHTML=h;say("Turniej Bystrzaków. Wygraj pięć meczów i zdobądź puchar!")}
 function quick(){var h='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>🏀 Szybki mecz</h2></div><div class="tiles">';
  for(var k in TASKS){var m=TASKS[k];h+='<button class="tile" style="background:'+m.c+'" onclick="start(\''+k+'\')"><span class="ic">'+m.ic+'</span><b>'+m.n+'</b></button>'}
  app.innerHTML=h+'</div>'}
@@ -140,17 +141,18 @@ function match(o){var t=T();S={o:o,shot:0,N:o.train?999:o.duo?12:10,me:0,op:0,hi
  if(o.train){clearInterval(window.__kt);window.__kt=setInterval(function(){var el=document.getElementById("tm");var left=Math.max(0,Math.ceil((S.end-Date.now())/1000));if(el)el.textContent=left+" s";if(left<=0){clearInterval(window.__kt);endMatch()}},250)}
  say(o.train?"Start! Masz sześćdziesiąt sekund.":o.duo?"Gramy na zmianę. Zaczyna pierwszy gracz.":"Mecz z drużyną: "+OPP[o.opp].n+". Powodzenia!");pickShot()}
 function sbHTML(){var t=T(),o=S.o;if(o.train)return '<div class="sb"><span>'+t.e+' '+esc(t.n)+'</span><span class="mid">trening</span><span class="pts">'+S.hits+'</span></div>';
- if(o.duo)return '<div class="sb"><span style="'+(S.turn===0?"color:#ffd166":"")+'">'+esc(o.duo[0])+'</span><span class="pts">'+S.p[0]+'</span><span class="mid">rzut '+(Math.floor(S.shot/2)+1)+'/6</span><span class="pts">'+S.p[1]+'</span><span style="'+(S.turn===1?"color:#ffd166":"")+'">'+esc(o.duo[1])+'</span></div>';
- var op=OPP[o.opp];return '<div class="sb"><span style="color:'+t.c+'">'+t.e+' '+esc(t.n)+'</span><span class="pts">'+S.me+'</span><span class="mid">'+(S.shot<5?"1. kwarta":"2. kwarta")+'<br>rzut '+(S.shot+1)+'/10</span><span class="pts">'+S.op+'</span><span>'+op.n+' '+op.e+'</span></div>'}
+ if(o.duo)return '<div class="sb"><span style="'+(S.turn===0?"color:#ffd166":"")+'">'+esc(o.duo[0])+'</span><span class="pts">'+S.p[0]+'</span><span class="mid">rzut '+Math.min(Math.floor(S.shot/2)+1,6)+'/6</span><span class="pts">'+S.p[1]+'</span><span style="'+(S.turn===1?"color:#ffd166":"")+'">'+esc(o.duo[1])+'</span></div>';
+ var op=OPP[o.opp];return '<div class="sb"><span style="color:'+t.c+'">'+t.e+' '+esc(t.n)+'</span><span class="pts">'+S.me+'</span><span class="mid">'+(S.shot<5?"1. kwarta":"2. kwarta")+'<br>rzut '+Math.min(S.shot+1,10)+'/10</span><span class="pts">'+S.op+'</span><span>'+op.n+' '+op.e+'</span></div>'}
+function upSB(){var a=document.querySelector(".sb");if(!a)return;var d=document.createElement("div");d.innerHTML=sbHTML();a.replaceWith(d.firstChild)}
 function courtHTML(inner){var c=court();return '<div class="court" id="court" style="background:'+c.sky+'"><div class="floor" style="background:'+c.fl+'"></div><div class="line3"></div><div class="line2"></div>'+(c.id==="kosmos"?'<div style="position:absolute;left:20px;top:40px;font-size:26px">⭐</div><div style="position:absolute;right:30px;top:90px;font-size:22px">🪐</div>':c.id==="snieg"?'<div style="position:absolute;left:24px;top:30px;font-size:26px">❄️</div><div style="position:absolute;right:28px;top:70px;font-size:22px">⛄</div>':c.id==="plaza"?'<div style="position:absolute;right:24px;top:24px;font-size:30px">☀️</div>':'')+
  '<div class="hoop" id="hoop" style="left:50%"><div class="board"></div><div class="rim"></div><div class="net" id="net"></div></div>'+(S.o.train?'<div class="timer" id="tm">60 s</div>':'')+inner+'</div>'}
 function pickShot(){if(!S.o.train&&S.shot>=S.N)return endMatch();
  if(S.o.train){S.val=2;return shotTask()}
  var who=S.o.duo?esc(S.o.duo[S.turn])+", ":"";
- app.innerHTML=sbHTML()+courtHTML('<div class="info">'+who+'skąd rzucasz?</div><div class="choose"><button class="btn" style="background:#06d6a0" onclick="S.val=2;shotTask()">🏀 Za 2<br><small style="font:400 13px Andika">łatwiejsze</small></button><button class="btn" style="background:#ef476f;color:#fff" onclick="S.val=3;shotTask()">🔥 Za 3<br><small style="font:400 13px Andika">trudniejsze</small></button></div>')+'<div class="fb" id="fb"></div>';
+ app.innerHTML=sbHTML()+courtHTML('<div class="info">'+who+'skąd rzucasz?</div><div class="choose"><button class="btn" style="background:#06d6a0" onclick="S.val=2;shotTask()">🏀 Za 2<br><small style="font:400 13px Andika">łatwiejsze</small></button><button class="btn" style="background:#ef476f;color:#fff" onclick="S.val=3;shotTask()">🔥 Za 3<br><small style="font:400 13px Andika">trudniejsze</small></button></div><div class="fb" id="fb"></div>')
  moveHoop();say("Rzucasz za dwa czy za trzy?")}
 function shotTask(){var tk=TASKS[S.o.task]||TASKS.add10,t=S.val===3?tk.h():tk.e();S.t=t;var nb=KLV+2,opts=[t.a],sp=Math.max(2,Math.round(t.a*0.2)),tr=0;while(opts.length<nb&&tr++<200){var x=t.a+rnd(-sp-1,sp+1);if(x>=0&&opts.indexOf(x)<0)opts.push(x)}shuffle(opts);
- app.innerHTML=sbHTML()+courtHTML('<div class="task">'+t.q+'</div><div class="info" style="top:auto;bottom:100px;font-size:15px">'+(KLV===0?"Dotknij piłki z dobrym wynikiem":"Przeciągnij piłkę palcem w górę, do kosza")+(S.val===3?" · rzut za 3 🔥":"")+'</div><div class="balls" id="balls">'+opts.map(function(o){return '<button class="ball" data-v="'+o+'" style="background:'+ballBg()+'"><span>'+o+'</span></button>'}).join("")+'</div>')+'<div class="fb" id="fb"></div>';
+ app.innerHTML=sbHTML()+courtHTML('<div class="task">'+t.q+'</div><div class="info" style="top:auto;bottom:100px;font-size:15px">'+(KLV===0?"Dotknij piłki z dobrym wynikiem":"Przeciągnij piłkę palcem w górę, do kosza")+(S.val===3?" · rzut za 3 🔥":"")+'</div><div class="balls" id="balls">'+opts.map(function(o){return '<button class="ball" data-v="'+o+'" style="background:'+ballBg()+'"><span>'+o+'</span></button>'}).join("")+'</div><div class="fb" id="fb"></div>')
  moveHoop();say(t.s);bindBalls()}
 function moveHoop(){cancelAnimationFrame(window.__ka);var hp=document.getElementById("hoop");if(!hp)return;var cw=document.getElementById("court").clientWidth;S.hx=cw/2;if(KLV<2){hp.style.left=S.hx+"px";return}
  var t0=performance.now(),amp=Math.min(110,cw/2-90),spd=S.o.opp>=3?0.0024:0.0017;(function f(ts){var x=cw/2+Math.sin((ts-t0)*spd)*amp;S.hx=x;hp.style.left=x+"px";window.__ka=requestAnimationFrame(f)})(t0)}
@@ -168,7 +170,7 @@ function shoot(btn,slope,auto){document.querySelectorAll(".ball").forEach(functi
  function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/D),x=x0+(tx-x0)*p,y=y0+(yH-y0)*p-230*p*(1-p);f.style.left=x+"px";f.style.top=y+"px";f.style.transform="rotate("+(p*540)+"deg) scale("+(1-p*.25)+")";if(p<1)requestAnimationFrame(step);else land(x)}
  function land(x){var aimOk=auto||Math.abs((x+32)-S.hx)<tol,hit=ok&&aimOk,fb=document.getElementById("fb");
   if(hit){f.style.transition="top .35s ease-in";f.style.top="170px";document.getElementById("net").classList.add("swish");S.hits++;var pts=S.val;
-   if(S.o.duo)S.p[S.turn]+=pts;else S.me+=pts;fb.className="fb ok";fb.textContent="🏀 Kosz! +"+pts;say(pts===3?"Kosz za trzy punkty! Super!":"Kosz! Brawo!")}
+   if(S.o.duo)S.p[S.turn]+=pts;else S.me+=pts;setTimeout(function(){f.style.transition="top .3s ease-in,opacity .3s";f.style.top="230px";f.style.opacity="0"},380);upSB();fb.className="fb ok";fb.textContent="🏀 Kosz! +"+pts;say(pts===3?"Kosz za trzy punkty! Super!":"Kosz! Brawo!")}
   else{f.style.transition="all .5s ease-out";f.style.left=(x+(x+32<S.hx?-90:90))+"px";f.style.top="300px";fb.className="fb no";
    if(!ok){fb.textContent="To nie ten wynik. Dobry wynik to "+S.t.a;say("To nie ten wynik. Dobry wynik to "+S.t.a)}else{fb.textContent="Wynik dobry, ale pudło! Celuj w kosz 🎯";say("Wynik dobry, ale pudło! Celuj w kosz.")}}
   setTimeout(function(){after(hit)},hit?1200:2100)}
@@ -176,7 +178,7 @@ function shoot(btn,slope,auto){document.querySelectorAll(".ball").forEach(functi
 function after(hit){var o=S.o;
  if(o.train){if(Date.now()<S.end)shotTask();return}
  if(o.duo){S.shot++;S.turn=1-S.turn;if(S.shot>=S.N)return endMatch();return pickShot()}
- var op=OPP[o.opp],r=Math.random()<op.p?(Math.random()<.3?3:2):0;S.op+=r;S.shot++;
+ var op=OPP[o.opp],r=Math.random()<op.p?(Math.random()<.3?3:2):0;S.op+=r;S.shot++;upSB();
  var fb=document.getElementById("fb");fb.className="fb";fb.textContent=op.e+" "+op.n+(r?" trafiają za "+r+"!":" pudłują!");say(op.n+(r?" trafiają.":" pudłują."));
  setTimeout(function(){if(S.shot===5&&S.shot<S.N){var d=S.me-S.op;fb.textContent="Koniec 1. kwarty – "+S.me+" : "+S.op;say(d>0?"Koniec pierwszej kwarty. Prowadzimy!":d<0?"Koniec pierwszej kwarty. Przegrywamy, do dzieła!":"Koniec pierwszej kwarty. Remis!");setTimeout(pickShot,2200)}else pickShot()},1300)}
 function endMatch(){cancelAnimationFrame(window.__ka);clearInterval(window.__kt);var o=S.o,t=T(),h,s;

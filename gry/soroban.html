@@ -72,6 +72,7 @@ main{max-width:860px;margin:0 auto;padding:16px}
 .parent{background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 5px 0 #f1d2d2;font-size:16px;line-height:1.55}
 #home{position:fixed;left:12px;bottom:12px;z-index:9999;background:#2b2d42;color:#fff;text-decoration:none;font:700 15px system-ui,sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
 @media(max-width:520px){.rod{width:52px}.bead{width:50px;margin-left:-25px}.abacus{gap:8px;padding:10px 10px 38px}}
+@media(max-width:520px),(max-height:820px){.abacus{zoom:.74}}
 .bead.glow{box-shadow:0 0 0 5px #fff,0 0 0 10px #06d6a0;animation:glw 1s infinite}@keyframes glw{50%{box-shadow:0 0 0 5px #fff,0 0 0 14px rgba(6,214,160,.4)}}
 .bead.glow::after{content:'👆';position:absolute;right:-30px;top:4px;font-size:26px}
 </style>
@@ -106,7 +107,7 @@ function menu(){
  '<button class="tile" style="background:#ffb4a2" onclick="go(\'soroban\')"><span class="ic">🧮</span><b>Soroban</b><small>japońskie liczydło</small></button>'+
  '<button class="tile" style="background:#ffccd5" onclick="go(\'wisienki\')"><span class="ic">🍒</span><b>Wisienki</b><small>dodawanie przez 10</small></button>'+
  '<button class="tile" style="background:#cdb4db" onclick="go(\'kuku\')"><span class="ic">🎶</span><b>Tabliczka w rytmie</b><small>japońskie „kuku”</small></button>'+
- '<button class="tile" style="background:#fff" onclick="go(\'rodzic\')"><span class="ic">👨‍👩‍👧</span><b>Dla rodzica</b><small>jak ćwiczyć</small></button>'+
+ '<button class="tile" style="background:#fff" onclick="go(\'rodzic\')"><span class="ic">👪</span><b>Dla rodzica</b><small>jak ćwiczyć</small></button>'+
  '</div>';
 }
 
@@ -278,7 +279,7 @@ function kuAns(btn,n,ans,k){
 
 // ---------- RODZIC ----------
 function rodzic(){
- app.innerHTML='<div class="top"><button class="back" onclick="go(\'menu\')">⬅</button><h2>👨‍👩‍👧 Dla rodzica</h2></div><div class="parent">'+
+ app.innerHTML='<div class="top"><button class="back" onclick="go(\'menu\')">⬅</button><h2>👪 Dla rodzica</h2></div><div class="parent">'+
  '<p><b>🧮 Soroban</b> – japońskie liczydło. Każdy pręt to rząd wielkości (setki, dziesiątki, jedności). Żółty koralik nad belką to 5, czerwone pod belką to 1. Dziecko widzi, z czego składa się liczba, a z czasem liczy „w głowie”, wyobrażając sobie koraliki.</p>'+
  '<p><b>🍒 Wisienki</b> (sakuranbo keisan) – przy dodawaniu z przekroczeniem dziesiątki rozbijamy drugą liczbę na dwie części: jedna dopełnia do 10, druga to reszta. 8 + 5 = 8 + 2 + 3 = 13.</p>'+
  '<p><b>🎶 Tabliczka w rytmie</b> (kuku) – japońskie dzieci recytują tabliczkę mnożenia jak wierszyk. Rytm pomaga zapamiętać wyniki.</p>'+
