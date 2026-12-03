@@ -150,12 +150,12 @@ function pickShot(){if(!S.o.train&&S.shot>=S.N)return endMatch();
  if(S.o.train){S.val=2;return shotTask()}
  var who=S.o.duo?esc(S.o.duo[S.turn])+", ":"";
  app.innerHTML=sbHTML()+courtHTML('<div class="info">'+who+'skąd rzucasz?</div><div class="choose"><button class="btn" style="background:#06d6a0" onclick="S.val=2;shotTask()">🏀 Za 2<br><small style="font:400 13px Andika">łatwiejsze</small></button><button class="btn" style="background:#ef476f;color:#fff" onclick="S.val=3;shotTask()">🔥 Za 3<br><small style="font:400 13px Andika">trudniejsze</small></button></div><div class="fb" id="fb"></div>')
- moveHoop();say("Rzucasz za dwa czy za trzy?")}
+ moveHoop();say("Rzucasz za dwa czy za trzy?",true)}
 function shotTask(){var tk=TASKS[S.o.task]||TASKS.add10,t=S.val===3?tk.h():tk.e();S.t=t;var nb=KLV+2,opts=[t.a],sp=Math.max(2,Math.round(t.a*0.2)),tr=0;while(opts.length<nb&&tr++<200){var x=t.a+rnd(-sp-1,sp+1);if(x>=0&&opts.indexOf(x)<0)opts.push(x)}shuffle(opts);
  app.innerHTML=sbHTML()+courtHTML('<div class="task">'+t.q+'</div><div class="info" style="top:auto;bottom:100px;font-size:15px">'+(KLV===0?"Dotknij piłki z dobrym wynikiem":"Przeciągnij piłkę palcem w górę, do kosza")+(S.val===3?" · rzut za 3 🔥":"")+'</div><div class="balls" id="balls">'+opts.map(function(o){return '<button class="ball" data-v="'+o+'" style="background:'+ballBg()+'"><span>'+o+'</span></button>'}).join("")+'</div><div class="fb" id="fb"></div>')
  moveHoop();say(t.s);bindBalls()}
 function moveHoop(){cancelAnimationFrame(window.__ka);var hp=document.getElementById("hoop");if(!hp)return;var cw=document.getElementById("court").clientWidth;S.hx=cw/2;if(KLV<2){hp.style.left=S.hx+"px";return}
- var t0=performance.now(),amp=Math.min(110,cw/2-90),spd=S.o.opp>=3?0.0024:0.0017;(function f(ts){var x=cw/2+Math.sin((ts-t0)*spd)*amp;S.hx=x;hp.style.left=x+"px";window.__ka=requestAnimationFrame(f)})(t0)}
+ var t0=performance.now(),amp=Math.min(75,cw/2-90),spd=S.o.opp>=3?0.0013:0.001;(function f(ts){var x=cw/2+Math.sin((ts-t0)*spd)*amp;S.hx=x;hp.style.left=x+"px";window.__ka=requestAnimationFrame(f)})(t0)}
 function bindBalls(){document.querySelectorAll(".ball").forEach(function(b){var st=null;
  b.addEventListener("pointerdown",function(e){e.preventDefault();st={x:e.clientX,y:e.clientY,t:performance.now()};try{b.setPointerCapture(e.pointerId)}catch(_){}});
  b.addEventListener("pointermove",function(e){if(!st||KLV===0)return;b.style.transform="translate("+(e.clientX-st.x)+"px,"+(e.clientY-st.y)+"px)"});
@@ -165,10 +165,10 @@ function bindBalls(){document.querySelectorAll(".ball").forEach(function(b){var 
   shoot(b,dx/(-dy),false)})})}
 function shoot(btn,slope,auto){document.querySelectorAll(".ball").forEach(function(x){x.style.pointerEvents="none"});
  var court=document.getElementById("court"),cr=court.getBoundingClientRect(),br=btn.getBoundingClientRect(),v=+btn.dataset.v,ok=v===S.t.a;
- var x0=br.left-cr.left+5,y0=br.top-cr.top+5,yH=118,dist=y0-yH,tx=auto?S.hx-32:(x0+slope*dist*1.15),D=850,f=document.createElement("div");
+ var x0=br.left-cr.left+5,y0=br.top-cr.top+5,yH=118,dist=y0-yH,tx=auto?S.hx-32:(x0+slope*dist*1.15),D=850,aim0=auto||Math.abs(tx+32-S.hx)<(KLV===1?60:70),f=document.createElement("div");
  f.className="fly";f.style.background=ballBg();f.innerHTML=v;court.appendChild(f);btn.style.visibility="hidden";var t0=null,tol=KLV===1?52:40;
- function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/D),x=x0+(tx-x0)*p,y=y0+(yH-y0)*p-230*p*(1-p);f.style.left=x+"px";f.style.top=y+"px";f.style.transform="rotate("+(p*540)+"deg) scale("+(1-p*.25)+")";if(p<1)requestAnimationFrame(step);else land(x)}
- function land(x){var aimOk=auto||Math.abs((x+32)-S.hx)<tol,hit=ok&&aimOk,fb=document.getElementById("fb");
+ function step(ts){if(!t0)t0=ts;if(aim0)tx=S.hx-32;var p=Math.min(1,(ts-t0)/D),x=x0+(tx-x0)*p,y=y0+(yH-y0)*p-230*p*(1-p);f.style.left=x+"px";f.style.top=y+"px";f.style.transform="rotate("+(p*540)+"deg) scale("+(1-p*.25)+")";if(p<1)requestAnimationFrame(step);else land(x)}
+ function land(x){var aimOk=aim0,hit=ok&&aimOk,fb=document.getElementById("fb");
   if(hit){f.style.transition="top .35s ease-in";f.style.top="170px";document.getElementById("net").classList.add("swish");S.hits++;var pts=S.val;
    if(S.o.duo)S.p[S.turn]+=pts;else S.me+=pts;setTimeout(function(){f.style.transition="top .3s ease-in,opacity .3s";f.style.top="230px";f.style.opacity="0"},380);upSB();fb.className="fb ok";fb.textContent="🏀 Kosz! +"+pts;say(pts===3?"Kosz za trzy punkty! Super!":"Kosz! Brawo!")}
   else{f.style.transition="all .5s ease-out";f.style.left=(x+(x+32<S.hx?-90:90))+"px";f.style.top="300px";fb.className="fb no";
@@ -179,8 +179,8 @@ function after(hit){var o=S.o;
  if(o.train){if(Date.now()<S.end)shotTask();return}
  if(o.duo){S.shot++;S.turn=1-S.turn;if(S.shot>=S.N)return endMatch();return pickShot()}
  var op=OPP[o.opp],r=Math.random()<op.p?(Math.random()<.3?3:2):0;S.op+=r;S.shot++;upSB();
- var fb=document.getElementById("fb");fb.className="fb";fb.textContent=op.e+" "+op.n+(r?" trafiają za "+r+"!":" pudłują!");say(op.n+(r?" trafiają.":" pudłują."));
- setTimeout(function(){if(S.shot===5&&S.shot<S.N){var d=S.me-S.op;fb.textContent="Koniec 1. kwarty – "+S.me+" : "+S.op;say(d>0?"Koniec pierwszej kwarty. Prowadzimy!":d<0?"Koniec pierwszej kwarty. Przegrywamy, do dzieła!":"Koniec pierwszej kwarty. Remis!");setTimeout(pickShot,2200)}else pickShot()},1300)}
+ var fb=document.getElementById("fb");fb.className="fb";fb.textContent=op.e+" "+op.n+(r?" trafiają za "+r+"!":" pudłują!");say(op.n+(r?" trafiają.":" pudłują."),true);
+ setTimeout(function(){if(S.shot===5&&S.shot<S.N){var d=S.me-S.op;fb.textContent="Koniec 1. kwarty – "+S.me+" : "+S.op;say(d>0?"Koniec pierwszej kwarty. Prowadzimy!":d<0?"Koniec pierwszej kwarty. Przegrywamy, do dzieła!":"Koniec pierwszej kwarty. Remis!",true);setTimeout(pickShot,2200)}else pickShot()},1300)}
 function endMatch(){cancelAnimationFrame(window.__ka);clearInterval(window.__kt);var o=S.o,t=T(),h,s;
  if(o.train){var rec=+(ls("bystrzaki-kosz-rekord")||0),nr=S.hits>rec;if(nr)ls("bystrzaki-kosz-rekord",S.hits);s=Math.max(1,Math.round(S.hits/3));star(s);
   h='<div style="font-size:80px">⏱️</div><h2>Trafienia: '+S.hits+'</h2><p>'+(nr?"🎉 Nowy rekord!":"Rekord: "+rec)+'</p>';say(nr?"Koniec czasu! Nowy rekord!":"Koniec czasu! Dobra robota!")}
