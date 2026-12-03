@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zamówienie Bystrzaki Premium – Bystrzaki</title>
+<link rel="canonical" href="https://bystrzaki.online/zamowienie.html">
+<link rel="icon" href="ikona.svg">
+<style>
+body{margin:0;background:#fff8ec;color:#2b2d42;font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:800px;margin:0 auto;padding:32px 20px 60px}
+a{color:#7b61ff}
+h1{font-size:32px;margin:10px 0 4px}h2{font-size:21px;margin:28px 0 6px}
+.box{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 5px 0 #eadbc0}
+.back{display:inline-block;margin-bottom:14px;text-decoration:none;font-weight:700}
+small{color:#6b7090}ol li,ul li{margin:4px 0}
+.data{background:#f6f1e4;border-radius:14px;padding:12px 16px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #eadbc0;padding:8px;text-align:left}
+</style>
+<style>
+.foot2{max-width:800px;margin:0 auto;padding:0 20px 40px;color:#6b7090;font-size:14px;text-align:center;line-height:1.7}.foot2 a{color:#6b7090}
+.plan{display:flex;gap:12px;align-items:flex-start;border:3px solid #eadbc0;border-radius:16px;padding:14px 16px;margin:10px 0;cursor:pointer;background:#fff}
+.plan input{width:22px;height:22px;margin-top:4px}.plan.on{border-color:#7b61ff;background:#f4f1ff}.plan b{font-size:19px}
+.price{font-size:22px;font-weight:800;margin-left:auto;white-space:nowrap}
+label.chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0}label.chk input{width:22px;height:22px;flex:none;margin-top:3px}
+input[type=email],input[type=text]{width:100%;box-sizing:border-box;font:17px system-ui;padding:12px 14px;border:2px solid #eadbc0;border-radius:12px}
+.btn{display:inline-block;border:none;border-radius:999px;background:#06a77d;color:#fff;font:800 19px system-ui;padding:14px 28px;cursor:pointer;text-decoration:none}.btn:disabled{background:#b9b9c6;cursor:not-allowed}
+.steps{display:flex;gap:8px;margin:6px 0 16px;flex-wrap:wrap}.steps span{background:#f6f1e4;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}.steps span.on{background:#7b61ff;color:#fff}
+.err{color:#d62839;font-weight:700;min-height:1.4em}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← Wróć do Bystrzaków</a>
+<div class="box" id="app">
+<h1>Zamówienie Bystrzaki Premium</h1>
+<div class="steps"><span class="on">1. Pakiet</span><span class="on">2. Dane</span><span class="on">3. Regulamin</span><span id="s4">4. Płatność</span></div>
+<form id="f" novalidate>
+<h2>1. Wybierz pakiet</h2>
+<label class="plan" id="pm"><input type="radio" name="p" value="m"><div><b>Premium – miesiąc</b><br><small>Dostęp do wszystkich poziomów gier na 31 dni od aktywacji. Bez automatycznego odnawiania.</small></div><span class="price">14,99 zł</span></label>
+<label class="plan" id="py"><input type="radio" name="p" value="y"><div><b>Premium – rok</b> <small>(najtaniej – 8,25 zł/mies.)</small><br><small>Dostęp do wszystkich poziomów gier na 366 dni od aktywacji. Bez automatycznego odnawiania.</small></div><span class="price">99,00 zł</span></label>
+<h2>2. Twoje dane</h2>
+<p><label>Adres e-mail (na ten adres wyślemy kod dostępu i dowód zakupu)<br><input type="email" id="em" autocomplete="email" placeholder="np. rodzic@poczta.pl" required></label></p>
+<p><label>Imię i nazwisko lub nazwa firmy (opcjonalnie, do faktury)<br><input type="text" id="nm" autocomplete="name"></label></p>
+<p><label>NIP (tylko jeśli chcesz fakturę na firmę)<br><input type="text" id="nip" inputmode="numeric"></label></p>
+<h2>3. Zgody</h2>
+<label class="chk"><input type="checkbox" id="c1" required><span>* Zapoznałem/am się i akceptuję <a href="regulamin.html" target="_blank" rel="noopener">Regulamin serwisu i sprzedaży Bystrzaki Premium</a> oraz <a href="polityka-prywatnosci.html" target="_blank" rel="noopener">Politykę prywatności</a>.</span></label>
+<label class="chk"><input type="checkbox" id="c2" required><span>* Żądam dostarczenia treści cyfrowej (kodu dostępu) przed upływem 14 dni na odstąpienie od umowy i przyjmuję do wiadomości, że po jej dostarczeniu tracę prawo odstąpienia od umowy (art. 38 ust. 1 pkt 13 ustawy o prawach konsumenta).</span></label>
+<label class="chk"><input type="checkbox" id="c3" required><span>* Jestem osobą pełnoletnią (rodzicem lub opiekunem).</span></label>
+<h2>Podsumowanie</h2>
+<table><tr><td>Pakiet</td><td id="sp">–</td></tr><tr><td>Do zapłaty (brutto, z VAT)</td><td id="sc"><b>–</b></td></tr><tr><td>Sprzedawca</td><td>MedKrak Sp. z o.o., ul. Ujastek 1, 31-752 Kraków, NIP 9452286086</td></tr><tr><td>Płatność</td><td>Przelewy24 (BLIK, przelew online, karta)</td></tr></table>
+<p class="err" id="err"></p>
+<p><button class="btn" id="go" type="submit">Zamawiam i płacę 🔒</button></p>
+<small>Klikając „Zamawiam i płacę”, składasz zamówienie z obowiązkiem zapłaty. Płatności obsługuje PayPro S.A. (Przelewy24), ul. Pastelowa 8, 60-198 Poznań. * pola wymagane</small>
+</form>
+</div>
+<script>
+(function(){
+var P={m:{n:"Premium – miesiąc (31 dni)",c:"14,99 zł",a:1499},y:{n:"Premium – rok (366 dni)",c:"99,00 zł",a:9900}};
+var q=new URLSearchParams(location.search).get("p");if(!P[q])q="y";
+function sel(v){document.querySelectorAll('input[name=p]').forEach(function(r){r.checked=r.value===v;r.closest('.plan').classList.toggle('on',r.checked)});document.getElementById('sp').textContent=P[v].n;document.getElementById('sc').innerHTML='<b>'+P[v].c+'</b>';q=v}
+document.querySelectorAll('input[name=p]').forEach(function(r){r.onchange=function(){sel(r.value)}});sel(q);
+document.getElementById('f').onsubmit=function(e){e.preventDefault();var err=document.getElementById('err'),em=document.getElementById('em').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent="Podaj poprawny adres e-mail.";return}
+ if(!document.getElementById('c1').checked){err.textContent="Zaznacz akceptację Regulaminu i Polityki prywatności.";return}
+ if(!document.getElementById('c2').checked){err.textContent="Zaznacz zgodę na dostarczenie treści cyfrowej.";return}
+ if(!document.getElementById('c3').checked){err.textContent="Zakupu może dokonać tylko osoba pełnoletnia.";return}
+ err.textContent="";var nr="BZ-"+Date.now().toString(36).toUpperCase();
+ try{localStorage.setItem("bystrzaki-zamowienie",JSON.stringify({nr:nr,p:q,em:em,t:Date.now()}))}catch(x){}
+ document.getElementById('s4').className="on";
+ document.getElementById('app').innerHTML='<h1>Zamówienie '+nr+'</h1><div class="steps"><span class="on">1. Pakiet</span><span class="on">2. Dane</span><span class="on">3. Regulamin</span><span class="on">4. Płatność</span></div>'+
+ '<table><tr><td>Pakiet</td><td>'+P[q].n+'</td></tr><tr><td>Do zapłaty</td><td><b>'+P[q].c+'</b></td></tr><tr><td>E-mail</td><td>'+em.replace(/[<>&]/g,"")+'</td></tr></table>'+
+ '<h2>Płatność Przelewy24</h2><p>Za chwilę nastąpi przekierowanie do bezpiecznej płatności Przelewy24 (BLIK, przelew online, karta). Po zaksięgowaniu wpłaty kod dostępu Premium przyjdzie na podany adres e-mail.</p>'+
+ '<p><button class="btn" id="pay">Przejdź do płatności Przelewy24</button></p><p class="err" id="perr"></p>'+
+ '<small>Masz pytania? Zadzwoń: <a href="tel:+48536465050">536 465 050</a> lub napisz: <a href="mailto:biuro@medkrak.pl">biuro@medkrak.pl</a>.</small>';
+ document.getElementById('pay').onclick=function(){var E=window.BZ_PAY_ENDPOINT;
+  if(E){location.href=E+"?p="+q+"&nr="+encodeURIComponent(nr)+"&email="+encodeURIComponent(em);return}
+  document.getElementById('perr').textContent="Bramka płatności Przelewy24 jest właśnie uruchamiana. Twoje zamówienie "+nr+" jest zapisane – jeśli chcesz kupić już teraz, napisz na biuro@medkrak.pl lub zadzwoń 536 465 050, a wyślemy link do płatności.";};
+ window.scrollTo(0,0)};
+})();
+</script>
+</main>
+<footer class="foot2">© 2026 Bystrzaki · <b>MedKrak Sp. z o.o.</b> · ul. Ujastek 1, 31-752 Kraków · NIP 9452286086<br>tel. <a href="tel:+48536465050">536 465 050</a> · e-mail <a href="mailto:biuro@medkrak.pl">biuro@medkrak.pl</a><br><a href="kontakt.html">Dane kontaktowe</a> · <a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Polityka prywatności</a> · <a href="premium.html">Cennik</a></footer>
+</body>
+</html>
