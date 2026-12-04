@@ -5,9 +5,9 @@
 <script src="profil.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bystrzaki – gry edukacyjne dla dzieci (wersja testowa)</title>
-<meta name="description" content="Bystrzaki – polskie gry edukacyjne dla dzieci 4–8 lat: czytanie, liczenie, logika i pierwsza pomoc. Z lektorem, bez reklam.">
+<meta name="description" content="Bystrzaki – polskie gry edukacyjne dla dzieci 4–9 lat: czytanie, liczenie, logika i pierwsza pomoc. Z lektorem, bez reklam.">
 <meta property="og:title" content="Bystrzaki – gry edukacyjne i zabawy dla dzieci">
-<meta property="og:description" content="Polskie gry edukacyjne z lektorem, bez reklam, i pomysły na zabawy na dworze. Dla dzieci 4–17 lat i ich rodziców.">
+<meta property="og:description" content="Polskie gry edukacyjne z lektorem, bez reklam, i pomysły na zabawy na dworze. Dla dzieci 4–9 lat i ich rodziców.">
 <meta property="og:image" content="https://bystrzaki.online/ikona-512.png">
 <meta property="og:url" content="https://bystrzaki.online/">
 <link rel="canonical" href="https://bystrzaki.online/">
@@ -157,8 +157,7 @@ footer{background:#fff;border-top:3px dashed #f1e1c0;margin-top:20px}
   <div class="ages">
     <button class="age-btn" data-age="a" style="background:var(--y)"><span class="ic">🐣</span><b>Jestem małym bąkiem</b><span class="yrs">4–6 lat</span></button>
     <button class="age-btn" data-age="b" style="background:var(--g)"><span class="ic">🌱</span><b>Rosnę jak na drożdżach</b><span class="yrs">6–9 lat</span></button>
-    <button class="age-btn" data-age="c" style="background:var(--b)"><span class="ic">🚀</span><b>Chcę już być duży!</b><span class="yrs">9–13 lat</span></button>
-    <button class="age-btn" data-age="d" style="background:var(--v)"><span class="ic">🦸</span><b>Jestem już prawie dorosły i odpowiedzialny</b><span class="yrs">13–17 lat</span></button>
+    <a class="age-btn" href="https://madrzaki.pl" style="background:var(--b);text-decoration:none;color:inherit"><span class="ic">🦉</span><b>Mam 10 lat albo więcej</b><span class="yrs">Mądrzaki – matma, egzamin 8, angielski →</span></a>
   </div>
   <p class="hint" id="age-hint">👆 Kliknij swój wiek</p>
 </section>
@@ -236,7 +235,7 @@ footer{background:#fff;border-top:3px dashed #f1e1c0;margin-top:20px}
 
 <footer>
   <div class="foot">
-    <div><h4>🦉 Bystrzaki</h4>Polskie gry edukacyjne i pomysły na zabawy dla dzieci 4–17 lat. Bez reklam, z lektorem.</div>
+    <div><h4>🦉 Bystrzaki</h4>Polskie gry edukacyjne i pomysły na zabawy dla dzieci 4–9 lat. Bez reklam, z lektorem.</div>
     <div><h4>Na skróty</h4><a href="#wiek">Gry według wieku</a><br><a href="zabawy.html">Zabawy na dworze</a><br><a href="blog/index.html">Blog dla rodziców</a><br><a href="#rodzice">Dla rodzica</a></div>
     <div><h4>Informacje</h4><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Polityka prywatności</a> · <a href="premium.html">Cennik i zakup</a><br><a href="kontakt.html">Dane kontaktowe</a></div>
     <div><h4>Dane kontaktowe</h4>MedKrak Sp. z o.o.<br>ul. Ujastek 1, 31-752 Kraków<br>NIP 9452286086<br>tel. <a href="tel:+48536465050">536 465 050</a><br><a href="mailto:kontakt@bystrzaki.online">kontakt@bystrzaki.online</a><br><a href="kontakt.html">Wszystkie dane kontaktowe</a></div>
@@ -259,10 +258,10 @@ footer{background:#fff;border-top:3px dashed #f1e1c0;margin-top:20px}
     try{localStorage.setItem('bystrzaki-wiek',k)}catch(e){}
     if(scroll)document.getElementById('gry').scrollIntoView({behavior:'smooth'});
   }
-  document.querySelectorAll('.age-btn').forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.age,true)})});
+  document.querySelectorAll('button.age-btn').forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.age,true)})});
   document.querySelectorAll('a.game').forEach(function(g,i){g.dataset.o=i});
   document.getElementById('gry-all').addEventListener('click',function(){var main=document.querySelector('#gry .games');[].slice.call(document.querySelectorAll('a.game')).sort(function(a,b){return (+a.dataset.o)-(+b.dataset.o)}).forEach(function(g){g.style.display='';main.appendChild(g)});document.getElementById('gry-inne-wrap').style.display='none';this.style.display='none';document.getElementById('gry-box').innerHTML='';document.getElementById('gry-title').textContent='Wszystkie gry';document.getElementById('age-hint').textContent='👆 Kliknij swój wiek';document.querySelectorAll('.age-btn').forEach(function(b){b.classList.remove('on')});try{localStorage.removeItem('bystrzaki-wiek')}catch(e){}});
-  try{var k=localStorage.getItem('bystrzaki-wiek');if(k&&names[k])pick(k,false)}catch(e){}
+  try{var k=localStorage.getItem('bystrzaki-wiek');if(k==='a'||k==='b')pick(k,false)}catch(e){}
 })();
 </script>
 <div id="party" aria-hidden="true"></div>
