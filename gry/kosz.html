@@ -165,13 +165,13 @@ function bindBalls(){document.querySelectorAll(".ball").forEach(function(b){var 
   shoot(b,dx/(-dy),false)})})}
 function shoot(btn,slope,auto){document.querySelectorAll(".ball").forEach(function(x){x.style.pointerEvents="none"});
  var court=document.getElementById("court"),cr=court.getBoundingClientRect(),br=btn.getBoundingClientRect(),v=+btn.dataset.v,ok=v===S.t.a;
- var x0=br.left-cr.left+5,y0=br.top-cr.top+5,yH=118,dist=y0-yH,tx=auto?S.hx-32:(x0+slope*dist*1.15),D=850,aim0=auto||Math.abs(tx+32-S.hx)<(KLV===1?60:70),f=document.createElement("div");
+ var x0=br.left-cr.left+5,y0=br.top-cr.top+5,yH=50,dist=y0-yH,ARC=dist+170,tx=auto?S.hx-32:(x0+slope*dist*1.15),D=850,aim0=auto||Math.abs(tx+32-S.hx)<(KLV===1?60:70),f=document.createElement("div");
  f.className="fly";f.style.background=ballBg();f.innerHTML=v;court.appendChild(f);btn.style.visibility="hidden";var t0=null,tol=KLV===1?52:40;
- function step(ts){if(!t0)t0=ts;if(aim0)tx=S.hx-32;var p=Math.min(1,(ts-t0)/D),x=x0+(tx-x0)*p,y=y0+(yH-y0)*p-230*p*(1-p);f.style.left=x+"px";f.style.top=y+"px";f.style.transform="rotate("+(p*540)+"deg) scale("+(1-p*.25)+")";if(p<1)requestAnimationFrame(step);else land(x)}
+ function step(ts){if(!t0)t0=ts;if(aim0)tx=S.hx-32;var p=Math.min(1,(ts-t0)/D),x=x0+(tx-x0)*p,y=y0+(yH-y0)*p-ARC*p*(1-p);f.style.left=x+"px";f.style.top=y+"px";f.style.transform="rotate("+(p*540)+"deg) scale("+(1-p*.25)+")";if(p<1)requestAnimationFrame(step);else land(x)}
  function land(x){var aimOk=aim0,hit=ok&&aimOk,fb=document.getElementById("fb");
-  if(hit){f.style.transition="top .35s ease-in";f.style.top="170px";document.getElementById("net").classList.add("swish");S.hits++;var pts=S.val;
-   if(S.o.duo)S.p[S.turn]+=pts;else S.me+=pts;setTimeout(function(){f.style.transition="top .3s ease-in,opacity .3s";f.style.top="230px";f.style.opacity="0"},380);upSB();fb.className="fb ok";fb.textContent="🏀 Kosz! +"+pts;say(pts===3?"Kosz za trzy punkty! Super!":"Kosz! Brawo!")}
-  else{f.style.transition="all .5s ease-out";f.style.left=(x+(x+32<S.hx?-90:90))+"px";f.style.top="300px";fb.className="fb no";
+  if(hit){f.style.zIndex="2";f.style.left=(S.hx-32)+"px";f.style.transition="top .35s ease-in";f.style.top="105px";document.getElementById("net").classList.add("swish");S.hits++;var pts=S.val;
+   if(S.o.duo)S.p[S.turn]+=pts;else S.me+=pts;setTimeout(function(){f.style.transition="top .35s ease-in,opacity .35s";f.style.top="190px";f.style.opacity="0"},360);upSB();fb.className="fb ok";fb.textContent="🏀 Kosz! +"+pts;say(pts===3?"Kosz za trzy punkty! Super!":"Kosz! Brawo!")}
+  else{f.style.transition="left .6s ease-out,top .6s cubic-bezier(.3,-0.6,.7,1)";f.style.left=(x+(x+32<S.hx?-110:110))+"px";f.style.top="330px";fb.className="fb no";
    if(!ok){fb.textContent="To nie ten wynik. Dobry wynik to "+S.t.a;say("To nie ten wynik. Dobry wynik to "+S.t.a)}else{fb.textContent="Wynik dobry, ale pudło! Celuj w kosz 🎯";say("Wynik dobry, ale pudło! Celuj w kosz.")}}
   setTimeout(function(){after(hit)},hit?1200:2100)}
  requestAnimationFrame(step)}
