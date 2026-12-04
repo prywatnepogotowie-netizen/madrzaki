@@ -3,7 +3,7 @@
    Kod zapisujemy tylko na tym urządzeniu (localStorage). */
 (function(){
  var PUB="MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIVF7x80L4wFE2uxjbw2EkJZ+R4wVFJXFEG288olTgjE+P4S9hpuf3R5jaT3UjAbV5AMGk0n0PpBpkynEKLPp+g==";
- var ON=true; // false = wszystko za darmo
+ var ON=false; // false = wszystko za darmo
  var KEY="bystrzaki-premium";
  // Co jest płatne: teksty przycisków (fragment) albo funkcja w onclick z numerem
  var LOCK={
