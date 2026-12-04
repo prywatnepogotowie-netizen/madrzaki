@@ -72,14 +72,14 @@ document.getElementById('f').onsubmit=function(e){e.preventDefault();var err=doc
  '<table><tr><td>Pakiet</td><td>'+P[q].n+'</td></tr><tr><td>Do zapłaty</td><td><b>'+P[q].c+'</b></td></tr><tr><td>E-mail</td><td>'+em.replace(/[<>&]/g,"")+'</td></tr></table>'+
  '<h2>Płatność Przelewy24</h2><p>Za chwilę nastąpi przekierowanie do bezpiecznej płatności Przelewy24 (BLIK, przelew online, karta). Po zaksięgowaniu wpłaty kod dostępu Premium przyjdzie na podany adres e-mail.</p>'+
  '<p><button class="btn" id="pay">Przejdź do płatności Przelewy24</button></p><p class="err" id="perr"></p>'+
- '<small>Masz pytania? Zadzwoń: <a href="tel:+48536465050">536 465 050</a> lub napisz: <a href="mailto:biuro@medkrak.pl">biuro@medkrak.pl</a>.</small>';
+ '<small>Masz pytania? Zadzwoń: <a href="tel:+48536465050">536 465 050</a> lub napisz: <a href="mailto:kontakt@bystrzaki.online">kontakt@bystrzaki.online</a>.</small>';
  document.getElementById('pay').onclick=function(){var E=window.BZ_PAY_ENDPOINT;
   if(E){location.href=E+"?p="+q+"&nr="+encodeURIComponent(nr)+"&email="+encodeURIComponent(em);return}
-  document.getElementById('perr').textContent="Bramka płatności Przelewy24 jest właśnie uruchamiana. Twoje zamówienie "+nr+" jest zapisane – jeśli chcesz kupić już teraz, napisz na biuro@medkrak.pl lub zadzwoń 536 465 050, a wyślemy link do płatności.";};
+  document.getElementById('perr').textContent="Bramka płatności Przelewy24 jest właśnie uruchamiana. Twoje zamówienie "+nr+" jest zapisane – jeśli chcesz kupić już teraz, napisz na kontakt@bystrzaki.online lub zadzwoń 536 465 050, a wyślemy link do płatności.";};
  window.scrollTo(0,0)};
 })();
 </script>
 </main>
-<footer class="foot2">© 2026 Bystrzaki · <b>MedKrak Sp. z o.o.</b> · ul. Ujastek 1, 31-752 Kraków · NIP 9452286086<br>tel. <a href="tel:+48536465050">536 465 050</a> · e-mail <a href="mailto:biuro@medkrak.pl">biuro@medkrak.pl</a><br><a href="kontakt.html">Dane kontaktowe</a> · <a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Polityka prywatności</a> · <a href="premium.html">Cennik</a></footer>
+<footer class="foot2">© 2026 Bystrzaki · <b>MedKrak Sp. z o.o.</b> · ul. Ujastek 1, 31-752 Kraków · NIP 9452286086<br>tel. <a href="tel:+48536465050">536 465 050</a> · e-mail <a href="mailto:kontakt@bystrzaki.online">kontakt@bystrzaki.online</a><br><a href="kontakt.html">Dane kontaktowe</a> · <a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Polityka prywatności</a> · <a href="premium.html">Cennik</a></footer>
 </body>
 </html>
