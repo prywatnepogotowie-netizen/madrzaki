@@ -86,9 +86,44 @@ var PICS={
  kot:{n:"Kotek",f:function(c){sky(c,"#e0c3fc","#8ec5fc");R(c,0,400,S,80,"#ffafcc");C(c,240,330,110,"#ff9f1c");C(c,240,180,85,"#ff9f1c");P(c,[165,140,170,60,220,110],"#ff9f1c");P(c,[315,140,310,60,260,110],"#ff9f1c");
   P(c,[175,125,178,80,205,108],"#ffcbf2");P(c,[305,125,302,80,275,108],"#ffcbf2");C(c,210,175,16,"#fff");C(c,270,175,16,"#fff");C(c,212,177,8,"#2b2d42");C(c,272,177,8,"#2b2d42");P(c,[230,205,250,205,240,218],"#ef476f");
   c.strokeStyle="#2b2d42";c.lineWidth=3;[[200,215,140,205],[200,225,140,235],[280,215,340,205],[280,225,340,235]].forEach(function(l){c.beginPath();c.moveTo(l[0],l[1]);c.lineTo(l[2],l[3]);c.stroke()});
-  c.strokeStyle="#ff9f1c";c.lineWidth=26;c.lineCap="round";c.beginPath();c.moveTo(340,380);c.quadraticCurveTo(430,370,410,280);c.stroke();C(c,90,90,34,"#fff");C(c,120,90,26,"#fff")}}
+  c.strokeStyle="#ff9f1c";c.lineWidth=26;c.lineCap="round";c.beginPath();c.moveTo(340,380);c.quadraticCurveTo(430,370,410,280);c.stroke();C(c,90,90,34,"#fff");C(c,120,90,26,"#fff")}},
+ pociag:{n:"Pociąg",f:function(c){sky(c,"#bde0fe","#e0fbfc");C(c,90,80,40,"#ffd166");R(c,0,360,S,120,"#80b918");R(c,0,372,S,10,"#6f4518");for(var x=10;x<S;x+=40)R(c,x,382,22,8,"#6f4518");
+  R(c,40,250,150,110,"#ef476f",14);R(c,60,200,70,60,"#ef476f",8);R(c,72,212,46,36,"#bde0fe",6);R(c,150,170,30,80,"#2b2d42",6);C(c,165,150,18,"#e5e5e5");C(c,185,120,24,"#f1f1f1");C(c,215,92,30,"#fafafa");
+  R(c,200,260,120,100,"#4cc9f0",14);R(c,215,275,40,35,"#fff",6);R(c,265,275,40,35,"#fff",6);R(c,330,260,120,100,"#ffd166",14);R(c,345,275,40,35,"#fff",6);R(c,395,275,40,35,"#fff",6);
+  [80,150,235,290,365,420].forEach(function(x){C(c,x,365,22,"#2b2d42");C(c,x,365,8,"#adb5bd")});R(c,190,320,14,8,"#2b2d42");R(c,320,320,14,8,"#2b2d42")}},
+ slon:{n:"Słoń",f:function(c){sky(c,"#ffe8d6","#ffd6a5");C(c,400,80,44,"#ff8c42");R(c,0,390,S,90,"#c9a227");
+  c.fillStyle="#8d99ae";c.beginPath();c.ellipse(260,290,140,95,0,0,Math.PI*2);c.fill();[150,210,300,360].forEach(function(x){R(c,x-25,330,50,90,"#8d99ae",14)});
+  C(c,140,220,80,"#8d99ae");c.fillStyle="#adb5bd";c.beginPath();c.ellipse(185,215,55,75,.2,0,Math.PI*2);c.fill();
+  c.strokeStyle="#8d99ae";c.lineWidth=34;c.lineCap="round";c.beginPath();c.moveTo(85,250);c.quadraticCurveTo(40,330,80,380);c.stroke();
+  C(c,120,200,12,"#fff");C(c,118,202,6,"#2b2d42");P(c,[95,270,70,300,105,285],"#fff");c.strokeStyle="#8d99ae";c.lineWidth=8;c.beginPath();c.moveTo(395,280);c.lineTo(420,320);c.stroke()}},
+ biedronka:{n:"Biedronka",f:function(c){sky(c,"#d8f3dc","#95d5b2");for(var i=0;i<14;i++){c.fillStyle="#2d6a4f";c.beginPath();c.ellipse(30+i*35,470,10,70,(i%2?.2:-.2),0,Math.PI*2);c.fill()}
+  c.fillStyle="#52b788";c.beginPath();c.ellipse(240,260,200,120,-.3,0,Math.PI*2);c.fill();c.strokeStyle="#2d6a4f";c.lineWidth=5;c.beginPath();c.moveTo(70,340);c.lineTo(410,180);c.stroke();
+  C(c,250,250,95,"#e63946");c.fillStyle="#2b2d42";c.fillRect(246,155,8,190);C(c,250,165,48,"#2b2d42");C(c,232,155,10,"#fff");C(c,268,155,10,"#fff");
+  [[205,220],[295,220],[200,290],[300,290],[230,330],[270,330]].forEach(function(p){C(c,p[0],p[1],15,"#2b2d42")});
+  c.strokeStyle="#2b2d42";c.lineWidth=4;c.beginPath();c.moveTo(232,122);c.lineTo(215,85);c.moveTo(268,122);c.lineTo(285,85);c.stroke();C(c,215,85,7,"#2b2d42");C(c,285,85,7,"#2b2d42")}},
+ lis:{n:"Lis w lesie",f:function(c){sky(c,"#ffcad4","#fec89a");C(c,380,100,50,"#fff3b0");R(c,0,380,S,100,"#606c38");
+  [[60,380],[140,400],[400,390],[460,380]].forEach(function(t){R(c,t[0]-8,t[1]-60,16,60,"#6f4518");P(c,[t[0],t[1]-200,t[0]-50,t[1]-50,t[0]+50,t[1]-50],"#283618")});
+  c.fillStyle="#f77f00";c.beginPath();c.ellipse(250,340,90,55,0,0,Math.PI*2);c.fill();c.beginPath();c.ellipse(340,320,70,28,-.6,0,Math.PI*2);c.fill();C(c,385,285,22,"#fff");
+  P(c,[160,260,250,250,210,345],"#f77f00");C(c,200,280,62,"#f77f00");P(c,[150,240,160,170,195,225],"#f77f00");P(c,[245,240,240,170,205,225],"#f77f00");
+  P(c,[162,232,166,190,186,222],"#2b2d42");P(c,[233,232,230,190,212,222],"#2b2d42");P(c,[160,295,200,345,240,295],"#fff");
+  C(c,180,275,7,"#2b2d42");C(c,222,275,7,"#2b2d42");C(c,200,330,9,"#2b2d42");R(c,200,380,20,40,"#2b2d42",8);R(c,270,380,20,40,"#2b2d42",8)}},
+ pingwin:{n:"Pingwiny",f:function(c){sky(c,"#caf0f8","#90e0ef");R(c,0,360,S,120,"#fff");P(c,[0,360,90,300,160,360],"#e0fbfc");P(c,[300,360,400,280,480,360],"#e0fbfc");
+  function pg(x,y,s){c.fillStyle="#2b2d42";c.beginPath();c.ellipse(x,y,55*s,80*s,0,0,Math.PI*2);c.fill();c.fillStyle="#fff";c.beginPath();c.ellipse(x,y+12*s,38*s,62*s,0,0,Math.PI*2);c.fill();
+   C(c,x-14*s,y-40*s,8*s,"#fff");C(c,x+14*s,y-40*s,8*s,"#fff");C(c,x-14*s,y-40*s,4*s,"#2b2d42");C(c,x+14*s,y-40*s,4*s,"#2b2d42");P(c,[x-12*s,y-28*s,x+12*s,y-28*s,x,y-14*s],"#ff8c42");
+   c.fillStyle="#ff8c42";c.beginPath();c.ellipse(x-20*s,y+80*s,18*s,8*s,0,0,Math.PI*2);c.ellipse(x+20*s,y+80*s,18*s,8*s,0,0,Math.PI*2);c.fill();
+   c.fillStyle="#2b2d42";c.beginPath();c.ellipse(x-55*s,y+5*s,12*s,40*s,.3,0,Math.PI*2);c.ellipse(x+55*s,y+5*s,12*s,40*s,-.3,0,Math.PI*2);c.fill()}
+  pg(160,290,1);pg(320,310,.75);pg(410,330,.5);[[60,60],[200,40],[300,90],[440,50],[120,150],[380,170]].forEach(function(p){C(c,p[0],p[1],5,"#fff")})}},
+ statek:{n:"Statek piratów",f:function(c){sky(c,"#ffd6a5","#ffadad");C(c,240,330,90,"#ffd166");R(c,0,330,S,150,"#1d3557");for(var i=0;i<8;i++){c.strokeStyle="#457b9d";c.lineWidth=4;c.beginPath();c.arc(30+i*60,380+(i%2)*30,20,Math.PI,0);c.stroke()}
+  P(c,[90,300,390,300,350,370,130,370],"#6f4518");R(c,236,90,8,215,"#3e2723");P(c,[244,100,244,280,370,270],"#f1faee");P(c,[236,120,236,280,120,270],"#f1faee");
+  R(c,244,70,50,30,"#2b2d42");C(c,269,85,8,"#fff");for(var x=150;x<340;x+=40)C(c,x,322,9,"#2b2d42")}},
+ balon:{n:"Balony",f:function(c){sky(c,"#a2d2ff","#ffafcc");[[60,420,90],[180,440,70],[330,430,110],[450,445,60]].forEach(function(h){C(c,h[0],h[1],h[2],"#fff")});
+  function bl(x,y,r,col){c.strokeStyle="#6b7090";c.lineWidth=2;c.beginPath();c.moveTo(x,y+r);c.quadraticCurveTo(x+20,y+r+60,x,y+r+120);c.stroke();c.fillStyle=col;c.beginPath();c.ellipse(x,y,r*.85,r,0,0,Math.PI*2);c.fill();P(c,[x-8,y+r+8,x+8,y+r+8,x,y+r-2],col);c.fillStyle="rgba(255,255,255,.5)";c.beginPath();c.ellipse(x-r*.3,y-r*.35,r*.15,r*.25,-.4,0,Math.PI*2);c.fill()}
+  bl(120,170,60,"#ef476f");bl(240,120,70,"#ffd166");bl(360,180,58,"#06d6a0");bl(190,250,45,"#118ab2");bl(310,280,48,"#9b5de5")}},
+ tecza:{n:"Tęcza",f:function(c){sky(c,"#e0fbfc","#c2f0fc");R(c,0,390,S,90,"#80b918");["#ef476f","#ff8c42","#ffd166","#06d6a0","#118ab2","#9b5de5"].forEach(function(col,i){c.strokeStyle=col;c.lineWidth=24;c.beginPath();c.arc(240,390,220-i*24,Math.PI,0);c.stroke()});
+  [[70,370],[410,370]].forEach(function(p){C(c,p[0],p[1],45,"#fff");C(c,p[0]+40,p[1]+10,38,"#fff");C(c,p[0]-40,p[1]+10,38,"#fff")});C(c,420,70,36,"#ffd166");
+  [[150,430,"#ef476f"],[220,445,"#ffd166"],[300,430,"#9b5de5"],[360,450,"#ff8c42"]].forEach(function(f){for(var a=0;a<5;a++)C(c,f[0]+Math.cos(a*1.26)*12,f[1]+Math.sin(a*1.26)*12,9,f[2]);C(c,f[0],f[1],7,"#fff")})}}
 };
-var LV=[{n:"4 kawałki",k:2},{n:"9 kawałków",k:3},{n:"16 kawałków",k:4},{n:"25 kawałków",k:5}],lv=+ls("bystrzaki-puzle-lv")||0,G=null;
+var LV=[{n:"4 kawałki",k:2},{n:"9 kawałków",k:3},{n:"16 kawałków",k:4},{n:"25 kawałków",k:5},{n:"36 kawałków",k:6},{n:"49 · bez podglądu",k:7,np:1}],lv=+ls("bystrzaki-puzle-lv")||0,G=null;
 function img(k){var cv=document.createElement("canvas");cv.width=cv.height=S;var c=cv.getContext("2d");PICS[k].f(c);return cv.toDataURL("image/png")}
 var CACHE={};function url(k){return CACHE[k]||(CACHE[k]=img(k))}
 function menu(){try{speechSynthesis.cancel()}catch(e){}
@@ -96,7 +131,7 @@ function menu(){try{speechSynthesis.cancel()}catch(e){}
  for(var k in PICS)h+='<button class="pic" onclick="pickP(\''+k+'\')"><canvas width="240" height="240" id="t_'+k+'"></canvas>'+PICS[k].n+'</button>';
  h+='</div><div class="parent">👨‍👩‍👧 <b>Dla rodzica:</b> Dziecko dotyka jednego kawałka, a potem drugiego. Wtedy kawałki zamieniają się miejscami. Kawałek na dobrym miejscu dostaje zieloną ramkę. Zacznijcie od 4 kawałków. Gdy idzie łatwo, wybierzcie 9 albo 16. Puzzle ćwiczą spostrzegawczość, cierpliwość i myślenie przestrzenne.</div>';
  app.innerHTML=h;for(var k2 in PICS){var t=document.getElementById("t_"+k2).getContext("2d");t.scale(.5,.5);PICS[k2].f(t)}}
-function pickP(k){if(!window.Bystrzaki||!Bystrzaki.levels)return start(k);Bystrzaki.levels({key:"puzle",title:"🧩 "+PICS[k].n,items:LV.map(function(L,i){return {n:L.n,s:["łatwe","średnie","trudne","dla mistrzów"][i],v:i}}),cb:function(v){lv=v;ls("bystrzaki-puzle-lv",v);start(k)}})}
+function pickP(k){if(!window.Bystrzaki||!Bystrzaki.levels)return start(k);Bystrzaki.levels({key:"puzle",title:"🧩 "+PICS[k].n,items:LV.map(function(L,i){return {n:L.n,s:["łatwe","średnie","trudne","dla mistrzów","ekspert","arcymistrz – bez podglądu"][i],v:i}}),cb:function(v){lv=v;ls("bystrzaki-puzle-lv",v);start(k)}})}
 function setLv(i){lv=i;ls("bystrzaki-puzle-lv",i);menu()}
 function start(k){var n=LV[lv].k,N=n*n,o=[];for(var i=0;i<N;i++)o.push(i);
  do{for(var j=N-1;j>0;j--){var r=Math.floor(Math.random()*(j+1)),t=o[j];o[j]=o[r];o[r]=t}}while(o.every(function(v,i){return v===i}));
@@ -105,7 +140,7 @@ function draw(msg){var n=G.n,u=url(G.k),h='<div class="top"><button class="btn" 
  h+='<div class="grid'+(G.done?" win":"")+'" style="grid-template-columns:repeat('+n+',1fr)">';
  G.o.forEach(function(v,i){var x=v%n,y=Math.floor(v/n);h+='<div class="pc'+(i===G.sel?" sel":"")+(v===i&&!G.done?" ok":"")+'" onclick="tap('+i+')" style="background-image:url('+u+');background-size:'+(n*100)+'% '+(n*100)+'%;background-position:'+(n>1?x*100/(n-1):0)+'% '+(n>1?y*100/(n-1):0)+'%"></div>'});
  h+='</div><div class="fb">'+(msg||"")+'</div>';
- if(!G.done)h+='<img class="prev" src="'+u+'" alt="Podgląd obrazka">';else h+='<div class="lv"><button class="btn main" onclick="start(G.k)">🔁 Jeszcze raz</button><button class="btn main" onclick="menu()">🖼️ Inny obrazek</button></div>';
+ if(!G.done&&!LV[lv].np)h+='<img class="prev" src="'+u+'" alt="Podgląd obrazka">';else h+='<div class="lv"><button class="btn main" onclick="start(G.k)">🔁 Jeszcze raz</button><button class="btn main" onclick="menu()">🖼️ Inny obrazek</button></div>';
  app.innerHTML=h}
 function tap(i){if(G.done)return;if(G.sel<0){G.sel=i;draw();return}if(G.sel===i){G.sel=-1;draw();return}
  var a=G.sel,t=G.o[a];G.o[a]=G.o[i];G.o[i]=t;G.sel=-1;G.moves++;
