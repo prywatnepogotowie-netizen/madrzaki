@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<script src="../profil.js"></script>
+<script src="../premium.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Kolory dla dzieci – nauka kolorów online – Bystrzaki</title>
+<meta name="description" content="Nauka kolorów dla przedszkolaków: kliknij kolor, jaki kolor ma banan, mieszanie farb i zaczarowane słowa. Owocowe naklejki za dobre odpowiedzi.">
+<link rel="canonical" href="https://bystrzaki.online/gry/kolory.html">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../ikona.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2d42;--muted:#6b7090;--g:#06d6a0;--y:#ffd166;--r:#ef476f;--b:#4cc9f0;--v:#b197fc;--bg:#fff8f0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Andika",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:"Baloo 2","Andika",sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.07);position:sticky;top:0;z-index:5}
+header h1{font-size:22px;margin:0;flex:1;cursor:pointer}
+.stars{font-weight:800;font-size:18px}
+main{max-width:760px;margin:0 auto;padding:16px 14px 110px}
+.hello{text-align:center;font-size:19px;margin:6px 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.tile{border:none;border-radius:24px;padding:18px 10px;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.13);text-align:center}
+.tile .ic{font-size:48px;display:block}.tile b{display:block;font:800 21px "Baloo 2"}.tile small{font-size:14px;color:#3d405b}
+.btn{border:none;border-radius:16px;padding:12px 18px;font:800 18px "Baloo 2";cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.btn.on{background:var(--y)}.btn.main{background:var(--g)}.btn:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.top h2{margin:0;flex:1;font-size:23px}
+.panel{background:#fff;border-radius:26px;padding:18px 14px;box-shadow:0 6px 0 rgba(0,0,0,.08);text-align:center}
+.prog{height:12px;background:#e9ecef;border-radius:8px;overflow:hidden;margin:0 0 12px}.prog i{display:block;height:100%;background:var(--g);transition:width .3s}
+.fb{text-align:center;font:800 22px "Baloo 2";min-height:34px;margin:10px 0}
+.fb.ok{color:#118a5c}.fb.no{color:#c9184a}
+.big{font-size:70px;line-height:1.1}
+.hear{border:none;background:var(--b);color:#fff;border-radius:50%;width:110px;height:110px;font-size:52px;cursor:pointer;box-shadow:0 6px 0 #2a9bc0}
+.parent{background:#fff;border-radius:20px;padding:14px 16px;margin-top:20px;color:#444;line-height:1.5;font-size:15px}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.wrong{animation:shake .35s}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+.good{animation:pop .4s;background:var(--g)!important;color:#fff!important}
+.sw{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);max-width:520px;margin:10px auto}
+.sw.c4{grid-template-columns:repeat(2,1fr);max-width:360px}
+.dot{aspect-ratio:1;border-radius:50%;border:5px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.15);cursor:pointer;transition:transform .12s}
+.dot:active{transform:scale(.92)}.dot.ok{outline:6px solid #06d6a0;outline-offset:3px}.dot.bad{animation:sh .35s}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.ask{font:800 26px "Baloo 2";text-align:center;margin:6px 0}
+.big{font-size:110px;text-align:center;line-height:1.1}
+.word{font:800 54px "Baloo 2";text-align:center;letter-spacing:2px;margin:10px 0}
+.mix{display:flex;align-items:center;justify-content:center;gap:12px;font:800 40px "Baloo 2"}
+.mix span{width:80px;height:80px;border-radius:50%;display:inline-block;border:4px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.score{display:flex;justify-content:center;gap:16px;font:800 18px "Baloo 2";margin:4px 0}
+.stk{font-size:30px;text-align:center;min-height:38px;letter-spacing:4px}
+</style>
+</head>
+<body>
+<header><h1 onclick="menu()">🎨 Kolory</h1><span class="stars">⭐ <span id="stars">0</span></span></header>
+<main id="app"></main>
+<script>
+var app=document.getElementById("app");
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var SK="bystrzaki-kolory-stars",stars=+ls(SK)||0;document.getElementById("stars").textContent=stars;
+function star(n){stars+=n;document.getElementById("stars").textContent=stars;ls(SK,stars)}
+function say(t,q){try{if(!q)speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t));u.lang="pl-PL";u.rate=0.95;speechSynthesis.speak(u)}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function chooseLv(title,set,go){if(!window.Bystrzaki||!Bystrzaki.levels||typeof LV==="undefined")return go();Bystrzaki.levels({key:SK.replace(/-stars$/,""),title:title,items:LV.map(function(L,i){return {n:L.n,s:L.t||"",v:i}}),cb:function(v){set(v);go()}})}
+var PRAISE=["Brawo!","Super!","Świetnie!","Pięknie!","Doskonale!","Wspaniale!"];
+
+var COL=[{n:"czerwony",c:"#ef233c"},{n:"żółty",c:"#ffd60a"},{n:"niebieski",c:"#1e88e5"},{n:"zielony",c:"#2dc653"},{n:"pomarańczowy",c:"#ff8c1a"},{n:"fioletowy",c:"#8e44ad"},
+ {n:"różowy",c:"#ff70a6"},{n:"brązowy",c:"#8b5a2b"},{n:"czarny",c:"#222222"},{n:"biały",c:"#ffffff"},{n:"szary",c:"#9e9e9e"}];
+function cc(n){return COL.find(function(x){return x.n===n})}
+var OBJ=[["🍌","banan","żółty"],["🍓","truskawka","czerwony"],["🥕","marchewka","pomarańczowy"],["🍆","bakłażan","fioletowy"],["🐸","żaba","zielony"],["🐷","świnka","różowy"],
+ ["🍋","cytryna","żółty"],["🍅","pomidor","czerwony"],["🥦","brokuł","zielony"],["🍫","czekolada","brązowy"],["🐘","słoń","szary"],["☃️","bałwan","biały"],["🐳","wieloryb","niebieski"],
+ ["🦩","flaming","różowy"],["🎃","dynia","pomarańczowy"],["🕷️","pająk","czarny"],["🐻","miś","brązowy"],["🥒","ogórek","zielony"],["🧀","ser","żółty"],["🫐","jagoda","niebieski"]];
+var MIX=[["czerwony","żółty","pomarańczowy"],["niebieski","żółty","zielony"],["czerwony","niebieski","fioletowy"],["czerwony","biały","różowy"],["czarny","biały","szary"]];
+var MODES=[{k:"klik",ic:"🎨",n:"Kliknij kolor",t:"Posłuchaj i dotknij"},{k:"obj",ic:"🍌",n:"Jaki to kolor?",t:"Banan, żaba, słoń…"},{k:"mix",ic:"🧪",n:"Mieszamy farby",t:"Co powstanie?"},{k:"word",ic:"🧠",n:"Zaczarowane słowa",t:"Dla bystrzaków 7+"}];
+var LV=[{n:"Łatwe",t:"4 kolory",k:4},{n:"Średnie",t:"6 kolorów",k:6},{n:"Trudne",t:"9 kolorów",k:9}],lv=+ls("bystrzaki-kolory-lv")||0,G=null;
+var FRUIT=["🍍","🍎","🍒","🍉","🍇","🍑","🥝","🍐","🍊","🍓"];
+function menu(){try{speechSynthesis.cancel()}catch(e){}
+ app.innerHTML='<p class="hello">Poznaj kolory! Za każde 4 dobre odpowiedzi dostajesz owocową naklejkę 🍍</p><div class="tiles">'+
+ MODES.map(function(m,i){var bg=["#ffd6e0","#fff3b0","#d0f4de","#e4c1f9"][i];return '<button class="tile" style="background:'+bg+'" onclick="'+(m.k==="klik"?'chooseLv(\'🎨 Kliknij kolor\',setLvQ,function(){start(\'klik\')})':'start(\''+m.k+'\')')+'"><span class="ic">'+m.ic+'</span><b>'+m.n+'</b>'+m.t+'</button>'}).join("")+
+ '</div><div class="parent">👨‍👩‍👧 <b>Dla rodzica:</b> „Kliknij kolor” ćwiczy nazwy kolorów (3 poziomy). „Jaki to kolor?” łączy kolor z przedmiotem. „Mieszamy farby” pokazuje, jak powstają kolory pochodne. „Zaczarowane słowa” to zabawa w skupienie (efekt Stroopa): trzeba kliknąć kolor liter, a nie przeczytane słowo – świetny trening uwagi dla starszaków.</div>'}
+function setLvQ(i){lv=i;ls("bystrzaki-kolory-lv",i)}
+function start(m){G={m:m,ok:0,bad:0,st:[],n:0};next()}
+function pool(k){return shuffle(COL.slice(0,Math.max(k,4))).slice(0,k)}
+function next(){var m=G.m,q;G.lock=0;
+ if(m==="klik"){var k=LV[lv].k,ch=pool(k===9?11:k+2).slice(0,k),t=pick(ch);q={ch:ch,a:t.n,ask:'Kliknij kolor: <b>'+t.n+'</b>',say:"Kliknij kolor "+t.n+"."}}
+ else if(m==="obj"){var o=pick(OBJ),ch=[cc(o[2])].concat(shuffle(COL.filter(function(x){return x.n!==o[2]})).slice(0,5));q={ch:shuffle(ch),a:o[2],ask:'Jaki kolor ma '+o[1]+'?',big:o[0],say:"Jaki kolor ma "+o[1]+"?"}}
+ else if(m==="mix"){var x=pick(MIX),ch=[cc(x[2])].concat(shuffle(COL.filter(function(y){return y.n!==x[2]&&y.n!==x[0]&&y.n!==x[1]})).slice(0,3));q={ch:shuffle(ch),a:x[2],mix:x,ask:'Co powstanie, gdy zmieszamy?',say:"Co powstanie, gdy zmieszamy "+x[0]+" i "+x[1]+"?"}}
+ else{var ws=shuffle(COL.filter(function(x){return x.n!=="biały"})),w=ws[0],ink=ws[1],ch=shuffle([ink,w].concat(ws.slice(2,4)));q={ch:ch,a:ink.n,word:w.n,ink:ink.c,ask:'Kliknij kolor <b>liter</b>, nie słowo!',say:"Kliknij kolor, którym napisano słowo."}}
+ G.q=q;draw();say(q.say)}
+function draw(msg){var q=G.q,h='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>'+MODES.find(function(m){return m.k===G.m}).ic+' '+MODES.find(function(m){return m.k===G.m}).n+'</h2><button class="btn" onclick="say(G.q.say)">🔊</button></div>';
+ h+='<div class="score"><span>✅ Dobrze: '+G.ok+'</span><span>❌ Błędy: '+G.bad+'</span></div><div class="stk">'+G.st.join("")+'</div>';
+ if(q.big)h+='<div class="big">'+q.big+'</div>';
+ if(q.mix)h+='<div class="mix"><span style="background:'+cc(q.mix[0]).c+'"></span>+<span style="background:'+cc(q.mix[1]).c+'"></span>= ?</div>';
+ if(q.word)h+='<div class="word" style="color:'+q.ink+'">'+q.word.toUpperCase()+'</div>';
+ h+='<p class="ask">'+q.ask+'</p><div class="sw'+(q.ch.length<=4?" c4":"")+'">'+q.ch.map(function(c,i){return '<button class="dot" aria-label="'+c.n+'" style="background:'+c.c+'" onclick="tap('+i+',this)"></button>'}).join("")+'</div><div class="fb" id="fb">'+(msg||"")+'</div>';
+ app.innerHTML=h}
+function tap(i,el){if(G.lock)return;var c=G.q.ch[i];
+ if(c.n===G.q.a){G.lock=1;G.ok++;el.classList.add("ok");var p=pick(PRAISE);
+  if(G.ok%4===0){var f=FRUIT[(G.ok/4-1)%FRUIT.length];G.st.push(f);star(1);document.getElementById("fb").textContent="🎉 Masz naklejkę "+f+"! +1 ⭐";say("Brawo! Masz nową naklejkę!")}
+  else{document.getElementById("fb").textContent="✅ "+p+" To "+c.n+".";say(p)}
+  setTimeout(next,1500)}
+ else{G.bad++;el.classList.remove("bad");void el.offsetWidth;el.classList.add("bad");var s=document.querySelector(".score");if(s)s.lastChild.textContent="❌ Błędy: "+G.bad;
+  document.getElementById("fb").textContent="To jest "+c.n+". Spróbuj jeszcze raz 🙂";say("To jest kolor "+c.n+".");say("Spróbuj jeszcze raz.",true)}}
+menu();
+</script>
+<script src="../glos.js"></script>
+</body>
+</html>
