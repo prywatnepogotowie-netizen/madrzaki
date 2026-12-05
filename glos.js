@@ -28,7 +28,7 @@
  function sents(t){return nrm(t).replace(/([.!?…])\s+/g,"$1\n").split("\n").map(function(x){return x.trim()}).filter(Boolean)}
  function hh(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return ("0000000"+h.toString(16)).slice(-8)}
  function shardOf(h){return MAN[h][0]}
- var PRI={},MF=["m.json?v=3","m2.json?v=3","m3.json?v=6","m4.json?v=1","m5.json?v=1","m6.json?v=1","m7.json?v=1","m8.json?v=1","m9.json?v=1","m10.json?v=1"],MLEFT=MF.length;function mdone(){MLEFT--;if(MLEFT<=0){MLEFT=0;resolvePend()}}setTimeout(function(){if(MLEFT>0){MLEFT=0;resolvePend()}},7000);
+ var PRI={},MF=["m.json?v=3","m2.json?v=3","m3.json?v=6","m4.json?v=1","m5.json?v=1","m6.json?v=1","m7.json?v=1","m8.json?v=1","m9.json?v=1","m10.json?v=1","m11.json?v=1"],MLEFT=MF.length;function mdone(){MLEFT--;if(MLEFT<=0){MLEFT=0;resolvePend()}}setTimeout(function(){if(MLEFT>0){MLEFT=0;resolvePend()}},7000);
  function getM(f,pi,tr){fetch(BASE+"glos/"+f).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(j&&j.i){MAN=MAN||{};for(var k in j.i){if(!(PRI[k]>pi)){MAN[k]=j.i[k];PRI[k]=pi}}}mdone()}).catch(function(){if(tr<2)setTimeout(function(){getM(f,pi,tr+1)},800);else mdone()})}
  MF.forEach(function(f,pi){try{getM(f,pi,0)}catch(e){mdone()}});
  function resolvePend(){for(var i=0;i<Q.length;i++){var it=Q[i];if(it.pend){it.pend=0;try{it.hs=recCan(it.u)}catch(e){it.hs=null}if(!it.hs)applyV(it.u)}}playNext()}
