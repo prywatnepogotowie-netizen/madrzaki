@@ -70,13 +70,18 @@ td.c{text-align:center}
  <p class="muted">Premium obejmuje do 4 profili dzieci na jednym urządzeniu, album naklejek i mapę przygody. Bez reklam w każdej wersji. Nie zbieramy danych dzieci.</p></div>
 
  <div class="card"><h2 style="margin:0">🔑 Masz kod dostępu?</h2><p class="muted">Kod dostajesz po zakupie albo w prezencie. Wklej go tutaj – zapisze się tylko na tym urządzeniu.</p>
-  <div class="code"><input id="kod" placeholder="np. R7KX-M4QP" autocomplete="off"><button class="btn" id="ak">Aktywuj</button></div><p id="km" style="font-weight:700;min-height:22px"></p>
+  <div class="code"><input id="kod" placeholder="np. R7KX-M4QP" autocomplete="off"><button class="btn" id="ak">Aktywuj</button></div><p id="kodinfo" style="font-size:14px"></p><p id="km" style="font-weight:700;min-height:22px"></p>
   <button id="rm" style="border:none;background:none;color:#c9184a;cursor:pointer;display:none">Usuń kod z tego urządzenia</button></div>
 </main>
 <script>
 var P=window.BystrzakiPremium,st=document.getElementById("st");
 function show(){var s=P.state;if(s.ok){st.className="status ok";st.textContent="✅ Premium aktywne do "+s.exp.split("-").reverse().join(".")+". Wszystkie poziomy są odblokowane!";document.getElementById("rm").style.display="inline"}
  else{st.className="status no";st.textContent=s.expired?"⏰ Twój dostęp Premium wygasł "+s.expired.split("-").reverse().join(".")+".":"Teraz grasz w wersji darmowej. Trudniejsze poziomy mają kłódkę 🔒"}}
+var _s=new URLSearchParams(location.search).get("s");
+function poll(n){var m=document.getElementById("km");m.textContent="⏳ Sprawdzam płatność w Przelewy24…";fetch("https://djysqborsvrfdjgjbehm.supabase.co/functions/v1/bystrzaki?a=code&s="+encodeURIComponent(_s)).then(function(r){return r.json()}).then(function(d){
+ if(d.status==="paid"&&d.code){document.getElementById("kod").value=d.code;act();try{document.getElementById("kodinfo").innerHTML='Twój kod (zapisz go – przyda się na innym urządzeniu):<br><code style="word-break:break-all;font-size:12px">'+d.code+'</code><br>Wysłaliśmy go też e-mailem razem z fakturą.'}catch(e){}}
+ else if(n<40)setTimeout(function(){poll(n+1)},3000);else m.textContent="Płatność jeszcze się nie zaksięgowała. Kod przyjdzie e-mailem – albo zadzwoń 536 465 050."}).catch(function(){if(n<40)setTimeout(function(){poll(n+1)},3000)})}
+if(_s)P.ready.then(function(){document.getElementById("kod").scrollIntoView({block:"center"});poll(0)});else
 P.ready.then(function(){var h=location.hash.match(/kod=([^&]+)/);if(h&&!P.state.ok){document.getElementById("kod").value=decodeURIComponent(h[1]);act()}else show()});
 function b64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function hexb(buf){return Array.prototype.map.call(new Uint8Array(buf),function(x){return("0"+x.toString(16)).slice(-2)}).join("")}

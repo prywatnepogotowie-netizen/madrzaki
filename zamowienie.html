@@ -41,8 +41,9 @@ input[type=email],input[type=text]{width:100%;box-sizing:border-box;font:17px sy
 <label class="plan" id="py"><input type="radio" name="p" value="y"><div><b>Premium – rok</b> <small>(najtaniej – 8,25 zł/mies.)</small><br><small>Dostęp do wszystkich poziomów gier na 366 dni od aktywacji. Bez automatycznego odnawiania.</small></div><span class="price">99,00 zł</span></label>
 <h2>2. Twoje dane</h2>
 <p><label>Adres e-mail (na ten adres wyślemy kod dostępu i dowód zakupu)<br><input type="email" id="em" autocomplete="email" placeholder="np. rodzic@poczta.pl" required></label></p>
-<p><label>Imię i nazwisko lub nazwa firmy (opcjonalnie, do faktury)<br><input type="text" id="nm" autocomplete="name"></label></p>
-<p><label>NIP (tylko jeśli chcesz fakturę na firmę)<br><input type="text" id="nip" inputmode="numeric"></label></p>
+<p><b>Dane do faktury</b><br><label class="chk" style="display:inline-flex;margin-right:14px"><input type="radio" name="ft" value="osoba" checked> <span>Osoba prywatna</span></label><label class="chk" style="display:inline-flex"><input type="radio" name="ft" value="firma"> <span>Firma</span></label></p>
+<div id="fo"><p><label>Imię *<br><input type="text" id="im" autocomplete="given-name"></label></p><p><label>Nazwisko *<br><input type="text" id="nz" autocomplete="family-name"></label></p></div>
+<div id="ff" style="display:none"><p><label>Nazwa firmy *<br><input type="text" id="fn" autocomplete="organization"></label></p><p><label>NIP *<br><input type="text" id="nip" inputmode="numeric"></label></p><p><label>Ulica i numer *<br><input type="text" id="ul" autocomplete="street-address"></label></p><p><label>Kod pocztowy *<br><input type="text" id="kp" autocomplete="postal-code" placeholder="00-000"></label></p><p><label>Miasto *<br><input type="text" id="mi" autocomplete="address-level2"></label></p></div>
 <h2>3. Zgody</h2>
 <label class="chk"><input type="checkbox" id="c1" required><span>* Zapoznałem/am się i akceptuję <a href="regulamin.html" target="_blank" rel="noopener">Regulamin serwisu i sprzedaży Bystrzaki Premium</a> oraz <a href="polityka-prywatnosci.html" target="_blank" rel="noopener">Politykę prywatności</a>.</span></label>
 <label class="chk"><input type="checkbox" id="c2" required><span>* Żądam dostarczenia treści cyfrowej (kodu dostępu) przed upływem 14 dni na odstąpienie od umowy i przyjmuję do wiadomości, że po jej dostarczeniu tracę prawo odstąpienia od umowy (art. 38 ust. 1 pkt 13 ustawy o prawach konsumenta).</span></label>
@@ -60,8 +61,12 @@ var P={m:{n:"Premium – miesiąc (31 dni)",c:"14,99 zł",a:1499},y:{n:"Premium 
 var q=new URLSearchParams(location.search).get("p");if(!P[q])q="y";
 function sel(v){document.querySelectorAll('input[name=p]').forEach(function(r){r.checked=r.value===v;r.closest('.plan').classList.toggle('on',r.checked)});document.getElementById('sp').textContent=P[v].n;document.getElementById('sc').innerHTML='<b>'+P[v].c+'</b>';q=v}
 document.querySelectorAll('input[name=p]').forEach(function(r){r.onchange=function(){sel(r.value)}});sel(q);
+document.querySelectorAll('input[name=ft]').forEach(function(r){r.onchange=function(){var f=document.querySelector('input[name=ft]:checked').value==="firma";document.getElementById('ff').style.display=f?"":"none";document.getElementById('fo').style.display=f?"none":""}});
+function V(id){return document.getElementById(id).value.trim()}
 document.getElementById('f').onsubmit=function(e){e.preventDefault();var err=document.getElementById('err'),em=document.getElementById('em').value.trim();
+ var firma=document.querySelector('input[name=ft]:checked').value==="firma",inv=firma?{typ:"firma",nazwa:V('fn'),nip:V('nip'),ulica:V('ul'),kod:V('kp'),miasto:V('mi')}:{typ:"osoba",imie:V('im'),nazwisko:V('nz')};
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent="Podaj poprawny adres e-mail.";return}
+ if(firma?!(inv.nazwa&&inv.nip.replace(/\D/g,"").length===10&&inv.ulica&&inv.kod&&inv.miasto):!(inv.imie&&inv.nazwisko)){err.textContent=firma?"Uzupełnij wszystkie dane firmy (NIP – 10 cyfr).":"Podaj imię i nazwisko do faktury.";return}
  if(!document.getElementById('c1').checked){err.textContent="Zaznacz akceptację Regulaminu i Polityki prywatności.";return}
  if(!document.getElementById('c2').checked){err.textContent="Zaznacz zgodę na dostarczenie treści cyfrowej.";return}
  if(!document.getElementById('c3').checked){err.textContent="Zakupu może dokonać tylko osoba pełnoletnia.";return}
@@ -70,12 +75,13 @@ document.getElementById('f').onsubmit=function(e){e.preventDefault();var err=doc
  document.getElementById('s4').className="on";
  document.getElementById('app').innerHTML='<h1>Zamówienie '+nr+'</h1><div class="steps"><span class="on">1. Pakiet</span><span class="on">2. Dane</span><span class="on">3. Regulamin</span><span class="on">4. Płatność</span></div>'+
  '<table><tr><td>Pakiet</td><td>'+P[q].n+'</td></tr><tr><td>Do zapłaty</td><td><b>'+P[q].c+'</b></td></tr><tr><td>E-mail</td><td>'+em.replace(/[<>&]/g,"")+'</td></tr></table>'+
- '<h2>Płatność Przelewy24</h2><p>Za chwilę nastąpi przekierowanie do bezpiecznej płatności Przelewy24 (BLIK, przelew online, karta). Po zaksięgowaniu wpłaty kod dostępu Premium przyjdzie na podany adres e-mail.</p>'+
+ '<h2>Płatność Przelewy24</h2><p>Za chwilę nastąpi przekierowanie do bezpiecznej płatności Przelewy24 (BLIK, przelew online, karta). Po opłaceniu wrócisz na stronę Bystrzaków i Premium włączy się samo na tym urządzeniu. Kod dostępu i fakturę wyślemy też na podany e-mail.</p>'+
  '<p><button class="btn" id="pay">Przejdź do płatności Przelewy24</button></p><p class="err" id="perr"></p>'+
  '<small>Masz pytania? Zadzwoń: <a href="tel:+48536465050">536 465 050</a> lub napisz: <a href="mailto:kontakt@bystrzaki.online">kontakt@bystrzaki.online</a>.</small>';
- document.getElementById('pay').onclick=function(){var E=window.BZ_PAY_ENDPOINT;
-  if(E){location.href=E+"?p="+q+"&nr="+encodeURIComponent(nr)+"&email="+encodeURIComponent(em);return}
-  document.getElementById('perr').textContent="Bramka płatności Przelewy24 jest właśnie uruchamiana. Twoje zamówienie "+nr+" jest zapisane – jeśli chcesz kupić już teraz, napisz na kontakt@bystrzaki.online lub zadzwoń 536 465 050, a wyślemy link do płatności.";};
+ document.getElementById('pay').onclick=function(){var b=this,pe=document.getElementById('perr');b.disabled=true;b.textContent="Łączę z Przelewy24…";pe.textContent="";
+  fetch("https://djysqborsvrfdjgjbehm.supabase.co/functions/v1/bystrzaki?a=register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({plan:q,email:em,inv:inv,zgoda:true})})
+  .then(function(r){return r.json()}).then(function(d){if(d.url){location.href=d.url}else{throw new Error(d.error||"")}})
+  .catch(function(x){b.disabled=false;b.textContent="Przejdź do płatności Przelewy24";pe.textContent=(x&&x.message?x.message+" ":"")+"Nie udało się połączyć z Przelewy24. Spróbuj ponownie albo zadzwoń 536 465 050.";})};
  window.scrollTo(0,0)};
 })();
 </script>
