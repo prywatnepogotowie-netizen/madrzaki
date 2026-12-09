@@ -4,7 +4,7 @@
 (function(){
  var PUB="MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIVF7x80L4wFE2uxjbw2EkJZ+R4wVFJXFEG288olTgjE+P4S9hpuf3R5jaT3UjAbV5AMGk0n0PpBpkynEKLPp+g==";
  var PUB2="MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE5adQcec1w4sjwEVdq3tW7y/btd5d8DEw86x/O3c+8pec+ds1QjBrcxHQNJZQXaXJsYGl3+KArWUIDz/qUAeuKg==";
- var ON=false; // false = wszystko za darmo
+ var ON=true; // false = wszystko za darmo
  var KEY="bystrzaki-premium";
  // Co jest płatne: teksty przycisków (fragment) albo funkcja w onclick z numerem
  var LOCK={
