@@ -93,3 +93,4 @@
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",btn);else btn();
  speechSynthesis.getVoices();
 })();
+(function(){try{if(window.__bzHit)return;var s=document.createElement('script');s.src='/stat.js?v=1';s.defer=true;document.head.appendChild(s)}catch(e){}})();
