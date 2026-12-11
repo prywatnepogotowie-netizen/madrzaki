@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<script src="../profil.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Dinozaury dla dzieci – liczenie i czytanie z dinozaurami – Bystrzaki</title>
+<meta name="description" content="Gra z dinozaurami dla dzieci 4–8 lat: liczymy dinozaury, dodajemy jaja w gnieździe, porównujemy, czytamy nazwy dinozaurów sylabami. Lektor po polsku i ciekawostki.">
+<link rel="canonical" href="https://bystrzaki.online/gry/dino.html">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../ikona.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2d42;--g:#06d6a0;--y:#ffd166;--r:#ef476f;--b:#4cc9f0;--bg:#f1fbe9}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Andika",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:"Baloo 2","Andika",sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.07);position:sticky;top:0;z-index:5}
+header h1{font-size:22px;margin:0;flex:1;cursor:pointer}
+.stars{font-weight:800;font-size:18px}
+main{max-width:760px;margin:0 auto;padding:16px 14px 110px}
+.hello{text-align:center;font-size:19px;margin:6px 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.tile{border:none;border-radius:24px;padding:18px 10px;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.13);text-align:center}
+.tile .ic{font-size:48px;display:block}.tile b{display:block;font:800 21px "Baloo 2"}.tile small{font-size:14px;color:#3d405b}
+.btn{border:none;border-radius:16px;padding:12px 18px;font:800 18px "Baloo 2";cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.top h2{margin:0;flex:1;font-size:23px}
+.panel{background:#fff;border-radius:26px;padding:16px 12px;box-shadow:0 6px 0 rgba(0,0,0,.08);text-align:center}
+.score{display:flex;justify-content:center;gap:16px;font:800 18px "Baloo 2";margin:4px 0}
+.stk{font-size:30px;text-align:center;min-height:38px;letter-spacing:4px}
+.ask{font:800 25px "Baloo 2";text-align:center;margin:8px 0}
+.scene{font-size:46px;line-height:1.25;text-align:center;padding:10px;background:linear-gradient(#bde0fe,#d8f3dc 70%,#b7e4c7);border-radius:22px;min-height:120px;letter-spacing:4px}
+.scene.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:none;padding:0}
+.scene.two button{font-size:40px;line-height:1.2;border:none;border-radius:22px;padding:14px 6px;background:linear-gradient(#bde0fe,#d8f3dc);cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.12);min-height:150px}
+.ch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:460px;margin:12px auto}
+.ch.w{grid-template-columns:1fr;max-width:420px}
+.ch button{border:none;border-radius:18px;padding:14px 8px;font:800 30px "Baloo 2";background:#fff3bf;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.13);color:var(--ink)}
+.ch.w button{font-size:24px}
+.ok{background:var(--g)!important;color:#fff!important}
+@keyframes sh{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}.bad{animation:sh .35s}
+.syl{font:800 40px "Baloo 2";letter-spacing:2px;margin:8px 0}.syl span:nth-child(odd){color:#2a9d8f}.syl span:nth-child(even){color:#e76f51}
+.fb{text-align:center;font:800 21px "Baloo 2";min-height:30px;margin:10px 0}
+.fact{background:#fff;border:3px dashed #95d5b2;border-radius:18px;padding:10px 14px;font-size:17px;margin-top:8px;display:none}
+.parent{background:#fff;border-radius:20px;padding:14px 16px;margin-top:20px;color:#444;line-height:1.5;font-size:15px}
+</style>
+</head>
+<body>
+<header><h1 onclick="menu()">🦕 Dinozaury</h1><span class="stars">⭐ <span id="stars">0</span></span></header>
+<main id="app"></main>
+<script>
+var app=document.getElementById("app");
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var SK="bystrzaki-dino-stars",stars=+ls(SK)||0;document.getElementById("stars").textContent=stars;
+function star(n){stars+=n;document.getElementById("stars").textContent=stars;ls(SK,stars)}
+function say(t,q){try{if(!q)speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t));u.lang="pl-PL";u.rate=0.95;speechSynthesis.speak(u)}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+var PRAISE=["Brawo!","Super!","Świetnie!","Dino-mistrz!","Doskonale!","Wspaniale!"];
+var DINO=["🦕","🦖"];
+var NAMES=[["TY","RA","NO","ZAUR"],["STE","GO","ZAUR"],["TRI","CE","RA","TOPS"],["DI","PLO","DOK"],["WE","LO","CI","RAP","TOR"],["PTE","RA","NO","DON"],["AN","KY","LO","ZAUR"],["BRA","CHIO","ZAUR"]];
+var FACTS=["Dinozaury żyły na Ziemi bardzo, bardzo dawno – zanim pojawili się ludzie.","Wszystkie dinozaury wykluwały się z jaj.","Tyranozaur miał bardzo małe przednie łapki, ale wielką głowę i mocne zęby.","Stegozaur miał na grzbiecie duże płyty, a na ogonie kolce.","Triceratops miał trzy rogi na głowie – stąd jego nazwa.","Diplodok był bardzo długi i jadł rośliny.","Pteranodon latał, ale nie był dinozaurem – był latającym gadem.","Naukowcy, którzy szukają kości dinozaurów, to paleontolodzy.","Kości dinozaurów zamieniły się w kamień. Nazywamy je skamieniałościami.","Ptaki są dalekimi krewnymi dinozaurów."];
+var MODES=[{k:"count",ic:"🦕",n:"Policz dinozaury",s:"liczenie do 10",c:"#d8f3dc"},{k:"eggs",ic:"🥚",n:"Jaja w gnieździe",s:"dodawanie",c:"#fff3bf"},{k:"more",ic:"⚖️",n:"Gdzie więcej?",s:"porównywanie",c:"#bde0fe"},{k:"read",ic:"📖",n:"Imiona dinozaurów",s:"czytanie sylabami",c:"#ffd6a5"}];
+var G={};
+function menu(){speechSynthesis&&speechSynthesis.cancel&&speechSynthesis.cancel();
+ app.innerHTML='<p class="hello">Witaj w Dolinie Dinozaurów! 🌋 Wybierz zabawę. Za każde 4 dobre odpowiedzi dostajesz jajo z niespodzianką.</p><div class="tiles">'+MODES.map(function(m){return '<button class="tile" style="background:'+m.c+'" onclick="start(\''+m.k+'\')"><span class="ic">'+m.ic+'</span><b>'+m.n+'</b><small>'+m.s+'</small></button>'}).join("")+'</div>'+
+ '<div class="parent"><b>Dla rodzica:</b> dziecko liczy przedmioty do 10, dodaje w zakresie 10, porównuje liczebność zbiorów (więcej/mniej) i czyta sylabami długie nazwy. Lektor czyta polecenia na głos, a po nagrodzie pokazuje się prawdziwa ciekawostka o dinozaurach.</div>'}
+function start(m){G={m:m,ok:0,bad:0,st:[]};next()}
+function row(n,e){var s="";for(var i=0;i<n;i++)s+=(e||pick(DINO));return s}
+function next(){var m=G.m,q;
+ if(m==="count"){var n=rnd(1,10),e=pick(DINO);q={scene:row(n,e),a:n,ch:opts(n,1,10),ask:"Ile jest dinozaurów?",say:"Policz dinozaury. Ile ich jest?"}}
+ else if(m==="eggs"){var a=rnd(1,6),b=rnd(1,10-a);q={scene:row(a,"🥚")+' <span style="font-size:36px">+</span> '+row(b,"🥚"),a:a+b,ch:opts(a+b,2,10),ask:a+" + "+b+" = ?",say:"W gnieździe są "+a+" jaja. Mama dinozaurzyca zniosła jeszcze "+b+". Ile jest wszystkich jaj?"}}
+ else if(m==="more"){var x=rnd(1,9),y=rnd(1,9);while(y===x)y=rnd(1,9);var e1=pick(DINO);q={two:[x,y],e:e1,a:x>y?0:1,ask:"Gdzie jest więcej dinozaurów?",say:"Kliknij stado, w którym jest więcej dinozaurów."}}
+ else{var nm=pick(NAMES),w=nm.join("").toLowerCase(),others=shuffle(NAMES.filter(function(x){return x!==nm})).slice(0,2);
+  q={syl:nm,a:w,ch:shuffle([nm].concat(others)).map(function(x){return x.join("").toLowerCase()}),ask:"Przeczytaj sylabami. Który to dinozaur?",say:"Przeczytaj sylabami i wybierz nazwę dinozaura.",words:1}}
+ G.q=q;G.lock=0;draw();say(q.say)}
+function opts(a,lo,hi){var s=[a];while(s.length<3){var v=a+rnd(-3,3);if(v>=lo&&v<=hi&&s.indexOf(v)<0)s.push(v)}return shuffle(s)}
+function cap(w){return w.charAt(0).toUpperCase()+w.slice(1)}
+function draw(){var q=G.q,M=MODES.find(function(x){return x.k===G.m});
+ var h='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>'+M.ic+' '+M.n+'</h2><button class="btn" onclick="say(G.q.say)">🔊</button></div><div class="panel">';
+ h+='<div class="score"><span>✅ '+G.ok+'</span><span>❌ '+G.bad+'</span></div><div class="stk">'+G.st.join("")+'</div>';
+ if(q.two)h+='<div class="scene two"><button onclick="tap(0,this)">'+row(q.two[0],q.e)+'</button><button onclick="tap(1,this)">'+row(q.two[1],q.e)+'</button></div>';
+ else if(q.syl)h+='<div class="syl">'+q.syl.map(function(s){return '<span>'+s+'</span>'}).join("-")+'</div>';
+ else h+='<div class="scene">'+q.scene+'</div>';
+ h+='<p class="ask">'+q.ask+'</p>';
+ if(q.ch)h+='<div class="ch'+(q.words?" w":"")+'">'+q.ch.map(function(c,i){return '<button onclick="tap('+i+',this)">'+(q.words?cap(c):c)+'</button>'}).join("")+'</div>';
+ h+='<div class="fb" id="fb"></div><div class="fact" id="fact"></div></div>';app.innerHTML=h}
+function tap(i,el){if(G.lock)return;var q=G.q,good=q.two?i===q.a:q.ch[i]===q.a;
+ if(good){G.lock=1;G.ok++;el.classList.add("ok");var p=pick(PRAISE),fb=document.getElementById("fb"),wait=1400;
+  if(q.words)say(q.a.replace(/zaur$/,"zaur"),false);
+  if(G.ok%4===0){G.st.push("🥚");star(1);var f=pick(FACTS);fb.textContent="🎉 Jajo z niespodzianką! +1 ⭐";var fe=document.getElementById("fact");fe.style.display="block";fe.textContent="🦖 Ciekawostka: "+f;say("Brawo! Masz jajo z niespodzianką. Ciekawostka: "+f,!!q.words);wait=6500}
+  else{fb.textContent="✅ "+p;if(!q.words)say(p)}
+  setTimeout(next,wait)}
+ else{G.bad++;el.classList.remove("bad");void el.offsetWidth;el.classList.add("bad");document.getElementById("fb").textContent="Spróbuj jeszcze raz 🙂";
+  if(q.two)say("Policz jeszcze raz w obu stadach.");else if(q.words)say("Przeczytaj jeszcze raz sylabami: "+q.syl.join(", "));else say("Policz jeszcze raz, powoli.")}}
+menu();
+</script>
+<script src="../glos.js"></script>
+</body>
+</html>
