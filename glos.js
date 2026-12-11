@@ -38,7 +38,7 @@
  function unlock(){if(unlock.d)return;unlock.d=1;try{var z=new SpeechSynthesisUtterance(" ");z.volume=0;z.lang="pl-PL";orig0(z)}catch(e){}try{if(!AU){AU=new Audio();AU.preload="auto"}if(!CUR){AU.src=SIL;var p=AU.play();if(p&&p.catch)p.catch(function(){unlock.d=0})}}catch(e){unlock.d=0}}
  ["touchend","click","keydown"].forEach(function(ev){document.addEventListener(ev,unlock,true)});
  function stopRec(){GEN++;Q=[];if(AU){try{AU.pause()}catch(e){}}CUR=null}
- function recCan(u){if(!recOn()||!MAN)return null;try{if(u.lang&&!/^pl/i.test(u.lang))return null}catch(e){}
+ function recCan(u){if(!recOn()||!MAN||window.BZ_NOREC)return null;try{if(u.lang&&!/^pl/i.test(u.lang))return null}catch(e){}
   var ss=sents(u.text);if(!ss.length)return null;var hs=[];for(var i=0;i<ss.length;i++){var r=look(ss[i]);if(!r)return null;hs=hs.concat(r)}return hs}
  function cl(x){return String(x).replace(/^[\s,.:;!?…–—-]+|[\s,.:;!?…–—-]+$/g,"")}
  function one(x){var a=x.toLowerCase(),h;if(window.BZ_VP){h=hh(window.BZ_VP+cl(a));if(MAN[h])return h}h=hh(a);if(MAN[h])return h;h=hh(cl(a));return MAN[h]?h:null}
