@@ -57,6 +57,9 @@ function say(t,q){try{if(!q)speechSynthesis.cancel();var u=new SpeechSynthesisUt
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
+
+function pl(n,a,b,c){var d=n%10,e=n%100;return n===1?a:(d>=2&&d<=4&&!(e>=12&&e<=14)?b:c)}
+function jest(n){var d=n%10,e=n%100;return n!==1&&d>=2&&d<=4&&!(e>=12&&e<=14)?"są":"jest"}
 var PRAISE=["Brawo!","Super!","Świetnie!","Dino-mistrz!","Doskonale!","Wspaniale!"];
 var DINO=["🦕","🦖"];
 var NAMES=[["TY","RA","NO","ZAUR"],["STE","GO","ZAUR"],["TRI","CE","RA","TOPS"],["DI","PLO","DOK"],["WE","LO","CI","RAP","TOR"],["PTE","RA","NO","DON"],["AN","KY","LO","ZAUR"],["BRA","CHIO","ZAUR"]];
@@ -70,7 +73,7 @@ function start(m){G={m:m,ok:0,bad:0,st:[]};next()}
 function row(n,e){var s="";for(var i=0;i<n;i++)s+=(e||pick(DINO));return s}
 function next(){var m=G.m,q;
  if(m==="count"){var n=rnd(1,10),e=pick(DINO);q={scene:row(n,e),a:n,ch:opts(n,1,10),ask:"Ile jest dinozaurów?",say:"Policz dinozaury. Ile ich jest?"}}
- else if(m==="eggs"){var a=rnd(1,6),b=rnd(1,10-a);q={scene:row(a,"🥚")+' <span style="font-size:36px">+</span> '+row(b,"🥚"),a:a+b,ch:opts(a+b,2,10),ask:a+" + "+b+" = ?",say:"W gnieździe są "+a+" jaja. Mama dinozaurzyca zniosła jeszcze "+b+". Ile jest wszystkich jaj?"}}
+ else if(m==="eggs"){var a=rnd(1,6),b=rnd(1,10-a);q={scene:row(a,"🥚")+' <span style="font-size:36px">+</span> '+row(b,"🥚"),a:a+b,ch:opts(a+b,2,10),ask:a+" + "+b+" = ?",say:"W gnieździe "+jest(a)+" "+a+" "+pl(a,"jajo","jaja","jaj")+". Mama dinozaurzyca zniosła jeszcze "+b+" "+pl(b,"jajo","jaja","jaj")+". Ile jest wszystkich jaj?"}}
  else if(m==="more"){var x=rnd(1,9),y=rnd(1,9);while(y===x)y=rnd(1,9);var e1=pick(DINO);q={two:[x,y],e:e1,a:x>y?0:1,ask:"Gdzie jest więcej dinozaurów?",say:"Kliknij stado, w którym jest więcej dinozaurów."}}
  else{var nm=pick(NAMES),w=nm.join("").toLowerCase(),others=shuffle(NAMES.filter(function(x){return x!==nm})).slice(0,2);
   q={syl:nm,a:w,ch:shuffle([nm].concat(others)).map(function(x){return x.join("").toLowerCase()}),ask:"Przeczytaj sylabami. Który to dinozaur?",say:"Przeczytaj sylabami i wybierz nazwę dinozaura.",words:1}}
@@ -93,7 +96,7 @@ function tap(i,el){if(G.lock)return;var q=G.q,good=q.two?i===q.a:q.ch[i]===q.a;
   else{fb.textContent="✅ "+p;if(!q.words)say(p)}
   setTimeout(next,wait)}
  else{G.bad++;el.classList.remove("bad");void el.offsetWidth;el.classList.add("bad");document.getElementById("fb").textContent="Spróbuj jeszcze raz 🙂";
-  if(q.two)say("Policz jeszcze raz w obu stadach.");else if(q.words)say("Przeczytaj jeszcze raz sylabami: "+q.syl.join(", "));else say("Policz jeszcze raz, powoli.")}}
+  if(q.two)say("Policz jeszcze raz w obu stadach.");else if(q.words)say("Przeczytaj jeszcze raz sylabami: "+q.syl.join(", ").toLowerCase());else say("Policz jeszcze raz, powoli.")}}
 menu();
 </script>
 <script src="../glos.js"></script>

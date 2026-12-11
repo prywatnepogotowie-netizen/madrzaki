@@ -57,6 +57,9 @@ function say(t,q){try{if(!q)speechSynthesis.cancel();var u=new SpeechSynthesisUt
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
+
+function pl(n,a,b,c){var d=n%10,e=n%100;return n===1?a:(d>=2&&d<=4&&!(e>=12&&e<=14)?b:c)}
+function jest(n){var d=n%10,e=n%100;return n!==1&&d>=2&&d<=4&&!(e>=12&&e<=14)?"są":"jest"}
 var PRAISE=["Czary-mary, brawo!","Magicznie!","Super, czarodzieju!","Wspaniale!","Zaklęcie działa!"];
 var ITEMS=["🧙","🪄","🔮","📜","🧪","🌟","🦉","🗝️","🌙","✨"];
 var WORDS=[["SO","WA"],["MIOT","ŁA"],["GWIAZ","DA"],["KSIĘ","GA"],["KO","CIO","ŁEK"],["CZA","RO","DZIEJ"],["KA","PE","LUSZ"],["ZA","MEK"],["SMO","KI"],["KRÓ","LIK"],["WIE","ŻA"],["CZA","RY"],["RÓŻ","DŻKA"]];
@@ -72,9 +75,9 @@ function start(m){G={m:m,ok:0,bad:0,st:[]};next()}
 function drops(n,e){var s="";for(var i=0;i<n;i++)s+=e;return s}
 function opts(a,lo,hi){var s=[a];while(s.length<3){var v=a+rnd(-3,3);if(v>=lo&&v<=hi&&s.indexOf(v)<0)s.push(v)}return shuffle(s)}
 function next(){var m=G.m,q;
- if(m==="potion"){var p=pick(POT);if(Math.random()<.5){var a=rnd(1,6),b=rnd(1,10-a);q={scene:drops(a,p[0])+' + '+drops(b,p[0])+'<small>🧪 kociołek</small>',a:a+b,ch:opts(a+b,2,10),ask:a+" + "+b+" = ?",say:"Wlewamy do kociołka "+a+" i jeszcze "+b+" kropli. Ile kropli jest w kociołku?"}}
-  else{var need=rnd(4,10),has=rnd(1,need-1);q={scene:drops(has,p[0])+' <span style="opacity:.35">'+drops(need-has,"⚪")+'</span><small>Przepis: '+need+' kropli</small>',a:need-has,ch:opts(need-has,1,9),ask:"Ile kropli brakuje do "+need+"?",say:"Eliksir potrzebuje "+need+" kropli. W kociołku jest "+has+". Ile kropli trzeba jeszcze dodać?"}}}
- else if(m==="spell"){var w=pick(WORDS);q={word:w,order:shuffle(w.map(function(s,i){return {s:s,i:i}})),got:[],ask:"Ułóż zaklęcie z sylab!",say:"Ułóż zaklęcie. Kliknij sylaby po kolei: "+w.join(", ")}}
+ if(m==="potion"){var p=pick(POT);if(Math.random()<.5){var a=rnd(1,6),b=rnd(1,10-a);q={scene:drops(a,p[0])+' + '+drops(b,p[0])+'<small>🧪 kociołek</small>',a:a+b,ch:opts(a+b,2,10),ask:a+" + "+b+" = ?",say:"Wlewamy do kociołka "+a+" "+pl(a,"kroplę","krople","kropli")+" i jeszcze "+b+" "+pl(b,"kroplę","krople","kropli")+". Ile kropli jest w kociołku?"}}
+  else{var need=rnd(4,10),has=rnd(1,need-1);q={scene:drops(has,p[0])+' <span style="opacity:.35">'+drops(need-has,"⚪")+'</span><small>Przepis: '+need+' kropli</small>',a:need-has,ch:opts(need-has,1,9),ask:"Ile kropli brakuje do "+need+"?",say:"Eliksir potrzebuje "+need+" "+pl(need,"kropli","kropel","kropel")+". W kociołku "+jest(has)+" "+has+" "+pl(has,"kropla","krople","kropli")+". Ile kropli trzeba jeszcze dodać?"}}}
+ else if(m==="spell"){var w=pick(WORDS);q={word:w,order:shuffle(w.map(function(s,i){return {s:s,i:i}})),got:[],ask:"Ułóż zaklęcie z sylab!",say:"Ułóż zaklęcie. Kliknij sylaby po kolei: "+w.join(", ").toLowerCase()}}
  else{var pt=pick(PAT),len=pt.length*2+rnd(0,pt.length-1),seq=[];for(var i=0;i<len;i++)seq.push(pt[i%pt.length]);var ans=pt[len%pt.length];var pool=shuffle(ITEMS.concat(["🟣","🟡","⭐","🌙"]).filter(function(x){return x!==ans})).slice(0,2);
   q={scene:seq.join(" ")+" ❓",a:ans,ch:shuffle([ans].concat(pool)),ask:"Co pojawi się dalej?",say:"Popatrz na magiczny wzór. Co pojawi się dalej?"}}
  G.q=q;G.lock=0;draw();say(q.say)}
@@ -95,7 +98,7 @@ function tap(i,el){if(G.lock)return;var q=G.q;
 function syl(k,el){if(G.lock)return;var q=G.q,o=q.order[k];
  if(o.i===q.got.length){q.got.push(o.s);el.classList.add("used");document.getElementById("spell").textContent=q.got.join("-");say(o.s.toLowerCase());
   if(q.got.length===q.word.length){setTimeout(function(){say("Zaklęcie: "+q.word.join("").toLowerCase()+"! "+pick(PRAISE),true)},400);win()}}
- else{G.bad++;el.classList.remove("bad");void el.offsetWidth;el.classList.add("bad");document.getElementById("fb").textContent="Ta sylaba jest później 🙂";say("Ta sylaba jest później. Czytaj od początku: "+q.word.slice(0,q.got.length+1).join(", "))}}
+ else{G.bad++;el.classList.remove("bad");void el.offsetWidth;el.classList.add("bad");document.getElementById("fb").textContent="Ta sylaba jest później 🙂";say("Ta sylaba jest później. Czytaj od początku: "+q.word.slice(0,q.got.length+1).join(", ").toLowerCase())}}
 menu();
 </script>
 <script src="../glos.js"></script>
