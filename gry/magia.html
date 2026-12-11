@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<script src="../profil.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Szkoła Magii Bystrzaków – eliksiry z liczenia i zaklęcia z sylab – Bystrzaki</title>
+<meta name="description" content="Magiczna gra edukacyjna dla dzieci 5–9 lat: eliksiry z dodawania, zaklęcia czytane sylabami i magiczne wzory. Lektor po polsku, bez reklam.">
+<link rel="canonical" href="https://bystrzaki.online/gry/magia.html">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../ikona.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2d42;--g:#06d6a0;--y:#ffd166;--v:#7b2cbf;--bg:#f3eefe}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Andika",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:"Baloo 2","Andika",sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.07);position:sticky;top:0;z-index:5}
+header h1{font-size:22px;margin:0;flex:1;cursor:pointer}
+.stars{font-weight:800;font-size:18px}
+main{max-width:760px;margin:0 auto;padding:16px 14px 110px}
+.hello{text-align:center;font-size:19px;margin:6px 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.tile{border:none;border-radius:24px;padding:18px 10px;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.13);text-align:center}
+.tile .ic{font-size:48px;display:block}.tile b{display:block;font:800 21px "Baloo 2"}.tile small{font-size:14px;color:#3d405b}
+.btn{border:none;border-radius:16px;padding:12px 18px;font:800 18px "Baloo 2";cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.top h2{margin:0;flex:1;font-size:23px}
+.panel{background:#fff;border-radius:26px;padding:16px 12px;box-shadow:0 6px 0 rgba(0,0,0,.08);text-align:center}
+.score{display:flex;justify-content:center;gap:16px;font:800 18px "Baloo 2";margin:4px 0}
+.stk{font-size:30px;text-align:center;min-height:38px;letter-spacing:4px}
+.ask{font:800 24px "Baloo 2";text-align:center;margin:8px 0}
+.scene{font-size:44px;line-height:1.3;text-align:center;padding:12px;background:linear-gradient(#240046,#5a189a);color:#fff;border-radius:22px;min-height:120px}
+.scene small{display:block;font:700 18px "Andika";color:#e0c3fc;margin-top:6px}
+.ch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:460px;margin:12px auto}
+.ch button,.syls button{border:none;border-radius:18px;padding:14px 8px;font:800 30px "Baloo 2";background:#e0c3fc;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.13);color:var(--ink)}
+.syls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.syls button{min-width:90px}.syls button.used{opacity:.25;pointer-events:none}
+.spell{font:800 40px "Baloo 2";min-height:56px;letter-spacing:2px;color:var(--v)}
+.ok{background:var(--g)!important;color:#fff!important}
+@keyframes sh{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}.bad{animation:sh .35s}
+@keyframes spark{0%{transform:scale(.6);opacity:0}50%{opacity:1}100%{transform:scale(1.4);opacity:0}}
+.sp{position:fixed;inset:0;pointer-events:none;display:grid;place-items:center;font-size:120px;animation:spark 1s forwards}
+.fb{text-align:center;font:800 21px "Baloo 2";min-height:30px;margin:10px 0}
+.parent{background:#fff;border-radius:20px;padding:14px 16px;margin-top:20px;color:#444;line-height:1.5;font-size:15px}
+</style>
+</head>
+<body>
+<header><h1 onclick="menu()">🪄 Szkoła Magii</h1><span class="stars">⭐ <span id="stars">0</span></span></header>
+<main id="app"></main>
+<script>
+var app=document.getElementById("app");
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var SK="bystrzaki-magia-stars",stars=+ls(SK)||0;document.getElementById("stars").textContent=stars;
+function star(n){stars+=n;document.getElementById("stars").textContent=stars;ls(SK,stars)}
+function say(t,q){try{if(!q)speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t));u.lang="pl-PL";u.rate=0.95;speechSynthesis.speak(u)}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+var PRAISE=["Czary-mary, brawo!","Magicznie!","Super, czarodzieju!","Wspaniale!","Zaklęcie działa!"];
+var ITEMS=["🧙","🪄","🔮","📜","🧪","🌟","🦉","🗝️","🌙","✨"];
+var WORDS=[["SO","WA"],["MIOT","ŁA"],["GWIAZ","DA"],["KSIĘ","GA"],["KO","CIO","ŁEK"],["CZA","RO","DZIEJ"],["KA","PE","LUSZ"],["ZA","MEK"],["SMO","KI"],["KRÓ","LIK"],["WIE","ŻA"],["CZA","RY"],["RÓŻ","DŻKA"]];
+var POT=[["🟣","fioletowych"],["🔵","niebieskich"],["🟢","zielonych"],["🟡","złotych"]];
+var PAT=[["⭐","🌙"],["🔮","🧪","🔮"],["🟣","🟡"],["🦉","🦉","✨"],["🌟","🪄"]];
+var MODES=[{k:"potion",ic:"🧪",n:"Eliksiry",s:"dodawanie do 10",c:"#e0c3fc"},{k:"spell",ic:"📜",n:"Zaklęcia",s:"czytanie sylabami",c:"#ffd6a5"},{k:"pattern",ic:"🔮",n:"Magiczne wzory",s:"co dalej?",c:"#bde0fe"}];
+var G={};
+function menu(){try{speechSynthesis.cancel()}catch(e){}var col=(ls("bystrzaki-magia-items")||"");
+ app.innerHTML='<p class="hello">Witaj w Szkole Magii Bystrzaków! 🦉 Ucz się czarów, a za każde 4 dobre odpowiedzi zdobędziesz magiczny przedmiot do kolekcji.</p><div class="tiles">'+MODES.map(function(m){return '<button class="tile" style="background:'+m.c+'" onclick="start(\''+m.k+'\')"><span class="ic">'+m.ic+'</span><b>'+m.n+'</b><small>'+m.s+'</small></button>'}).join("")+'</div>'+
+ '<div class="panel" style="margin-top:16px"><b>Twoja magiczna szafka:</b><div class="stk">'+(col||'<span style="font-size:17px;letter-spacing:0">pusto – zacznij czarować!</span>')+'</div></div>'+
+ '<div class="parent"><b>Dla rodzica:</b> „Eliksiry” to dodawanie i uzupełnianie do 10 (ile kropli brakuje), „Zaklęcia” to składanie wyrazów z sylab, a „Magiczne wzory” ćwiczą dostrzeganie rytmu i kolejności – podstawę myślenia matematycznego. Wszystkie postacie są nasze, własne.</div>'}
+function start(m){G={m:m,ok:0,bad:0,st:[]};next()}
+function drops(n,e){var s="";for(var i=0;i<n;i++)s+=e;return s}
+function opts(a,lo,hi){var s=[a];while(s.length<3){var v=a+rnd(-3,3);if(v>=lo&&v<=hi&&s.indexOf(v)<0)s.push(v)}return shuffle(s)}
+function next(){var m=G.m,q;
+ if(m==="potion"){var p=pick(POT);if(Math.random()<.5){var a=rnd(1,6),b=rnd(1,10-a);q={scene:drops(a,p[0])+' + '+drops(b,p[0])+'<small>🧪 kociołek</small>',a:a+b,ch:opts(a+b,2,10),ask:a+" + "+b+" = ?",say:"Wlewamy do kociołka "+a+" i jeszcze "+b+" kropli. Ile kropli jest w kociołku?"}}
+  else{var need=rnd(4,10),has=rnd(1,need-1);q={scene:drops(has,p[0])+' <span style="opacity:.35">'+drops(need-has,"⚪")+'</span><small>Przepis: '+need+' kropli</small>',a:need-has,ch:opts(need-has,1,9),ask:"Ile kropli brakuje do "+need+"?",say:"Eliksir potrzebuje "+need+" kropli. W kociołku jest "+has+". Ile kropli trzeba jeszcze dodać?"}}}
+ else if(m==="spell"){var w=pick(WORDS);q={word:w,order:shuffle(w.map(function(s,i){return {s:s,i:i}})),got:[],ask:"Ułóż zaklęcie z sylab!",say:"Ułóż zaklęcie. Kliknij sylaby po kolei: "+w.join(", ")}}
+ else{var pt=pick(PAT),len=pt.length*2+rnd(0,pt.length-1),seq=[];for(var i=0;i<len;i++)seq.push(pt[i%pt.length]);var ans=pt[len%pt.length];var pool=shuffle(ITEMS.concat(["🟣","🟡","⭐","🌙"]).filter(function(x){return x!==ans})).slice(0,2);
+  q={scene:seq.join(" ")+" ❓",a:ans,ch:shuffle([ans].concat(pool)),ask:"Co pojawi się dalej?",say:"Popatrz na magiczny wzór. Co pojawi się dalej?"}}
+ G.q=q;G.lock=0;draw();say(q.say)}
+function draw(){var q=G.q,M=MODES.find(function(x){return x.k===G.m});
+ var h='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>'+M.ic+' '+M.n+'</h2><button class="btn" onclick="say(G.q.say)">🔊</button></div><div class="panel">';
+ h+='<div class="score"><span>✅ '+G.ok+'</span><span>❌ '+G.bad+'</span></div><div class="stk">'+G.st.join("")+'</div>';
+ if(q.word){h+='<div class="scene" style="font-size:30px">🪄 Zaklęcie:<div class="spell" style="color:#ffd166" id="spell">'+(q.got.length?q.got.join("-"):"…")+'</div></div><p class="ask">'+q.ask+'</p><div class="syls">'+q.order.map(function(o,k){return '<button onclick="syl('+k+',this)">'+o.s+'</button>'}).join("")+'</div>'}
+ else{h+='<div class="scene">'+q.scene+'</div><p class="ask">'+q.ask+'</p><div class="ch">'+q.ch.map(function(c,i){return '<button onclick="tap('+i+',this)">'+c+'</button>'}).join("")+'</div>'}
+ h+='<div class="fb" id="fb"></div></div>';app.innerHTML=h}
+function sparkle(){var d=document.createElement("div");d.className="sp";d.textContent="✨";document.body.appendChild(d);setTimeout(function(){d.remove()},1000)}
+function win(){G.lock=1;G.ok++;sparkle();var fb=document.getElementById("fb"),wait=1400;
+ if(G.ok%4===0){var it=ITEMS[(G.ok/4-1)%ITEMS.length];G.st.push(it);star(1);ls("bystrzaki-magia-items",(ls("bystrzaki-magia-items")||"")+it);fb.textContent="🎉 Nowy magiczny przedmiot: "+it+"! +1 ⭐";say("Brawo! Zdobywasz magiczny przedmiot!",true);wait=2600}
+ else{fb.textContent="✅ "+pick(PRAISE)}
+ setTimeout(next,wait)}
+function tap(i,el){if(G.lock)return;var q=G.q;
+ if(q.ch[i]===q.a){el.classList.add("ok");say(pick(PRAISE));win()}
+ else{G.bad++;el.classList.remove("bad");void el.offsetWidth;el.classList.add("bad");document.getElementById("fb").textContent="Spróbuj jeszcze raz 🙂";say(G.m==="pattern"?"Popatrz, co się powtarza.":"Policz krople jeszcze raz.")}}
+function syl(k,el){if(G.lock)return;var q=G.q,o=q.order[k];
+ if(o.i===q.got.length){q.got.push(o.s);el.classList.add("used");document.getElementById("spell").textContent=q.got.join("-");say(o.s.toLowerCase());
+  if(q.got.length===q.word.length){setTimeout(function(){say("Zaklęcie: "+q.word.join("").toLowerCase()+"! "+pick(PRAISE),true)},400);win()}}
+ else{G.bad++;el.classList.remove("bad");void el.offsetWidth;el.classList.add("bad");document.getElementById("fb").textContent="Ta sylaba jest później 🙂";say("Ta sylaba jest później. Czytaj od początku: "+q.word.slice(0,q.got.length+1).join(", "))}}
+menu();
+</script>
+<script src="../glos.js"></script>
+</body>
+</html>

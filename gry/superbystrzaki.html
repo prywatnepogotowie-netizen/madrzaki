@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<script src="../profil.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Superbystrzaki – drużyna superbohaterów, która uczy liczyć i czytać – Bystrzaki</title>
+<meta name="description" content="Gra dla dzieci 4–8 lat: zbierz drużynę Superbystrzaków! Każdy bohater ma inną moc: liczby, literki, zegar, kształty i porównywanie. Lektor po polsku, bez reklam.">
+<link rel="canonical" href="https://bystrzaki.online/gry/superbystrzaki.html">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../ikona.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2d42;--g:#06d6a0;--y:#ffd166;--r:#ef476f;--b:#4cc9f0;--bg:#eef6ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Andika",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:"Baloo 2","Andika",sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.07);position:sticky;top:0;z-index:5}
+header h1{font-size:22px;margin:0;flex:1;cursor:pointer}
+.stars{font-weight:800;font-size:18px}
+main{max-width:760px;margin:0 auto;padding:16px 14px 110px}
+.hello{text-align:center;font-size:19px;margin:6px 0 14px}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.hero{border:none;border-radius:24px;padding:14px 8px;cursor:pointer;font-family:inherit;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.18);text-align:center;position:relative}
+.hero .ic{font-size:50px;display:block;line-height:1.1}.hero b{display:block;font:800 19px "Baloo 2"}.hero small{font-size:13px;opacity:.95}
+.hero .got{position:absolute;top:8px;right:10px;font-size:20px}
+.hero.off{filter:grayscale(.55) brightness(.95)}
+.btn{border:none;border-radius:16px;padding:12px 18px;font:800 18px "Baloo 2";cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.top h2{margin:0;flex:1;font-size:22px}
+.panel{background:#fff;border-radius:26px;padding:16px 12px;box-shadow:0 6px 0 rgba(0,0,0,.08);text-align:center}
+.power{height:18px;background:#e9ecef;border-radius:10px;overflow:hidden;margin:6px 0 10px}.power i{display:block;height:100%;background:linear-gradient(90deg,#ffd166,#ef476f);transition:width .4s}
+.ask{font:800 24px "Baloo 2";text-align:center;margin:8px 0}
+.scene{font-size:60px;line-height:1.2;text-align:center;padding:12px;background:linear-gradient(#caf0f8,#ade8f4);border-radius:22px;min-height:110px}
+.scene small{display:block;font:700 20px "Andika";color:#023e8a}
+.ch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:480px;margin:12px auto}
+.ch button{border:none;border-radius:18px;padding:14px 6px;font:800 28px "Baloo 2";background:#ffe5ec;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.13);color:var(--ink)}
+.ok{background:var(--g)!important;color:#fff!important}
+@keyframes sh{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}.bad{animation:sh .35s}
+@keyframes zoom{0%{transform:scale(.3) rotate(-10deg);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+.join{animation:zoom .7s}
+.fb{text-align:center;font:800 21px "Baloo 2";min-height:30px;margin:10px 0}
+.parent{background:#fff;border-radius:20px;padding:14px 16px;margin-top:20px;color:#444;line-height:1.5;font-size:15px}
+</style>
+</head>
+<body>
+<header><h1 onclick="menu()">🦸 Superbystrzaki</h1><span class="stars">⭐ <span id="stars">0</span></span></header>
+<main id="app"></main>
+<script>
+var app=document.getElementById("app");
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var SK="bystrzaki-super-stars",stars=+ls(SK)||0;document.getElementById("stars").textContent=stars;
+function star(n){stars+=n;document.getElementById("stars").textContent=stars;ls(SK,stars)}
+function say(t,q){try{if(!q)speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t));u.lang="pl-PL";u.rate=0.95;speechSynthesis.speak(u)}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+var GOAL=5;
+var H=[
+ {k:"num",n:"Kapitan Błysk",ic:"🦸⚡",c:"#f77f00",m:"moc liczenia",intro:"Jestem Kapitan Błysk! Moja moc to liczenie. Pomóż mi policzyć, ile czego jest w mieście!"},
+ {k:"let",n:"Literka",ic:"🦸‍♀️📖",c:"#7b2cbf",m:"moc literek",intro:"Jestem Literka! Słyszę pierwszą głoskę każdego słowa. Na jaką literkę zaczyna się słowo?"},
+ {k:"clk",n:"Tik-Tak",ic:"🦸⏰",c:"#0077b6",m:"moc zegara",intro:"Jestem Tik-Tak! Zawsze wiem, która godzina. Odczytaj godzinę z zegara."},
+ {k:"shp",n:"Figurka",ic:"🦸‍♀️🔷",c:"#2a9d8f",m:"moc kształtów",intro:"Jestem Figurka! Rozpoznaję kształty. Jak nazywa się ta figura?"},
+ {k:"cmp",n:"Wielki Mały",ic:"🦸⚖️",c:"#e63946",m:"moc porównywania",intro:"Jestem Wielki Mały! Wiem, co jest większe, a co mniejsze. Która liczba jest większa?"}];
+var THINGS=[["🚗","samochodów"],["🏠","domów"],["🌳","drzew"],["🐶","piesków"],["🎈","balonów"],["⭐","gwiazdek"]];
+var LET=[["🍎","jabłko","J"],["🐱","kot","K"],["🐶","pies","P"],["🏠","dom","D"],["🌙","księżyc","K"],["🐟","ryba","R"],["🚗","auto","A"],["🦉","sowa","S"],["🍋","cytryna","C"],["🐘","słoń","S"],["🌳","drzewo","D"],["🎈","balon","B"],["🐭","mysz","M"],["🦊","lis","L"],["🐝","pszczoła","P"],["⛵","łódka","Ł"],["🍐","gruszka","G"],["🐢","żółw","Ż"],["🦁","lew","L"],["🌷","tulipan","T"]];
+var LETS="ABCDEGJKLMŁPRSTWŻ".split("");
+var CLK=["🕐","🕑","🕒","🕓","🕔","🕕","🕖","🕗","🕘","🕙","🕚","🕛"];
+var SHP=[["🔴","koło"],["🟦","kwadrat"],["🔺","trójkąt"],["⭐","gwiazda"],["💚","serce"],["🔶","romb"]];
+var team=JSON.parse(ls("bystrzaki-super-team")||"{}");
+var G={};
+function menu(){try{speechSynthesis.cancel()}catch(e){}var n=Object.keys(team).length;
+ app.innerHTML='<p class="hello">'+(n<5?'Miasto Bystrzaków potrzebuje pomocy! 🏙️ Wybierz bohatera i wykonaj jego misję. Za 5 dobrych odpowiedzi bohater dołącza do Twojej drużyny.':'🏆 Masz całą drużynę Superbystrzaków! Możesz dalej trenować z każdym bohaterem.')+'</p>'+
+ '<p style="text-align:center;font:800 18px \'Baloo 2\'">Twoja drużyna: '+n+' / 5</p><div class="team">'+H.map(function(h){var g=team[h.k];return '<button class="hero'+(g?'':' off')+'" style="background:'+h.c+'" onclick="start(\''+h.k+'\')">'+(g?'<span class="got">✅</span>':'')+'<span class="ic">'+h.ic+'</span><b>'+h.n+'</b><small>'+h.m+'</small></button>'}).join("")+'</div>'+
+ '<div class="parent"><b>Dla rodzica:</b> każdy bohater ćwiczy inną umiejętność: Kapitan Błysk – liczenie do 10, Literka – pierwsza głoska słowa, Tik-Tak – pełne godziny na zegarze, Figurka – nazwy figur, Wielki Mały – porównywanie liczb do 20. Superbystrzaki to nasze własne postacie.</div>'}
+function start(k){var h=H.find(function(x){return x.k===k});G={h:h,ok:0,bad:0,pw:0};say(h.intro);setTimeout(function(){next(true)},50)}
+function opts(a,lo,hi){var s=[a];while(s.length<3){var v=a+rnd(-3,3);if(v>=lo&&v<=hi&&s.indexOf(v)<0)s.push(v)}return shuffle(s)}
+function next(first){var k=G.h.k,q;
+ if(k==="num"){var t=pick(THINGS),n=rnd(2,10),s="";for(var i=0;i<n;i++)s+=t[0];q={scene:'<div style="font-size:40px">'+s+'</div>',a:n,ch:opts(n,1,10),ask:"Ile jest "+t[1]+"?",say:"Policz. Ile jest "+t[1]+"?"}}
+ else if(k==="let"){var w=pick(LET),other=shuffle(LETS.filter(function(x){return x!==w[2]})).slice(0,2);q={scene:w[0]+'<small>'+w[1]+'</small>',a:w[2],ch:shuffle([w[2]].concat(other)),ask:"Na jaką literkę zaczyna się słowo?",say:"Na jaką literkę zaczyna się słowo: "+w[1]+"?"}}
+ else if(k==="clk"){var h=rnd(1,12),o=shuffle([1,2,3,4,5,6,7,8,9,10,11,12].filter(function(x){return x!==h})).slice(0,2);q={scene:CLK[h-1],a:h,ch:shuffle([h].concat(o)).map(function(x){return x}),ask:"Która godzina?",say:"Popatrz na zegar. Która jest godzina?",fmt:function(x){return x+":00"}}}
+ else if(k==="shp"){var sh=pick(SHP),o2=shuffle(SHP.filter(function(x){return x!==sh})).slice(0,2);q={scene:sh[0],a:sh[1],ch:shuffle([sh[1]].concat(o2.map(function(x){return x[1]}))),ask:"Jak nazywa się ta figura?",say:"Jak nazywa się ta figura?",small:1}}
+ else{var a=rnd(1,20),b=rnd(1,20);while(b===a)b=rnd(1,20);q={scene:'<span style="font:800 64px \'Baloo 2\'">'+a+' &nbsp; '+b+'</span>',a:Math.max(a,b),ch:[a,b],ask:"Która liczba jest większa?",say:"Która liczba jest większa: "+a+" czy "+b+"?"}}
+ G.q=q;G.lock=0;draw();if(!first)say(q.say);else setTimeout(function(){say(q.say,true)},10)}
+function draw(){var q=G.q,h=G.h;
+ var t='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>'+h.ic+' Misja: '+h.n+'</h2><button class="btn" onclick="say(G.q.say)">🔊</button></div><div class="panel">';
+ t+='<div style="font:800 16px \'Baloo 2\'">⚡ Moc bohatera: '+Math.min(G.pw,GOAL)+' / '+GOAL+'</div><div class="power"><i style="width:'+Math.min(G.pw,GOAL)/GOAL*100+'%"></i></div>';
+ t+='<div class="scene">'+q.scene+'</div><p class="ask">'+q.ask+'</p><div class="ch"'+(q.ch.length===2?' style="grid-template-columns:1fr 1fr"':'')+'>'+q.ch.map(function(c,i){return '<button'+(q.small?' style="font-size:22px"':'')+' onclick="tap('+i+',this)">'+(q.fmt?q.fmt(c):c)+'</button>'}).join("")+'</div><div class="fb" id="fb"></div></div>';
+ app.innerHTML=t}
+function tap(i,el){if(G.lock)return;var q=G.q;
+ if(q.ch[i]===q.a){G.lock=1;G.ok++;G.pw++;el.classList.add("ok");var fb=document.getElementById("fb");
+  if(G.pw===GOAL&&!team[G.h.k]){team[G.h.k]=1;ls("bystrzaki-super-team",JSON.stringify(team));star(2);
+   app.innerHTML='<div class="panel join" style="margin-top:30px"><div style="font-size:90px">'+G.h.ic+'</div><h2>'+G.h.n+' dołącza do drużyny!</h2><p style="font-size:18px">Masz '+Object.keys(team).length+' z 5 Superbystrzaków. +2 ⭐</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" style="background:#ffd166" onclick="menu()">🦸 Wybierz kolejnego</button><button class="btn" onclick="G.pw=0;next()">Trenuj dalej</button></div></div>';
+   say(G.h.n+" dołącza do Twojej drużyny! Brawo, superbohaterze!");return}
+  if(G.pw%GOAL===0)star(1);
+  fb.textContent="✅ Super! Moc rośnie!";say(pick(["Super!","Brawo!","Mocne!","Świetnie!"]));setTimeout(next,1300)}
+ else{G.bad++;el.classList.remove("bad");void el.offsetWidth;el.classList.add("bad");document.getElementById("fb").textContent="Spróbuj jeszcze raz 🙂";say("Spróbuj jeszcze raz.")}}
+menu();
+</script>
+<script src="../glos.js"></script>
+</body>
+</html>
