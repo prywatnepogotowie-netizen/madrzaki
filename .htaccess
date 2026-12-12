@@ -1,0 +1,9 @@
+# Strony HTML zawsze świeże (żeby po zmianach nie trzeba było czyścić pamięci przeglądarki)
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(js|css|json)$">
+    Header set Cache-Control "max-age=300, must-revalidate"
+  </FilesMatch>
+</IfModule>
