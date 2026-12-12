@@ -29,13 +29,19 @@ window.bMenu=function(){var el=$("bigs");if(!el)return;
   var cv=$("th"+i);if(!cv)return;var cx=cv.getContext("2d");cx.imageSmoothingQuality="high";cx.drawImage(paintBase(p,f,-1,!any&&false),0,0,240,240);if(p.inkImg){var go=function(){cx.drawImage(p.inkImg,0,0,240,240)};if(p.inkImg.complete)go();else p.inkImg.addEventListener("load",go)}},30*i)})};
 // --- gra ---
 window.big=function(i){if(i>=FREEB&&window.BystrzakiPremium&&BystrzakiPremium.on&&!BystrzakiPremium.state.ok)return;openP(ORD[i],D[ORD[i]])};
-var FI=null;
-window.foto=function(i){if(i>=FREEB&&window.BystrzakiPremium&&BystrzakiPremium.on&&!BystrzakiPremium.state.ok)return;var it=FI[i];
- if(it.p)return openP("foto_"+it.k,it.p);var el=$("fotos").children[i];if(el)el.style.opacity=.5;
- fetch("numerki-foto/"+it.k+".json").then(function(r){return r.json()}).then(function(p){it.p=p;if(el)el.style.opacity=1;openP("foto_"+it.k,p)}).catch(function(){if(el)el.style.opacity=1;alert("Nie udało się wczytać obrazka. Sprawdź internet.")})};
-function fMenu(){var el=$("fotos");if(!el)return;
- if(!FI){fetch("numerki-foto/index.json").then(function(r){return r.json()}).then(function(j){FI=j;fMenu()}).catch(function(){el.innerHTML=""});return}
- var s=saved();el.innerHTML=FI.map(function(it,i){var sv=s["foto_"+it.k];return'<button class="pic" onclick="foto('+i+')"><img src="numerki-foto/'+it.k+'.jpg" alt="" loading="lazy" style="width:100%;display:block;border-radius:14px">'+it.t+(sv&&sv.indexOf("0")<0?'<span class="done">⭐</span>':(sv&&sv.indexOf("1")>=0?'<span class="done">🖌️</span>':''))+'</button>'}).join("")}
+var LV=1;try{LV=+(localStorage.getItem("bystrzaki-numerki-lv")||1)}catch(e){}
+window.setLv=function(l){LV=l;try{localStorage.setItem("bystrzaki-numerki-lv",l)}catch(e){}lvBar();fMenu();say(["","Poziom łatwy – duże pola","Poziom średni","Poziom trudny – dużo małych pól"][l])};
+function lvBar(){[1,2,3].forEach(function(l){var b=$("lv"+l);if(b)b.classList.toggle("on",l===LV)})}
+function sfx(){return LV<3?"_l"+LV:""}
+var SETS={fotos:{dir:"numerki-foto",fn:"foto",I:null},swieta:{dir:"numerki-swieta",fn:"swieta",I:null}};
+function openSet(S,i){if(i>=FREEB&&window.BystrzakiPremium&&BystrzakiPremium.on&&!BystrzakiPremium.state.ok)return;var it=S.I[i],id=S.fn+"_"+it.k+sfx(),ck="p"+LV;
+ if(it[ck])return openP(id,it[ck]);var el=$(S.el).children[i];if(el)el.style.opacity=.5;
+ fetch(S.dir+"/"+it.k+sfx()+".json").then(function(r){return r.json()}).then(function(p){it[ck]=p;if(el)el.style.opacity=1;openP(id,p)}).catch(function(){if(el)el.style.opacity=1;alert("Nie udało się wczytać obrazka. Sprawdź internet.")})}
+function sMenu(key){var S=SETS[key];S.el=key;var el=$(key);if(!el)return;
+ if(!S.I){fetch(S.dir+"/index.json").then(function(r){return r.json()}).then(function(j){S.I=j;sMenu(key)}).catch(function(){el.innerHTML=""});return}
+ var s=saved();el.innerHTML=S.I.map(function(it,i){var sv=s[S.fn+"_"+it.k+sfx()];return'<button class="pic" onclick="'+S.fn+'('+i+')"><img src="'+S.dir+'/'+it.k+'.jpg" alt="" loading="lazy" style="width:100%;display:block;border-radius:14px">'+it.t+(sv&&sv.indexOf("0")<0?'<span class="done">⭐</span>':(sv&&sv.indexOf("1")>=0?'<span class="done">🖌️</span>':''))+'</button>'}).join("")}
+window.foto=function(i){openSet(SETS.fotos,i)};window.swieta=function(i){openSet(SETS.swieta,i)};
+function fMenu(){lvBar();sMenu("swieta");sMenu("fotos")}
 window.fMenu=fMenu;
 function openP(id,p){decode(p);B={id:id,p:p,f:stateOf(id,p),sel:0,z:1};
  for(var c=0;c<p.pal.length;c++)if(!cdone(c)){B.sel=c;break}
