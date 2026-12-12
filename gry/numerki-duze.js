@@ -1,6 +1,6 @@
 // Bystrzaki – duże obrazki "koloruj po numerkach" (dane: numerki-duze.json)
 (function(){
-var D=null,ORD=[],B=null,FREEB=2,KEY="bystrzaki-numerki-duze";
+var D=null,ORD=[],B=null,FREEB=2,KEY="bystrzaki-numerki-duze-v2";try{localStorage.removeItem("bystrzaki-numerki-duze")}catch(e){}
 function $(i){return document.getElementById(i)}
 function hex(c){return[parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]}
 function decode(p){if(p.reg)return;var b=atob(p.rle),u=new Uint16Array(b.length/2);for(var i=0;i<u.length;i++)u[i]=b.charCodeAt(2*i)|(b.charCodeAt(2*i+1)<<8);
@@ -11,7 +11,7 @@ function decode(p){if(p.reg)return;var b=atob(p.rle),u=new Uint16Array(b.length/
  if(p.ink){var im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(p.ink);p.inkImg=im;im.onload=function(){if(B&&B.p===p)draw()}}}
 function saved(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
 function store(id,f){var s=saved();s[id]=f;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
-function stateOf(id,p){var s=saved()[id],f=new Uint8Array(p.rc.length);if(s)for(var i=0;i<s.length&&i<f.length;i++)f[i]=s.charCodeAt(i)===49?1:0;return f}
+function stateOf(id,p){var s=saved()[id],f=new Uint8Array(p.rc.length);if(s&&s.length===f.length)for(var i=0;i<s.length&&i<f.length;i++)f[i]=s.charCodeAt(i)===49?1:0;return f}
 function pack(f){var s="";for(var i=0;i<f.length;i++)s+=f[i]?"1":"0";return s}
 function paintBase(p,filled,sel,full){var n=p.n,cv=document.createElement("canvas");cv.width=cv.height=n;var cx=cv.getContext("2d"),im=cx.createImageData(n,n),d=im.data;
  for(var i=0,o=0;i<n*n;i++,o+=4){var r=p.reg[i],c,f=filled[r]||full;
@@ -36,7 +36,7 @@ function sfx(){return LV<3?"_l"+LV:""}
 var SETS={fotos:{dir:"numerki-foto",fn:"foto",I:null},swieta:{dir:"numerki-swieta",fn:"swieta",I:null}};
 function openSet(S,i){if(i>=FREEB&&window.BystrzakiPremium&&BystrzakiPremium.on&&!BystrzakiPremium.state.ok)return;var it=S.I[i],id=S.fn+"_"+it.k+sfx(),ck="p"+LV;
  if(it[ck])return openP(id,it[ck]);var el=$(S.el).children[i];if(el)el.style.opacity=.5;
- fetch(S.dir+"/"+it.k+sfx()+".json").then(function(r){return r.json()}).then(function(p){it[ck]=p;if(el)el.style.opacity=1;openP(id,p)}).catch(function(){if(el)el.style.opacity=1;alert("Nie udało się wczytać obrazka. Sprawdź internet.")})}
+ fetch(S.dir+"/"+it.k+sfx()+".json?v=2").then(function(r){return r.json()}).then(function(p){it[ck]=p;if(el)el.style.opacity=1;openP(id,p)}).catch(function(){if(el)el.style.opacity=1;alert("Nie udało się wczytać obrazka. Sprawdź internet.")})}
 function sMenu(key){var S=SETS[key];S.el=key;var el=$(key);if(!el)return;
  if(!S.I){fetch(S.dir+"/index.json").then(function(r){return r.json()}).then(function(j){S.I=j;sMenu(key)}).catch(function(){el.innerHTML=""});return}
  var s=saved();el.innerHTML=S.I.map(function(it,i){var sv=s[S.fn+"_"+it.k+sfx()];return'<button class="pic" onclick="'+S.fn+'('+i+')"><img src="'+S.dir+'/'+it.k+'.jpg" alt="" loading="lazy" style="width:100%;display:block;border-radius:14px">'+it.t+(sv&&sv.indexOf("0")<0?'<span class="done">⭐</span>':(sv&&sv.indexOf("1")>=0?'<span class="done">🖌️</span>':''))+'</button>'}).join("")}
