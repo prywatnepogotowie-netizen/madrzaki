@@ -6,6 +6,8 @@ function hex(c){return[parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),par
 function decode(p){if(p.reg)return;var b=atob(p.rle),u=new Uint16Array(b.length/2);for(var i=0;i<u.length;i++)u[i]=b.charCodeAt(2*i)|(b.charCodeAt(2*i+1)<<8);
  var n=p.n,reg=new Uint16Array(n*n),k=0;for(var j=0;j<u.length;j+=2){reg.fill(u[j],k,k+u[j+1]);k+=u[j+1]}
  var ed=new Uint8Array(n*n);for(var y=0;y<n;y++)for(var x=0;x<n;x++){var i2=y*n+x,r=reg[i2];if((x+1<n&&reg[i2+1]!==r)||(y+1<n&&reg[i2+n]!==r)||(x>0&&reg[i2-1]!==r)||(y>0&&reg[i2-n]!==r))ed[i2]=1}
+ // grubsze kontury jak w kolorowance: poszerzamy linię
+ for(var it=0,IT=p.foto?1:2;it<IT;it++){var e2=ed.slice();for(var y=1;y<n-1;y++)for(var x=1;x<n-1;x++){var j=y*n+x;if(!ed[j]&&(ed[j-1]||ed[j+1]||ed[j-n]||ed[j+n]))e2[j]=1}ed=e2}
  p.reg=reg;p.ed=ed;p.rgb=p.pal.map(hex);
  p.cnt=p.pal.map(function(){return 0});p.rc.forEach(function(c){p.cnt[c]++});
  if(p.ink){var im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(p.ink);p.inkImg=im;im.onload=function(){if(B&&B.p===p)draw()}}}
@@ -15,8 +17,8 @@ function stateOf(id,p){var s=saved()[id],f=new Uint8Array(p.rc.length);if(s&&s.l
 function pack(f){var s="";for(var i=0;i<f.length;i++)s+=f[i]?"1":"0";return s}
 function paintBase(p,filled,sel,full){var n=p.n,cv=document.createElement("canvas");cv.width=cv.height=n;var cx=cv.getContext("2d"),im=cx.createImageData(n,n),d=im.data;
  for(var i=0,o=0;i<n*n;i++,o+=4){var r=p.reg[i],c,f=filled[r]||full;
-  if(f){c=p.rgb[p.rc[r]];if(p.ed[i]&&!full){d[o]=c[0]*.8;d[o+1]=c[1]*.8;d[o+2]=c[2]*.8}else{d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2]}}
-  else if(p.ed[i]){d[o]=120;d[o+1]=124;d[o+2]=140}
+  if(f){c=p.rgb[p.rc[r]];if(p.ed[i]){d[o]=d[o+1]=40;d[o+2]=52}else{d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2]}}
+  else if(p.ed[i]){d[o]=d[o+1]=40;d[o+2]=52}
   else if(p.rc[r]===sel){d[o]=196;d[o+1]=201;d[o+2]=214}
   else{d[o]=d[o+1]=d[o+2]=255}
   d[o+3]=255}
