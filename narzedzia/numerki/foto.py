@@ -3,7 +3,7 @@
 import sys, json, base64
 import numpy as np, cv2
 N=900; MIN_AREA=140
-import os as _o; LV=int(_o.environ.get("LV","3")); SP,SR,MED={1:(22,40,15),2:(14,28,9),3:(10,22,7)}[LV]; MIN_AREA={1:2200,2:550,3:140}[LV]
+import os as _o; LV=int(_o.environ.get("LV","3")); SP,SR,MED={1:(22,40,15),2:(14,28,9),3:(10,22,7)}[LV]; MIN_AREA={1:2200,2:800,3:450}[LV]
 src, title = sys.argv[2], sys.argv[3]; K=int(sys.argv[4]) if len(sys.argv)>4 else 24; K={1:min(K,10),2:min(K,16),3:K}[LV]; AX=float(sys.argv[5]) if len(sys.argv)>5 else .5; AY=float(sys.argv[6]) if len(sys.argv)>6 else .5
 im=cv2.imread(src); h,w=im.shape[:2]; s=min(h,w)
 y0=int((h-s)*AY);x0=int((w-s)*AX);im=im[y0:y0+s,x0:x0+s]; im=cv2.resize(im,(N,N),interpolation=cv2.INTER_AREA)

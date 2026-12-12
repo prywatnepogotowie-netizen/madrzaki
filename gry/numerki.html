@@ -61,11 +61,11 @@ main{max-width:760px;margin:0 auto;padding:14px 12px 120px}
 <section id="menu">
  <p class="hello">Wybierz obrazek i pomaluj go! Kolor z numerkiem 1 maluje pola z numerkiem 1.</p>
  <div class="mode" style="margin-top:6px"><b style="align-self:center">Poziom:</b><button class="btn" id="lv1" onclick="setLv(1)">🟢 Łatwy</button><button class="btn" id="lv2" onclick="setLv(2)">🟡 Średni</button><button class="btn" id="lv3" onclick="setLv(3)">🔴 Trudny</button></div>
- <p style="text-align:center;margin:0 0 6px;color:#6b7090;font-size:14px">Łatwy: ok. 40 dużych pól · Średni: ok. 150 · Trudny: 300–800 małych pól</p>
+ <p style="text-align:center;margin:0 0 6px;color:#6b7090;font-size:14px">Łatwy: ok. 40 dużych pól · Średni: ok. 150 · Trudny: ok. 150–350 pól</p>
+ <h2 class="sec">🧚 Z bajek i duże obrazki</h2>
+ <div class="bigs" id="bigs"><p>Ładuję obrazki…</p></div>
  <h2 class="sec">🎄 Świąteczne</h2>
  <div class="bigs" id="swieta"></div>
- <h2 class="sec">✨ Duże obrazki – dużo kolorów</h2>
- <div class="bigs" id="bigs"><p>Ładuję obrazki…</p></div>
  <h2 class="sec">📷 Jak prawdziwe – obrazki ze zdjęć</h2>
  <div class="bigs" id="fotos"></div>
  <h2 class="sec">🧸 Proste obrazki</h2>
@@ -200,7 +200,7 @@ function hint(){var k=st.findIndex(function(s,j){return!s&&cur.r[j][1]===sel});i
  var e=$("board").querySelector('[data-k="'+k+'"]');e.setAttribute("fill","#fff3b0");setTimeout(function(){if(!st[k])e.setAttribute("fill","#fff")},900);say("Tutaj!")}
 menu();
 </script>
-<script src="numerki-duze.js?v=20261212b"></script>
+<script src="numerki-duze.js?v=20261212d"></script>
 <script src="../glos.js"></script>
 </body>
 </html>

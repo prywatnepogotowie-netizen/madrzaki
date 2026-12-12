@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<rect width="400" height="400" fill="#f4e4c1"/>
+<path d="M0 290 Q200 250 400 290 L400 400 L0 400 Z" fill="#b8d98a"/>
+<path d="M290 330 Q340 310 360 300 Q340 270 300 262 Q260 250 250 290" fill="#f0a040"/>
+<ellipse cx="200" cy="255" rx="62" ry="72" fill="#f0a040"/>
+<ellipse cx="200" cy="270" rx="36" ry="46" fill="#fff1d6"/>
+<path d="M140 210 L120 170 L110 180 L132 222 Z" fill="#f0a040"/><path d="M260 210 L285 230 L278 242 L254 224 Z" fill="#f0a040"/>
+<polygon points="152,108 160,60 190,96" fill="#f0a040"/><polygon points="248,108 240,60 210,96" fill="#f0a040"/>
+<polygon points="160,100 164,74 180,94" fill="#f6b7c4"/><polygon points="240,100 236,74 220,94" fill="#f6b7c4"/>
+<circle cx="200" cy="140" r="50" fill="#f0a040"/>
+<ellipse cx="200" cy="160" rx="26" ry="18" fill="#fff1d6"/>
+<path d="M120 90 Q200 40 280 90 L270 100 Q200 70 130 100 Z" fill="#5b4aa0"/>
+<path d="M165 80 Q200 20 235 80 Z" fill="#5b4aa0"/>
+<rect x="165" y="70" width="70" height="12" fill="#f2d14a"/>
+<path d="M235 70 Q300 20 320 60 Q290 50 250 80 Z" fill="#e8556b"/>
+<path d="M150 300 L140 360 L172 360 L178 310 Z" fill="#7a4a2a"/><path d="M250 300 L260 360 L228 360 L222 310 Z" fill="#7a4a2a"/>
+<rect x="132" y="352" width="44" height="14" fill="#4a2a18"/><rect x="224" y="352" width="44" height="14" fill="#4a2a18"/>
+<rect x="138" y="300" width="46" height="14" fill="#4a2a18"/><rect x="216" y="300" width="46" height="14" fill="#4a2a18"/>
+<circle cx="112" cy="168" r="10" fill="#c0c6cf"/><rect x="108" y="100" width="8" height="70" fill="#c0c6cf"/>
+<g fill="#f08fb0"><circle cx="40" cy="330" r="10"/><circle cx="360" cy="365" r="10"/></g><g fill="#f2d14a"><circle cx="80" cy="370" r="10"/><circle cx="320" cy="340" r="10"/></g>
+</svg>

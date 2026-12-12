@@ -23,7 +23,7 @@ function paintBase(p,filled,sel,full){var n=p.n,cv=document.createElement("canva
  cx.putImageData(im,0,0);return cv}
 // --- menu ---
 window.bMenu=function(){var el=$("bigs");if(!el)return;
- if(!D){fetch("numerki-duze.json").then(function(r){return r.json()}).then(function(j){D=j;ORD=Object.keys(j);bMenu()}).catch(function(){el.innerHTML="<p>Nie udało się wczytać obrazków.</p>"});return}
+ if(!D){fetch("numerki-duze.json?v=2").then(function(r){return r.json()}).then(function(j){D=j;ORD=Object.keys(j);bMenu()}).catch(function(){el.innerHTML="<p>Nie udało się wczytać obrazków.</p>"});return}
  var s=saved();el.innerHTML=ORD.map(function(id,i){var p=D[id];return'<button class="pic" onclick="big('+i+')"><canvas id="th'+i+'" width="240" height="240"></canvas>'+p.t+(s[id]&&s[id].indexOf("0")<0?'<span class="done">⭐</span>':'')+'</button>'}).join("");
  ORD.forEach(function(id,i){var p=D[id];setTimeout(function(){decode(p);var f=stateOf(id,p),any=f.some?false:false;for(var k=0;k<f.length;k++)if(f[k])any=true;
   var cv=$("th"+i);if(!cv)return;var cx=cv.getContext("2d");cx.imageSmoothingQuality="high";cx.drawImage(paintBase(p,f,-1,!any&&false),0,0,240,240);if(p.inkImg){var go=function(){cx.drawImage(p.inkImg,0,0,240,240)};if(p.inkImg.complete)go();else p.inkImg.addEventListener("load",go)}},30*i)})};
@@ -66,11 +66,11 @@ function draw(){if(!B)return;var p=B.p,cv=$("bcv"),wrap=$("bwrap"),W=wrap.client
 window.bZoom=function(m){if(!B)return;var w=$("bwrap"),ox=(w.scrollLeft+w.clientWidth/2)/(w.clientWidth*B.z),oy=(w.scrollTop+w.clientHeight/2)/(w.clientWidth*B.z);
  B.z=m?Math.max(1,Math.min(5,B.z*m)):1;draw();w.scrollLeft=ox*w.clientWidth*B.z-w.clientWidth/2;w.scrollTop=oy*w.clientWidth*B.z-w.clientHeight/2};
 function tap(ev){if(!B)return;var cv=$("bcv"),rc=cv.getBoundingClientRect(),p=B.p,x=Math.floor((ev.clientX-rc.left)/rc.width*p.n),y=Math.floor((ev.clientY-rc.top)/rc.height*p.n);
- if(x<0||y<0||x>=p.n||y>=p.n)return;var r=p.reg[y*p.n+x];if(B.f[r])return;
- if(p.rc[r]!==B.sel){var L=p.lab[r],k=rc.width/p.n;
-  // mały obszar obok – sprawdź sąsiadów (palec jest gruby)
-  var best=-1;for(var dy=-6;dy<=6&&best<0;dy+=3)for(var dx=-6;dx<=6;dx+=3){var xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=p.n||yy>=p.n)continue;var r2=p.reg[yy*p.n+xx];if(!B.f[r2]&&p.rc[r2]===B.sel){best=r2;break}}
-  if(best<0){if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}say("To pole ma numerek "+(p.rc[r]+1));return}r=best}
+ if(x<0||y<0||x>=p.n||y>=p.n)return;var r=p.reg[y*p.n+x];
+ if(B.f[r]||p.rc[r]!==B.sel){var k=rc.width/p.n,R=Math.max(3,Math.ceil(26/k)),st=Math.max(1,Math.floor(R/12)),best=-1,bd=1e9;
+  // palec jest gruby – szukamy najbliższego pustego pola wybranego koloru w promieniu ~26 px ekranu
+  for(var dy=-R;dy<=R;dy+=st)for(var dx=-R;dx<=R;dx+=st){var d=dx*dx+dy*dy;if(d>R*R||d>=bd)continue;var xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=p.n||yy>=p.n)continue;var r2=p.reg[yy*p.n+xx];if(!B.f[r2]&&p.rc[r2]===B.sel){best=r2;bd=d}}
+  if(best<0){if(B.f[r])return;if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}say("To pole ma numerek "+(p.rc[r]+1));return}r=best}
  B.f[r]=1;store(B.id,pack(B.f));prog();
  if(cdone(B.sel)){var nx=-1;for(var c=1;c<=p.pal.length;c++){var cc=(B.sel+c)%p.pal.length;if(!cdone(cc)){nx=cc;break}}
   if(nx<0){draw();bpal();$("bwin").textContent="🎉 Brawo! Obrazek gotowy! ⭐";say("Brawo! Pięknie pomalowany obrazek!");if(window.BZProfil&&BZProfil.star)try{BZProfil.star(3)}catch(e){}return}

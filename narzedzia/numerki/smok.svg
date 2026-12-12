@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<rect width="400" height="400" fill="#bfe3f7"/>
+<path d="M0 230 Q120 170 260 200 Q330 210 400 190 L400 400 L0 400 Z" fill="#8cc46a"/>
+<path d="M0 330 Q120 300 220 330 Q320 360 400 330 L400 400 L0 400 Z" fill="#5aa7e0"/>
+<rect x="40" y="110" width="160" height="90" fill="#efdcb5"/>
+<rect x="30" y="70" width="40" height="130" fill="#efdcb5"/><polygon points="24,72 50,28 76,72" fill="#d9553a"/>
+<rect x="170" y="80" width="40" height="120" fill="#efdcb5"/><polygon points="164,82 190,38 216,82" fill="#d9553a"/>
+<rect x="95" y="60" width="50" height="60" fill="#efdcb5"/><path d="M95 62 Q120 22 145 62 Z" fill="#e6b84a"/>
+<path d="M108 200 L108 168 A12 12 0 0 1 132 168 L132 200 Z" fill="#8a5a3a"/>
+<rect x="44" y="96" width="12" height="18" fill="#5a6a8a"/><rect x="184" y="104" width="12" height="18" fill="#5a6a8a"/><rect x="114" y="78" width="12" height="18" fill="#5a6a8a"/>
+<ellipse cx="290" cy="270" rx="75" ry="48" fill="#4fae5c"/>
+<ellipse cx="290" cy="285" rx="48" ry="28" fill="#f2d880"/>
+<path d="M240 240 L250 215 L262 236 L274 208 L286 230 L300 205 L312 230 L326 212 L334 240 Z" fill="#f08a3a"/>
+<path d="M300 230 Q330 150 380 170 Q360 200 372 230 Z" fill="#2f8a4a"/>
+<path d="M230 260 Q200 230 210 190 L240 200 Q232 230 250 250 Z" fill="#4fae5c"/>
+<ellipse cx="208" cy="178" rx="34" ry="24" fill="#4fae5c"/>
+<ellipse cx="182" cy="186" rx="16" ry="11" fill="#7cca7a"/>
+<polygon points="200,158 206,136 218,158" fill="#f08a3a"/>
+<path d="M360 280 Q395 290 385 320 L370 300 Q368 290 350 292 Z" fill="#4fae5c"/>
+<rect x="248" y="305" width="20" height="25" fill="#4fae5c"/><rect x="308" y="305" width="20" height="25" fill="#4fae5c"/>
+<path d="M164 180 L130 168 L140 180 L126 192 Z" fill="#f08a3a"/>
+<g fill="#ffffff"><ellipse cx="300" cy="60" rx="40" ry="16"/><ellipse cx="330" cy="50" rx="25" ry="14"/></g>
+</svg>
