@@ -23,14 +23,14 @@ function paintBase(p,filled,sel,full){var n=p.n,cv=document.createElement("canva
  cx.putImageData(im,0,0);return cv}
 // --- menu ---
 window.bMenu=function(){var el=$("bigs");if(!el)return;
- if(!D){fetch("numerki-duze.json?v=2").then(function(r){return r.json()}).then(function(j){D=j;ORD=Object.keys(j);bMenu()}).catch(function(){el.innerHTML="<p>Nie udało się wczytać obrazków.</p>"});return}
+ if(!D){fetch("numerki-duze.json?v=3").then(function(r){return r.json()}).then(function(j){D=j;ORD=Object.keys(j);bMenu()}).catch(function(){el.innerHTML="<p>Nie udało się wczytać obrazków.</p>"});return}
  var s=saved();el.innerHTML=ORD.map(function(id,i){var p=D[id];return'<button class="pic" onclick="big('+i+')"><canvas id="th'+i+'" width="240" height="240"></canvas>'+p.t+(s[id]&&s[id].indexOf("0")<0?'<span class="done">⭐</span>':'')+'</button>'}).join("");
  ORD.forEach(function(id,i){var p=D[id];setTimeout(function(){decode(p);var f=stateOf(id,p),any=f.some?false:false;for(var k=0;k<f.length;k++)if(f[k])any=true;
   var cv=$("th"+i);if(!cv)return;var cx=cv.getContext("2d");cx.imageSmoothingQuality="high";cx.drawImage(paintBase(p,f,-1,!any&&false),0,0,240,240);if(p.inkImg){var go=function(){cx.drawImage(p.inkImg,0,0,240,240)};if(p.inkImg.complete)go();else p.inkImg.addEventListener("load",go)}},30*i)})};
 // --- gra ---
 window.big=function(i){if(i>=FREEB&&window.BystrzakiPremium&&BystrzakiPremium.on&&!BystrzakiPremium.state.ok)return;openP(ORD[i],D[ORD[i]])};
-var LV=1;try{LV=+(localStorage.getItem("bystrzaki-numerki-lv")||1)}catch(e){}
-window.setLv=function(l){LV=l;try{localStorage.setItem("bystrzaki-numerki-lv",l)}catch(e){}lvBar();fMenu();say("Super!")};
+var LV=1;try{LV=+(localStorage.getItem("bystrzaki-numerki-lv2")||1)}catch(e){}
+window.setLv=function(l){LV=l;try{localStorage.setItem("bystrzaki-numerki-lv2",l)}catch(e){}lvBar();fMenu();say("Super!")};
 function lvBar(){[1,2,3].forEach(function(l){var b=$("lv"+l);if(b)b.classList.toggle("on",l===LV)})}
 function sfx(){return LV<3?"_l"+LV:""}
 var SETS={fotos:{dir:"numerki-foto",fn:"foto",I:null},swieta:{dir:"numerki-swieta",fn:"swieta",I:null}};

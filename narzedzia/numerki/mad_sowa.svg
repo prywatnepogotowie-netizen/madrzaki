@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<rect width="400" height="400" fill="#dce9f5"/>
+<rect y="320" width="400" height="80" fill="#c98a4b"/>
+<rect y="320" width="400" height="10" fill="#a86a33"/>
+<rect x="22" y="60" width="100" height="120" rx="8" fill="#ffffff"/><rect x="32" y="70" width="36" height="46" fill="#7fb6e6"/><rect x="76" y="70" width="36" height="46" fill="#7fb6e6"/><rect x="32" y="124" width="36" height="46" fill="#7fb6e6"/><rect x="76" y="124" width="36" height="46" fill="#7fb6e6"/>
+<polygon points="330,40 270,140 390,140" fill="#3f8a5a"/><polygon points="330,100 255,210 405,210" fill="#4fa86a"/><polygon points="330,170 245,290 415,290" fill="#3f8a5a"/><rect x="318" y="290" width="24" height="30" fill="#8a5230"/>
+<polygon points="330,22 336,36 351,36 339,45 344,60 330,51 316,60 321,45 309,36 324,36" fill="#ffd23f"/>
+<circle cx="300" cy="150" r="10" fill="#e8556b"/><circle cx="360" cy="190" r="10" fill="#5aa7e0"/><circle cx="295" cy="250" r="10" fill="#ffd23f"/><circle cx="370" cy="265" r="10" fill="#e8556b"/>
+<ellipse cx="190" cy="235" rx="88" ry="100" fill="#8a5a3a"/>
+<ellipse cx="110" cy="240" rx="28" ry="60" fill="#6b4428"/><ellipse cx="270" cy="240" rx="28" ry="60" fill="#6b4428"/>
+<ellipse cx="190" cy="265" rx="56" ry="66" fill="#efd3a8"/>
+<polygon points="122,150 130,108 160,140" fill="#6b4428"/><polygon points="258,150 250,108 220,140" fill="#6b4428"/>
+<circle cx="160" cy="185" r="38" fill="#c98a4b"/><circle cx="220" cy="185" r="38" fill="#c98a4b"/>
+<circle cx="160" cy="185" r="26" fill="#ffffff"/><circle cx="220" cy="185" r="26" fill="#ffffff"/>
+<circle cx="164" cy="188" r="12" fill="#2b2d42"/><circle cx="216" cy="188" r="12" fill="#2b2d42"/>
+<polygon points="178,212 202,212 190,236" fill="#f0a040"/>
+<path d="M128 140 Q190 30 252 140 Z" fill="#d93a3a"/><rect x="120" y="132" width="140" height="22" rx="11" fill="#ffffff"/><circle cx="250" cy="62" r="16" fill="#ffffff"/><path d="M190 60 Q230 40 246 62 L228 80 Z" fill="#d93a3a"/>
+<rect x="140" y="280" width="100" height="70" rx="6" fill="#e8556b"/><rect x="182" y="280" width="16" height="70" fill="#ffd23f"/><rect x="140" y="306" width="100" height="14" fill="#ffd23f"/>
+<path d="M190 280 Q160 250 170 275 Z" fill="#ffd23f"/><path d="M190 280 Q220 250 210 275 Z" fill="#ffd23f"/>
+<ellipse cx="160" cy="350" rx="20" ry="9" fill="#f0a040"/><ellipse cx="220" cy="350" rx="20" ry="9" fill="#f0a040"/>
+</svg>

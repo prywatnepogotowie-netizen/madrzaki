@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<rect width="400" height="400" fill="#e6dcf3"/>
+<rect y="330" width="400" height="70" fill="#8a5230"/>
+<rect x="210" y="130" width="180" height="200" fill="#c2493d"/><rect x="200" y="118" width="200" height="22" fill="#8a5230"/>
+<path d="M240 330 L240 220 A60 50 0 0 1 360 220 L360 330 Z" fill="#3a2a2a"/>
+<path d="M265 330 Q260 280 285 250 Q290 280 300 270 Q305 240 330 230 Q325 280 340 330 Z" fill="#f08a3a"/>
+<path d="M285 330 Q285 300 300 290 Q310 305 318 300 Q322 315 320 330 Z" fill="#ffd23f"/>
+<path d="M230 140 L230 190 L214 200 Q206 186 218 178 L218 140 Z" fill="#e8556b"/><rect x="214" y="132" width="20" height="12" fill="#ffffff"/>
+<path d="M370 140 L370 190 L386 200 Q394 186 382 178 L382 140 Z" fill="#6cc56a"/><rect x="366" y="132" width="20" height="12" fill="#ffffff"/>
+<path d="M60 230 Q10 150 70 120 Q70 170 110 190 Z" fill="#7c5cc4"/>
+<path d="M170 300 Q240 320 260 280 Q230 300 200 285 Z" fill="#46b39a"/>
+<ellipse cx="135" cy="260" rx="70" ry="70" fill="#46b39a"/>
+<ellipse cx="135" cy="275" rx="44" ry="50" fill="#f6e28a"/>
+<circle cx="130" cy="160" r="54" fill="#46b39a"/>
+<ellipse cx="150" cy="180" rx="34" ry="22" fill="#7fd1bd"/>
+<polygon points="96,122 90,92 116,112" fill="#f6e28a"/><polygon points="160,112 176,90 172,124" fill="#f6e28a"/>
+<path d="M84 130 Q130 40 176 128 Z" fill="#d93a3a"/><rect x="78" y="122" width="104" height="20" rx="10" fill="#ffffff"/><circle cx="182" cy="62" r="14" fill="#ffffff"/><path d="M134 66 Q168 50 178 64 L162 82 Z" fill="#d93a3a"/>
+<ellipse cx="112" cy="160" rx="13" ry="15" fill="#ffffff"/><ellipse cx="148" cy="156" rx="13" ry="15" fill="#ffffff"/>
+<circle cx="115" cy="163" r="7" fill="#2b2d42"/><circle cx="151" cy="159" r="7" fill="#2b2d42"/>
+<ellipse cx="90" cy="335" rx="28" ry="12" fill="#2f8a74"/><ellipse cx="180" cy="335" rx="28" ry="12" fill="#2f8a74"/>
+<rect x="30" y="300" width="40" height="30" rx="4" fill="#5aa7e0"/><rect x="46" y="300" width="8" height="30" fill="#ffffff"/>
+</svg>
