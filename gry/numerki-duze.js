@@ -19,13 +19,13 @@ function paintBase(p,filled,sel,full){var n=p.n,cv=document.createElement("canva
  for(var i=0,o=0;i<n*n;i++,o+=4){var r=p.reg[i],c,f=filled[r]||full;
   if(f){c=p.rgb[p.rc[r]];if(p.ed[i]){d[o]=d[o+1]=40;d[o+2]=52}else{d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2]}}
   else if(p.ed[i]){d[o]=d[o+1]=40;d[o+2]=52}
-  else if(p.rc[r]===sel){d[o]=196;d[o+1]=201;d[o+2]=214}
+  else if(p.rc[r]===sel){d[o]=150;d[o+1]=160;d[o+2]=184}
   else{d[o]=d[o+1]=d[o+2]=255}
   d[o+3]=255}
  cx.putImageData(im,0,0);return cv}
 // --- menu ---
 window.bMenu=function(){var el=$("bigs");if(!el)return;
- if(!D){fetch("numerki-duze.json?v=3").then(function(r){return r.json()}).then(function(j){D=j;ORD=Object.keys(j);bMenu()}).catch(function(){el.innerHTML="<p>Nie udało się wczytać obrazków.</p>"});return}
+ if(!D){fetch("numerki-duze.json?v=4").then(function(r){return r.json()}).then(function(j){D=j;ORD=Object.keys(j);bMenu()}).catch(function(){el.innerHTML="<p>Nie udało się wczytać obrazków.</p>"});return}
  var s=saved();el.innerHTML=ORD.map(function(id,i){var p=D[id];return'<button class="pic" onclick="big('+i+')"><canvas id="th'+i+'" width="240" height="240"></canvas>'+p.t+(s[id]&&s[id].indexOf("0")<0?'<span class="done">⭐</span>':'')+'</button>'}).join("");
  ORD.forEach(function(id,i){var p=D[id];setTimeout(function(){decode(p);var f=stateOf(id,p),any=f.some?false:false;for(var k=0;k<f.length;k++)if(f[k])any=true;
   var cv=$("th"+i);if(!cv)return;var cx=cv.getContext("2d");cx.imageSmoothingQuality="high";cx.drawImage(paintBase(p,f,-1,!any&&false),0,0,240,240);if(p.inkImg){var go=function(){cx.drawImage(p.inkImg,0,0,240,240)};if(p.inkImg.complete)go();else p.inkImg.addEventListener("load",go)}},30*i)})};
@@ -72,7 +72,7 @@ function tap(ev){if(!B)return;var cv=$("bcv"),rc=cv.getBoundingClientRect(),p=B.
  if(B.f[r]||p.rc[r]!==B.sel){var k=rc.width/p.n,R=Math.max(3,Math.ceil(26/k)),st=Math.max(1,Math.floor(R/12)),best=-1,bd=1e9;
   // palec jest gruby – szukamy najbliższego pustego pola wybranego koloru w promieniu ~26 px ekranu
   for(var dy=-R;dy<=R;dy+=st)for(var dx=-R;dx<=R;dx+=st){var d=dx*dx+dy*dy;if(d>R*R||d>=bd)continue;var xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=p.n||yy>=p.n)continue;var r2=p.reg[yy*p.n+xx];if(!B.f[r2]&&p.rc[r2]===B.sel){best=r2;bd=d}}
-  if(best<0){if(B.f[r])return;if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}say(p.rc[r]+1);return}r=best}
+  if(best<0){var left=0;for(var q=0;q<p.rc.length;q++)if(!B.f[q]&&p.rc[q]===B.sel)left++;if(left&&left<=3){bHint();return}if(B.f[r])return;if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}say(p.rc[r]+1);return}r=best}
  B.f[r]=1;store(B.id,pack(B.f));prog();
  if(cdone(B.sel)){var nx=-1;for(var c=1;c<=p.pal.length;c++){var cc=(B.sel+c)%p.pal.length;if(!cdone(cc)){nx=cc;break}}
   if(nx<0){draw();bpal();$("bwin").textContent="🎉 Brawo! Obrazek gotowy! ⭐";say("Brawo, artysto!");if(window.BZProfil&&BZProfil.star)try{BZProfil.star(3)}catch(e){}return}
