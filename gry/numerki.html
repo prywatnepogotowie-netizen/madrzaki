@@ -175,7 +175,7 @@ function done(){try{return JSON.parse(localStorage.getItem("bystrzaki-numerki")|
 function thumb(p){return'<svg viewBox="0 0 400 400">'+p.r.map(function(r){return r[0].replace("/>",' fill="'+p.c[r[1]-1]+'" stroke="#2b2d42" stroke-width="2"/>')}).join("")+(p.fx||"")+'</svg>'}
 function menu(){$("menu").classList.remove("hide");$("play").classList.add("hide");var d=done();
  $("pics").innerHTML=P.map(function(p,i){return'<button class="pic" onclick="pic('+i+')">'+thumb(p)+p.n+(d[i]?'<span class="done">⭐</span>':'')+'</button>'}).join("");scrollTo(0,0)}
-function setMode(m){mode=m;$("m0").classList.toggle("on",!m);$("m1").classList.toggle("on",!!m);say(m?"Koloruj według wyniku działania":"Koloruj według numerków")}
+function setMode(m){mode=m;$("m0").classList.toggle("on",!m);$("m1").classList.toggle("on",!!m);say("Super!")}
 function expr(n){var r=Math.random();if(n>=2&&r<.55){var a=1+Math.floor(Math.random()*(n-1));return a+"+"+(n-a)}var b=1+Math.floor(Math.random()*4);return(n+b)+"−"+b}
 function pic(i){if(i>=FREE&&window.BystrzakiPremium&&!BystrzakiPremium.state.ok&&BystrzakiPremium.on)return;
  cur=P[i];cur.i=i;st=cur.r.map(function(){return 0});lab=cur.r.map(function(r){return mode?expr(r[1]):String(r[1])});
@@ -186,21 +186,21 @@ function pic(i){if(i>=FREE&&window.BystrzakiPremium&&!BystrzakiPremium.state.ok&
  $("board").querySelector("svg").addEventListener("click",function(ev){var e=ev.target.closest&&ev.target.closest(".rg");if(!e)return;var k=+e.dataset.k;
   if(!st[k]&&cur.r[k][1]!==sel){for(var d=6;d<=18&&k===+e.dataset.k;d+=6)for(var a=0;a<8;a++){var o=document.elementFromPoint(ev.clientX+Math.cos(a*.785)*d,ev.clientY+Math.sin(a*.785)*d),g=o&&o.closest&&o.closest(".rg");if(g&&!st[+g.dataset.k]&&cur.r[+g.dataset.k][1]===sel){k=+g.dataset.k;e=g;break}}}
   paint(k,e)});
- sel=1;pal();prog();say(mode?"Policz wynik i pomaluj pole kolorem z tym numerem.":"Wybierz kolor i pomaluj pola z tym samym numerkiem.")}
+ sel=1;pal();prog();say("Wybierz kolor i dotknij pola, które chcesz pomalować.")}
 function pal(){$("pal").innerHTML=cur.c.map(function(c,i){var n=i+1,f=cur.r.every(function(r,k){return r[1]!==n||st[k]});var h=c.length==7?c:'#ffffff',lum=parseInt(h.substr(1,2),16)*.3+parseInt(h.substr(3,2),16)*.59+parseInt(h.substr(5,2),16)*.11;return'<button class="pc'+(n===sel?' sel':'')+(f?' fin':'')+'" style="background:'+c+';color:'+(lum<120?'#fff':'#2b2d42')+'" onclick="pick('+n+')">'+n+'</button>'}).join("")}
 function pick(n){sel=n;pal();say(n)}
 function paint(k,e){if(st[k])return;var r=cur.r[k];
- if(r[1]!==sel){e.classList.remove("wrong");void e.getBBox();e.classList.add("wrong");say(mode?"Policz jeszcze raz: "+lab[k].replace("−"," minus ").replace("+"," plus "):"To pole ma numerek "+r[1]);return}
+ if(r[1]!==sel){e.classList.remove("wrong");void e.getBBox();e.classList.add("wrong");say(mode?"Spróbuj jeszcze raz.":r[1]);return}
  st[k]=1;e.setAttribute("fill",cur.c[r[1]-1]);var t=$("t"+k);if(t)t.style.display="none";prog();pal();
- if(cur.r.every(function(r2,j){return r2[1]!==sel||st[j]})&&!st.every(Boolean))say("Kolor "+sel+" gotowy!");
+ if(cur.r.every(function(r2,j){return r2[1]!==sel||st[j]})&&!st.every(Boolean))say("Super!");
  if(st.every(Boolean)){var d=done();d[cur.i]=1;try{localStorage.setItem("bystrzaki-numerki",JSON.stringify(d))}catch(x){}
-  $("win").textContent="🎉 Brawo! Obrazek gotowy! ⭐";say("Brawo! Pięknie pomalowane!");if(window.BZProfil&&BZProfil.star)try{BZProfil.star(1)}catch(x){}}}
+  $("win").textContent="🎉 Brawo! Obrazek gotowy! ⭐";say("Brawo, artysto!");if(window.BZProfil&&BZProfil.star)try{BZProfil.star(1)}catch(x){}}}
 function prog(){var n=st.filter(Boolean).length;$("pg").style.width=(n/st.length*100)+"%"}
 function hint(){var k=st.findIndex(function(s,j){return!s&&cur.r[j][1]===sel});if(k<0){k=st.indexOf(0);if(k<0)return;sel=cur.r[k][1];pal()}
- var e=$("board").querySelector('[data-k="'+k+'"]');e.setAttribute("fill","#fff3b0");setTimeout(function(){if(!st[k])e.setAttribute("fill","#fff")},900);say("Tutaj!")}
+ var e=$("board").querySelector('[data-k="'+k+'"]');e.setAttribute("fill","#fff3b0");setTimeout(function(){if(!st[k])e.setAttribute("fill","#fff")},900);say("Dotknij obrazka.")}
 menu();
 </script>
-<script src="numerki-duze.js?v=20261212d"></script>
+<script src="numerki-duze.js?v=20261212e"></script>
 <script src="../glos.js"></script>
 </body>
 </html>

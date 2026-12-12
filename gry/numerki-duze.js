@@ -30,7 +30,7 @@ window.bMenu=function(){var el=$("bigs");if(!el)return;
 // --- gra ---
 window.big=function(i){if(i>=FREEB&&window.BystrzakiPremium&&BystrzakiPremium.on&&!BystrzakiPremium.state.ok)return;openP(ORD[i],D[ORD[i]])};
 var LV=1;try{LV=+(localStorage.getItem("bystrzaki-numerki-lv")||1)}catch(e){}
-window.setLv=function(l){LV=l;try{localStorage.setItem("bystrzaki-numerki-lv",l)}catch(e){}lvBar();fMenu();say(["","Poziom łatwy – duże pola","Poziom średni","Poziom trudny – dużo małych pól"][l])};
+window.setLv=function(l){LV=l;try{localStorage.setItem("bystrzaki-numerki-lv",l)}catch(e){}lvBar();fMenu();say("Super!")};
 function lvBar(){[1,2,3].forEach(function(l){var b=$("lv"+l);if(b)b.classList.toggle("on",l===LV)})}
 function sfx(){return LV<3?"_l"+LV:""}
 var SETS={fotos:{dir:"numerki-foto",fn:"foto",I:null},swieta:{dir:"numerki-swieta",fn:"swieta",I:null}};
@@ -46,7 +46,7 @@ window.fMenu=fMenu;
 function openP(id,p){decode(p);B={id:id,p:p,f:stateOf(id,p),sel:0,z:1};
  for(var c=0;c<p.pal.length;c++)if(!cdone(c)){B.sel=c;break}
  $("menu").classList.add("hide");$("play2").classList.remove("hide");$("bttl").textContent=p.t;$("bwin").textContent="";scrollTo(0,0);
- bpal();draw();prog();say(p.foto?"Obrazek ze zdjęcia. Przybliż go dwoma palcami i maluj pola z numerkiem wybranego koloru.":"Wybierz kolor i dotykaj szarych pól z tym numerkiem. Możesz przybliżyć obrazek.")}
+ bpal();draw();prog();say("Wybierz kolor i dotknij pola, które chcesz pomalować.")}
 window.bState=function(){return B};
 window.bClose=function(){B=null;$("play2").classList.add("hide");$("menu").classList.remove("hide");bMenu();fMenu()};
 function cdone(c){var p=B.p;for(var r=0;r<p.rc.length;r++)if(p.rc[r]===c&&!B.f[r])return false;return true}
@@ -70,14 +70,14 @@ function tap(ev){if(!B)return;var cv=$("bcv"),rc=cv.getBoundingClientRect(),p=B.
  if(B.f[r]||p.rc[r]!==B.sel){var k=rc.width/p.n,R=Math.max(3,Math.ceil(26/k)),st=Math.max(1,Math.floor(R/12)),best=-1,bd=1e9;
   // palec jest gruby – szukamy najbliższego pustego pola wybranego koloru w promieniu ~26 px ekranu
   for(var dy=-R;dy<=R;dy+=st)for(var dx=-R;dx<=R;dx+=st){var d=dx*dx+dy*dy;if(d>R*R||d>=bd)continue;var xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=p.n||yy>=p.n)continue;var r2=p.reg[yy*p.n+xx];if(!B.f[r2]&&p.rc[r2]===B.sel){best=r2;bd=d}}
-  if(best<0){if(B.f[r])return;if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}say("To pole ma numerek "+(p.rc[r]+1));return}r=best}
+  if(best<0){if(B.f[r])return;if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}say(p.rc[r]+1);return}r=best}
  B.f[r]=1;store(B.id,pack(B.f));prog();
  if(cdone(B.sel)){var nx=-1;for(var c=1;c<=p.pal.length;c++){var cc=(B.sel+c)%p.pal.length;if(!cdone(cc)){nx=cc;break}}
-  if(nx<0){draw();bpal();$("bwin").textContent="🎉 Brawo! Obrazek gotowy! ⭐";say("Brawo! Pięknie pomalowany obrazek!");if(window.BZProfil&&BZProfil.star)try{BZProfil.star(3)}catch(e){}return}
-  say("Kolor "+(B.sel+1)+" gotowy! Teraz kolor "+(nx+1));B.sel=nx;bpal()}
+  if(nx<0){draw();bpal();$("bwin").textContent="🎉 Brawo! Obrazek gotowy! ⭐";say("Brawo, artysto!");if(window.BZProfil&&BZProfil.star)try{BZProfil.star(3)}catch(e){}return}
+  say("Super!");B.sel=nx;bpal()}
  draw()}
 window.bHint=function(){if(!B)return;var p=B.p,w=$("bwrap");for(var r=0;r<p.rc.length;r++)if(!B.f[r]&&p.rc[r]===B.sel){if(B.z<2.2){B.z=2.5;draw()}
-  var L=p.lab[r],k=w.clientWidth*B.z/p.n;w.scrollLeft=L[0]*k-w.clientWidth/2;w.scrollTop=L[1]*k-w.clientHeight/2;say("Tutaj!");return}};
+  var L=p.lab[r],k=w.clientWidth*B.z/p.n;w.scrollLeft=L[0]*k-w.clientWidth/2;w.scrollTop=L[1]*k-w.clientHeight/2;say("Dotknij obrazka.");return}};
 // dotyk: tap + szczypanie
 var pts={},pinch=null,downAt=null;
 function init(){var cv=$("bcv");if(!cv)return;
