@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<script src="../profil.js"></script>
+<script src="../premium.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Koloruj po numerkach – kolorowanka z liczbami i działaniami dla dzieci – Bystrzaki</title>
+<meta name="description" content="Kolorowanka po numerkach dla dzieci 4–9 lat: wybierz kolor z numerem i pomaluj pola z tym samym numerem. Tryb z działaniami: koloruj według wyniku dodawania i odejmowania.">
+<link rel="canonical" href="https://bystrzaki.online/gry/numerki.html">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../ikona.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2d42;--muted:#6b7090;--g:#06d6a0;--y:#ffd166;--r:#ef476f;--b:#4cc9f0;--bg:#fff8f0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Andika",system-ui,sans-serif;min-height:100vh}
+h1,h2{font-family:"Baloo 2","Andika",sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.07);position:sticky;top:0;z-index:5}
+header h1{font-size:22px;margin:0;flex:1}header a{text-decoration:none;font-size:26px}
+main{max-width:760px;margin:0 auto;padding:14px 12px 120px}
+.hello{text-align:center;font-size:19px;margin:6px 0 12px}
+.mode{display:flex;gap:10px;justify-content:center;margin:0 0 14px;flex-wrap:wrap}
+.btn{border:none;border-radius:16px;padding:11px 16px;font:800 18px "Baloo 2";cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.btn.on{background:var(--y)}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pic{border:none;background:#fff;border-radius:22px;padding:10px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.1);font:800 18px "Baloo 2";color:var(--ink);position:relative}
+.pic svg{width:100%;height:auto;display:block;border-radius:14px;background:#fff}
+.pic .done{position:absolute;top:8px;right:10px;font-size:24px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.top h2{margin:0;flex:1;font-size:22px}
+#board{background:#fff;border-radius:22px;padding:8px;box-shadow:0 6px 0 rgba(0,0,0,.08)}
+#board svg{width:100%;height:auto;display:block;touch-action:manipulation}
+#board .rg{stroke:#2b2d42;stroke-width:2.2;cursor:pointer;transition:fill .25s}
+#board .rg.wrong{animation:sh .35s}
+@keyframes sh{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+#board text{font:800 15px "Baloo 2";fill:#2b2d42;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.pal{background:#fff;border-radius:22px;box-shadow:0 6px 0 rgba(0,0,0,.08);padding:12px 8px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 10px;position:sticky;top:62px;z-index:4}
+.pc{flex:none;width:52px;height:52px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #ccd;font:800 22px "Baloo 2";cursor:pointer;color:#2b2d42;position:relative}
+.pc.sel{box-shadow:0 0 0 4px #2b2d42;transform:scale(1.1)}
+.pc.fin::after{content:"✓";position:absolute;right:-4px;top:-6px;background:var(--g);color:#fff;border-radius:50%;width:22px;height:22px;font-size:15px;line-height:22px}
+.prog{height:12px;background:#e9ecef;border-radius:8px;overflow:hidden;margin:4px 0 10px}.prog i{display:block;height:100%;background:var(--g);transition:width .3s}
+.win{text-align:center;font:800 26px "Baloo 2";margin:14px 0;color:#118a5c}
+.parent{background:#fff;border-radius:20px;padding:14px 16px;margin-top:20px;color:#444;line-height:1.5;font-size:15px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header><a href="../index.html" aria-label="Wróć">🏠</a><h1>🖍️ Koloruj po numerkach</h1></header>
+<main>
+<section id="menu">
+ <p class="hello">Wybierz obrazek i pomaluj go! Kolor z numerkiem 1 maluje pola z numerkiem 1.</p>
+ <div class="mode"><button class="btn on" id="m0" onclick="setMode(0)">🔢 Liczby</button><button class="btn" id="m1" onclick="setMode(1)">➕ Działania</button></div>
+ <div class="pics" id="pics"></div>
+ <div class="parent"><b>Dla rodzica:</b> w trybie „Liczby” dziecko dopasowuje numer koloru do numeru pola (rozpoznawanie cyfr 1–8, kolory, precyzja ruchu). W trybie „Działania” na polach są działania do 10 – dziecko maluje kolorem z numerem, który jest wynikiem. Dwa pierwsze obrazki są bezpłatne.</div>
+</section>
+<section id="play" class="hide">
+ <div class="top"><button class="btn" onclick="menu()">⬅</button><h2 id="ttl"></h2><button class="btn" onclick="hint()">💡</button></div>
+ <div class="prog"><i id="pg"></i></div>
+ <div class="pal" id="pal"></div>
+ <div id="board"></div>
+ <div class="win" id="win"></div>
+</section>
+</main>
+<script>
+window.BZ_NOREC=1;
+function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t));u.lang="pl-PL";u.rate=0.95;speechSynthesis.speak(u)}catch(e){}}
+// [kształt, numer, x etykiety, y etykiety, rozmiar etykiety]
+var P=[
+{n:"Domek",c:["#8ecae6","#ffd166","#ef476f","#f4a261","#8d5524","#06d6a0","#caf0f8","#e2eafc"],r:[
+ ['<rect x="0" y="0" width="400" height="290"/>',1,60,150],
+ ['<circle cx="330" cy="70" r="40"/>',2,330,72],
+ ['<ellipse cx="110" cy="70" rx="58" ry="24"/>',8,110,72],
+ ['<rect x="0" y="290" width="400" height="110"/>',6,60,355],
+ ['<rect x="245" y="118" width="24" height="50"/>',5,257,140,12],
+ ['<rect x="110" y="190" width="180" height="130"/>',4,140,300],
+ ['<polygon points="95,195 200,110 305,195"/>',3,200,165],
+ ['<rect x="183" y="250" width="34" height="70"/>',5,200,288],
+ ['<rect x="125" y="212" width="40" height="34"/>',7,145,229],
+ ['<rect x="235" y="212" width="40" height="34"/>',7,255,229],
+ ['<rect x="336" y="248" width="16" height="64"/>',5,344,292,12],
+ ['<circle cx="344" cy="222" r="34"/>',6,344,222]]},
+{n:"Bałwanek",c:["#a2d2ff","#ffffff","#2b2d42","#ef476f","#f77f00","#bde0fe","#ffd166"],r:[
+ ['<rect x="0" y="0" width="400" height="300"/>',1,60,120],
+ ['<circle cx="340" cy="60" r="30"/>',7,340,62],
+ ['<rect x="0" y="300" width="400" height="100"/>',6,60,360],
+ ['<circle cx="200" cy="298" r="72"/>',2,200,320],
+ ['<circle cx="200" cy="198" r="54"/>',2,175,225],
+ ['<circle cx="200" cy="118" r="40"/>',2,180,135],
+ ['<rect x="152" y="80" width="96" height="11"/>',3,120,86,12],
+ ['<rect x="171" y="36" width="58" height="46"/>',3,200,60],
+ ['<rect x="160" y="150" width="80" height="17"/>',4,180,159,12],
+ ['<rect x="216" y="160" width="18" height="44"/>',4,225,188,12],
+ ['<polygon points="202,116 248,126 202,132"/>',5,222,125,11],
+ ['<circle cx="200" cy="200" r="8"/>',3,200,201,10],
+ ['<circle cx="200" cy="226" r="8"/>',3,200,227,10],
+ ['<circle cx="200" cy="282" r="9"/>',3,200,283,10]],fx:'<circle cx="187" cy="108" r="4" fill="#2b2d42"/><circle cx="213" cy="108" r="4" fill="#2b2d42"/>'},
+{n:"Choinka",c:["#cdb4db","#2a9d8f","#ffd166","#ef476f","#4cc9f0","#8d5524","#e9c46a","#9b5de5"],r:[
+ ['<rect x="0" y="0" width="400" height="320"/>',1,50,60],
+ ['<rect x="0" y="320" width="400" height="80"/>',7,200,380],
+ ['<rect x="185" y="292" width="30" height="40"/>',6,200,312,12],
+ ['<polygon points="200,170 78,300 322,300"/>',2,140,285],
+ ['<polygon points="200,110 98,232 302,232"/>',2,135,220],
+ ['<polygon points="200,62 122,160 278,160"/>',2,200,135],
+ ['<polygon points="200,28 209,50 232,50 214,64 221,86 200,73 179,86 186,64 168,50 191,50"/>',3,200,57,12],
+ ['<circle cx="172" cy="150" r="11"/>',4,172,151,11],
+ ['<circle cx="232" cy="198" r="11"/>',5,232,199,11],
+ ['<circle cx="200" cy="225" r="11"/>',4,200,226,11],
+ ['<circle cx="150" cy="268" r="12"/>',5,150,269,11],
+ ['<circle cx="250" cy="268" r="12"/>',4,250,269,11],
+ ['<rect x="55" y="300" width="64" height="52"/>',8,87,328],
+ ['<rect x="290" y="306" width="58" height="46"/>',4,319,331]]},
+{n:"Rakieta",c:["#1d3557","#ffd166","#e9ecef","#4cc9f0","#ef476f","#f77f00","#9b5de5"],r:[
+ ['<rect x="0" y="0" width="400" height="400"/>',1,60,330],
+ ['<circle cx="330" cy="330" r="62"/>',7,330,335],
+ ['<circle cx="60" cy="60" r="11"/>',2,60,61,11],['<circle cx="330" cy="80" r="11"/>',2,330,81,11],
+ ['<circle cx="80" cy="210" r="11"/>',2,80,211,11],['<circle cx="320" cy="200" r="11"/>',2,320,201,11],
+ ['<polygon points="180,292 200,362 220,292"/>',6,200,315,12],
+ ['<polygon points="158,236 112,302 165,284"/>',5,145,275,12],
+ ['<polygon points="242,236 288,302 235,284"/>',5,255,275,12],
+ ['<path d="M200 60 C250 110 250 230 235 295 L165 295 C150 230 150 110 200 60 Z"/>',3,200,250],
+ ['<circle cx="200" cy="160" r="22"/>',4,200,161]]},
+{n:"Rybka",c:["#48cae4","#ffe5a3","#f77f00","#ffd166","#06d6a0","#caf0f8","#ef476f"],r:[
+ ['<rect x="0" y="0" width="400" height="320"/>',1,330,250],
+ ['<rect x="0" y="320" width="400" height="80"/>',2,200,365],
+ ['<path d="M50 325 C30 260 70 230 55 170 C90 220 85 270 85 325 Z"/>',5,66,285,12],
+ ['<path d="M330 325 C310 270 350 240 340 190 C375 240 365 280 362 325 Z"/>',5,346,290,12],
+ ['<polygon points="128,170 75,125 75,215"/>',4,95,170],
+ ['<ellipse cx="205" cy="170" rx="85" ry="52"/>',3,215,180],
+ ['<polygon points="190,124 232,88 244,128"/>',7,225,113,12],
+ ['<circle cx="305" cy="110" r="13"/>',6,305,111,11],['<circle cx="325" cy="76" r="10"/>',6,325,77,10],['<circle cx="300" cy="48" r="12"/>',6,300,49,11]],fx:'<circle cx="255" cy="160" r="6" fill="#2b2d42"/>'},
+{n:"Motylek",c:["#caf0f8","#9b5de5","#f15bb5","#2b2d42","#ffd166","#06d6a0","#ef476f"],r:[
+ ['<rect x="0" y="0" width="400" height="320"/>',1,60,60],
+ ['<rect x="0" y="320" width="400" height="80"/>',6,80,365],
+ ['<ellipse cx="148" cy="148" rx="62" ry="50"/>',2,128,135],
+ ['<ellipse cx="252" cy="148" rx="62" ry="50"/>',2,272,135],
+ ['<ellipse cx="158" cy="232" rx="45" ry="40"/>',3,150,240],
+ ['<ellipse cx="242" cy="232" rx="45" ry="40"/>',3,250,240],
+ ['<circle cx="160" cy="160" r="14"/>',5,160,161,11],['<circle cx="240" cy="160" r="14"/>',5,240,161,11],
+ ['<ellipse cx="200" cy="190" rx="12" ry="72"/>',4,200,215,11],
+ ['<circle cx="330" cy="310" r="18"/>',7,330,290,11],['<circle cx="352" cy="330" r="18"/>',7,374,330,11],
+ ['<circle cx="330" cy="350" r="18"/>',7,330,372,11],['<circle cx="308" cy="330" r="18"/>',7,286,330,11],
+ ['<circle cx="330" cy="330" r="11"/>',5,330,331,10]]}
+];
+var FREE=2,mode=0,cur=null,sel=1,st,lab;
+function $(i){return document.getElementById(i)}
+function done(){try{return JSON.parse(localStorage.getItem("bystrzaki-numerki")||"{}")}catch(e){return{}}}
+function thumb(p){return'<svg viewBox="0 0 400 400">'+p.r.map(function(r){return r[0].replace("/>",' fill="'+p.c[r[1]-1]+'" stroke="#2b2d42" stroke-width="2"/>')}).join("")+(p.fx||"")+'</svg>'}
+function menu(){$("menu").classList.remove("hide");$("play").classList.add("hide");var d=done();
+ $("pics").innerHTML=P.map(function(p,i){return'<button class="pic" onclick="pic('+i+')">'+thumb(p)+p.n+(d[i]?'<span class="done">⭐</span>':'')+'</button>'}).join("");scrollTo(0,0)}
+function setMode(m){mode=m;$("m0").classList.toggle("on",!m);$("m1").classList.toggle("on",!!m);say(m?"Koloruj według wyniku działania":"Koloruj według numerków")}
+function expr(n){var r=Math.random();if(n>=2&&r<.55){var a=1+Math.floor(Math.random()*(n-1));return a+"+"+(n-a)}var b=1+Math.floor(Math.random()*4);return(n+b)+"−"+b}
+function pic(i){if(i>=FREE&&window.BystrzakiPremium&&!BystrzakiPremium.state.ok&&BystrzakiPremium.on)return;
+ cur=P[i];cur.i=i;st=cur.r.map(function(){return 0});lab=cur.r.map(function(r){return mode?expr(r[1]):String(r[1])});
+ $("menu").classList.add("hide");$("play").classList.remove("hide");$("ttl").textContent=cur.n;$("win").textContent="";
+ var h='<svg viewBox="0 0 400 400">';cur.r.forEach(function(r,k){h+=r[0].replace("/>",' class="rg" data-k="'+k+'" fill="#fff"/>')});
+ h+=(cur.fx||"");cur.r.forEach(function(r,k){h+='<text id="t'+k+'" x="'+r[2]+'" y="'+r[3]+'" style="font-size:'+(mode?Math.max(r[4]||17,14):(r[4]||20))+'px">'+lab[k]+'</text>'});
+ $("board").innerHTML=h+'</svg>';
+ $("board").querySelectorAll(".rg").forEach(function(e){e.addEventListener("click",function(){paint(+e.dataset.k,e)})});
+ sel=1;pal();prog();say(mode?"Policz wynik i pomaluj pole kolorem z tym numerem.":"Wybierz kolor i pomaluj pola z tym samym numerkiem.")}
+function pal(){$("pal").innerHTML=cur.c.map(function(c,i){var n=i+1,f=cur.r.every(function(r,k){return r[1]!==n||st[k]});return'<button class="pc'+(n===sel?' sel':'')+(f?' fin':'')+'" style="background:'+c+'" onclick="pick('+n+')">'+n+'</button>'}).join("")}
+function pick(n){sel=n;pal();say(n)}
+function paint(k,e){if(st[k])return;var r=cur.r[k];
+ if(r[1]!==sel){e.classList.remove("wrong");void e.getBBox();e.classList.add("wrong");say(mode?"Policz jeszcze raz: "+lab[k].replace("−"," minus ").replace("+"," plus "):"To pole ma numerek "+r[1]);return}
+ st[k]=1;e.setAttribute("fill",cur.c[r[1]-1]);var t=$("t"+k);if(t)t.style.display="none";prog();pal();
+ if(cur.r.every(function(r2,j){return r2[1]!==sel||st[j]})&&!st.every(Boolean))say("Kolor "+sel+" gotowy!");
+ if(st.every(Boolean)){var d=done();d[cur.i]=1;try{localStorage.setItem("bystrzaki-numerki",JSON.stringify(d))}catch(x){}
+  $("win").textContent="🎉 Brawo! Obrazek gotowy! ⭐";say("Brawo! Pięknie pomalowane!");if(window.BZProfil&&BZProfil.star)try{BZProfil.star(1)}catch(x){}}}
+function prog(){var n=st.filter(Boolean).length;$("pg").style.width=(n/st.length*100)+"%"}
+function hint(){var k=st.findIndex(function(s,j){return!s&&cur.r[j][1]===sel});if(k<0){k=st.indexOf(0);if(k<0)return;sel=cur.r[k][1];pal()}
+ var e=$("board").querySelector('[data-k="'+k+'"]');e.setAttribute("fill","#fff3b0");setTimeout(function(){if(!st[k])e.setAttribute("fill","#fff")},900);say("Tutaj!")}
+menu();
+</script>
+<script src="../glos.js"></script>
+</body>
+</html>
