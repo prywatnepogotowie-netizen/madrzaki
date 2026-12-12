@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<rect width="400" height="400" fill="#f3dfc1"/>
+<!-- tapeta paski -->
+<g fill="#ead0aa"><rect x="20" y="0" width="20" height="270"/><rect x="80" y="0" width="20" height="270"/><rect x="140" y="0" width="20" height="270"/><rect x="200" y="0" width="20" height="270"/><rect x="260" y="0" width="20" height="270"/><rect x="320" y="0" width="20" height="270"/><rect x="380" y="0" width="20" height="270"/></g>
+<!-- okno -->
+<rect x="225" y="40" width="130" height="120" fill="#8b5e3c"/>
+<rect x="235" y="50" width="52" height="47" fill="#24365f"/><rect x="293" y="50" width="52" height="47" fill="#24365f"/>
+<rect x="235" y="103" width="52" height="47" fill="#24365f"/><rect x="293" y="103" width="52" height="47" fill="#24365f"/>
+<path d="M235 150 Q260 132 287 150 Z M293 150 Q320 128 345 150 Z" fill="#ffffff"/>
+<g fill="#ffffff"><circle cx="250" cy="65" r="4"/><circle cx="275" cy="82" r="4"/><circle cx="310" cy="62" r="4"/><circle cx="330" cy="86" r="4"/><circle cx="255" cy="118" r="4"/><circle cx="325" cy="115" r="4"/></g>
+<circle cx="275" cy="62" r="8" fill="#f7e9a0"/>
+<!-- zasłony -->
+<path d="M215 30 L250 30 Q240 100 255 170 L215 170 Z" fill="#c23b3b"/>
+<path d="M365 30 L330 30 Q340 100 325 170 L365 170 Z" fill="#c23b3b"/>
+<path d="M215 30 L230 30 Q222 100 232 170 L215 170 Z" fill="#922b2b"/>
+<path d="M350 30 L365 30 L365 170 L348 170 Q358 100 350 30 Z" fill="#922b2b"/>
+<rect x="205" y="22" width="170" height="10" rx="5" fill="#8b5e3c"/>
+<!-- podłoga -->
+<rect x="0" y="270" width="400" height="130" fill="#b9814f"/>
+<g fill="#a26f42"><rect x="0" y="300" width="400" height="6"/><rect x="0" y="336" width="400" height="6"/><rect x="0" y="372" width="400" height="6"/></g>
+<rect x="0" y="262" width="400" height="10" fill="#8b5e3c"/>
+<!-- dywan -->
+<ellipse cx="230" cy="350" rx="150" ry="38" fill="#3f7d8c"/>
+<ellipse cx="230" cy="350" rx="118" ry="28" fill="#f2c14e"/>
+<ellipse cx="230" cy="350" rx="88" ry="19" fill="#3f7d8c"/>
+<!-- choinka -->
+<rect x="80" y="250" width="22" height="30" fill="#6b4a33"/>
+<path d="M60 278 L122 278 L118 300 L64 300 Z" fill="#c23b3b"/>
+<polygon points="91,60 40,140 142,140" fill="#2f7a4f"/><polygon points="91,60 91,140 142,140" fill="#246040"/>
+<polygon points="91,110 28,200 154,200" fill="#2f7a4f"/><polygon points="91,110 91,200 154,200" fill="#246040"/>
+<polygon points="91,160 18,258 164,258" fill="#2f7a4f"/><polygon points="91,160 91,258 164,258" fill="#246040"/>
+<polygon points="91,34 97,50 114,50 100,60 106,77 91,67 76,77 82,60 68,50 85,50" fill="#f2c14e"/>
+<g fill="#c23b3b"><circle cx="70" cy="130" r="8"/><circle cx="120" cy="185" r="8"/><circle cx="60" cy="240" r="8"/><circle cx="130" cy="240" r="8"/></g>
+<g fill="#4a9be0"><circle cx="105" cy="120" r="8"/><circle cx="62" cy="185" r="8"/><circle cx="95" cy="225" r="8"/></g>
+<g fill="#f2c14e"><circle cx="90" cy="160" r="7"/><circle cx="40" cy="250" r="7"/><circle cx="145" cy="210" r="7"/></g>
+<!-- prezenty -->
+<rect x="130" y="290" width="48" height="40" fill="#4a9be0"/><rect x="149" y="290" width="10" height="40" fill="#f2c14e"/>
+<rect x="20" y="300" width="56" height="46" fill="#c23b3b"/><rect x="42" y="300" width="12" height="46" fill="#ffffff"/>
+<rect x="182" y="305" width="36" height="30" fill="#8fc46a"/><rect x="182" y="316" width="36" height="8" fill="#c23b3b"/>
+<!-- stolik z mlekiem i ciastkami -->
+<rect x="285" y="230" width="90" height="10" rx="4" fill="#8b5e3c"/>
+<rect x="295" y="240" width="10" height="70" fill="#6b4a33"/><rect x="355" y="240" width="10" height="70" fill="#6b4a33"/>
+<rect x="300" y="196" width="22" height="34" rx="3" fill="#ffffff"/>
+<ellipse cx="345" cy="227" rx="26" ry="6" fill="#e6e6ee"/>
+<circle cx="335" cy="218" r="9" fill="#c98a4b"/><circle cx="353" cy="218" r="9" fill="#c98a4b"/>
+<!-- kot śpiący -->
+<ellipse cx="250" cy="335" rx="44" ry="20" fill="#9aa0ad"/>
+<circle cx="285" cy="322" r="17" fill="#9aa0ad"/>
+<polygon points="275,310 279,294 289,308" fill="#7d8391"/><polygon points="290,308 297,294 300,312" fill="#7d8391"/>
+<path d="M206 340 Q190 350 205 358 Q222 360 230 352 Z" fill="#7d8391"/>
+</svg>

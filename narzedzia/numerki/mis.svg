@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<rect width="400" height="400" fill="#b9d6ee"/>
+<circle cx="320" cy="70" r="70" fill="#d6e8f5"/>
+<circle cx="320" cy="70" r="30" fill="#ffe28a"/>
+<g fill="#fbfdff"><circle cx="60" cy="40" r="7"/><circle cx="140" cy="70" r="6"/><circle cx="230" cy="30" r="7"/><circle cx="250" cy="120" r="6"/><circle cx="370" cy="160" r="7"/><circle cx="30" cy="150" r="6"/><circle cx="190" cy="105" r="6"/></g>
+<!-- drzewa lewe -->
+<g>
+<rect x="60" y="215" width="14" height="45" fill="#7a5a44"/>
+<polygon points="67,90 25,160 67,160" fill="#2e6b57"/><polygon points="67,90 109,160 67,160" fill="#4f9a78"/>
+<polygon points="67,130 15,210 67,210" fill="#2e6b57"/><polygon points="67,130 119,210 67,210" fill="#4f9a78"/>
+<polygon points="67,175 5,250 67,250" fill="#2e6b57"/><polygon points="67,175 129,250 67,250" fill="#4f9a78"/>
+<path d="M67 90 L82 115 Q74 110 67 118 Q60 110 52 115 Z" fill="#fbfdff"/>
+<path d="M67 130 L88 162 Q78 154 67 164 Q56 154 46 162 Z" fill="#fbfdff"/>
+<path d="M67 175 L92 205 Q80 198 67 208 Q54 198 42 205 Z" fill="#fbfdff"/>
+</g>
+<!-- drzewo prawe -->
+<g>
+<rect x="331" y="225" width="14" height="40" fill="#7a5a44"/>
+<polygon points="338,120 300,180 338,180" fill="#2e6b57"/><polygon points="338,120 376,180 338,180" fill="#4f9a78"/>
+<polygon points="338,155 290,225 338,225" fill="#2e6b57"/><polygon points="338,155 386,225 338,225" fill="#4f9a78"/>
+<polygon points="338,195 280,260 338,260" fill="#2e6b57"/><polygon points="338,195 396,260 338,260" fill="#4f9a78"/>
+<path d="M338 120 L352 143 Q345 138 338 146 Q331 138 324 143 Z" fill="#fbfdff"/>
+<path d="M338 195 L362 224 Q350 216 338 226 Q326 216 314 224 Z" fill="#fbfdff"/>
+</g>
+<!-- ziemia -->
+<path d="M0 262 Q100 240 200 258 Q300 275 400 250 L400 400 L0 400 Z" fill="#fbfdff"/>
+<path d="M0 300 Q60 290 120 305 Q60 320 0 318 Z" fill="#d9e6f2"/>
+<path d="M290 330 Q350 315 400 322 L400 352 Q340 350 290 330 Z" fill="#d9e6f2"/>
+<ellipse cx="200" cy="378" rx="120" ry="16" fill="#d9e6f2"/>
+<!-- ciało -->
+<ellipse cx="200" cy="305" rx="92" ry="78" fill="#8f5b2c"/>
+<path d="M200 227 A92 78 0 0 0 200 383 A70 78 0 0 1 200 227 Z" fill="#6b4220"/>
+<ellipse cx="205" cy="318" rx="52" ry="48" fill="#b07a45"/>
+<!-- łapy -->
+<ellipse cx="130" cy="300" rx="26" ry="44" transform="rotate(20 130 300)" fill="#6b4220"/>
+<ellipse cx="272" cy="300" rx="26" ry="44" transform="rotate(-20 272 300)" fill="#8f5b2c"/>
+<ellipse cx="150" cy="366" rx="38" ry="22" fill="#6b4220"/>
+<ellipse cx="252" cy="366" rx="38" ry="22" fill="#8f5b2c"/>
+<ellipse cx="148" cy="370" rx="18" ry="12" fill="#e8cfa6"/>
+<ellipse cx="254" cy="370" rx="18" ry="12" fill="#e8cfa6"/>
+<!-- głowa -->
+<circle cx="152" cy="128" r="25" fill="#6b4220"/><circle cx="248" cy="128" r="25" fill="#8f5b2c"/>
+<circle cx="152" cy="130" r="13" fill="#e0a07a"/><circle cx="248" cy="130" r="13" fill="#e0a07a"/>
+<circle cx="200" cy="178" r="62" fill="#8f5b2c"/>
+<path d="M200 116 A62 62 0 0 0 200 240 A46 62 0 0 1 200 116 Z" fill="#6b4220"/>
+<path d="M163 128 Q200 98 238 128 Q226 120 214 124 Q200 112 186 124 Q174 120 163 128 Z" fill="#fbfdff"/>
+<ellipse cx="200" cy="202" rx="34" ry="25" fill="#e8cfa6"/>
+<ellipse cx="200" cy="190" rx="13" ry="9" fill="#33261d"/>
+<circle cx="176" cy="165" r="8" fill="#33261d"/><circle cx="224" cy="165" r="8" fill="#33261d"/>
+<!-- szalik -->
+<path d="M140 228 Q200 255 260 228 L264 250 Q200 280 136 250 Z" fill="#d94848"/>
+<path d="M160 238 L170 242 L167 262 L156 258 Z M196 245 L206 245 L206 266 L196 266 Z M232 241 L242 237 L246 257 L235 261 Z" fill="#a83434"/>
+<path d="M232 252 L256 250 L262 300 L238 304 Z" fill="#d94848"/>
+<path d="M235 270 L259 268 L260 280 L236 282 Z" fill="#a83434"/>
+<path d="M238 304 L262 300 L264 310 L240 314 Z" fill="#a83434"/>
+</svg>

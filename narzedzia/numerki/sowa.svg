@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<rect width="400" height="400" fill="#1f2d5a"/>
+<circle cx="300" cy="90" r="80" fill="#2d3f78"/>
+<circle cx="300" cy="90" r="48" fill="#f7e9a0"/>
+<circle cx="285" cy="80" r="9" fill="#e6d580"/><circle cx="315" cy="105" r="7" fill="#e6d580"/>
+<g fill="#f7e9a0"><circle cx="50" cy="50" r="6"/><circle cx="130" cy="90" r="5"/><circle cx="80" cy="170" r="6"/><circle cx="190" cy="40" r="6"/><circle cx="370" cy="210" r="6"/></g>
+<!-- gałąź -->
+<path d="M0 320 Q200 300 400 335 L400 360 Q200 330 0 348 Z" fill="#6b4a33"/>
+<path d="M0 334 Q200 316 400 349 L400 360 Q200 330 0 348 Z" fill="#4c3324"/>
+<path d="M330 330 Q360 300 395 300 Q370 312 352 338 Z" fill="#6b4a33"/>
+<ellipse cx="372" cy="292" rx="20" ry="9" transform="rotate(-20 372 292)" fill="#3f7d5c"/>
+<ellipse cx="40" cy="315" rx="22" ry="9" transform="rotate(15 40 315)" fill="#3f7d5c"/>
+<ellipse cx="60" cy="300" rx="18" ry="8" transform="rotate(-25 60 300)" fill="#5aa07a"/>
+<!-- ciało sowy -->
+<ellipse cx="200" cy="230" rx="88" ry="100" fill="#8a6a4f"/>
+<path d="M200 130 A88 100 0 0 0 200 330 A60 100 0 0 1 200 130 Z" fill="#6e523c"/>
+<ellipse cx="200" cy="255" rx="55" ry="70" fill="#d8c09a"/>
+<g fill="#b89c74">
+<path d="M170 230 q8 10 16 0 q-8 6 -16 0Z" transform="translate(0 0) scale(1)"/>
+<path d="M165 225 Q175 240 185 225 Q175 233 165 225Z"/><path d="M195 225 Q205 240 215 225 Q205 233 195 225Z"/><path d="M225 225 Q235 240 245 225 Q235 233 225 225Z"/>
+<path d="M180 255 Q190 270 200 255 Q190 263 180 255Z"/><path d="M210 255 Q220 270 230 255 Q220 263 210 255Z"/>
+<path d="M165 285 Q175 300 185 285 Q175 293 165 285Z"/><path d="M195 285 Q205 300 215 285 Q205 293 195 285Z"/><path d="M225 285 Q235 300 245 285 Q235 293 225 285Z"/>
+</g>
+<!-- skrzydła -->
+<path d="M118 200 Q90 270 130 320 Q150 270 140 200 Z" fill="#5a4231"/>
+<path d="M282 200 Q310 270 270 320 Q250 270 260 200 Z" fill="#6e523c"/>
+<!-- uszy i głowa -->
+<polygon points="130,120 140,70 175,110" fill="#6e523c"/>
+<polygon points="270,120 260,70 225,110" fill="#8a6a4f"/>
+<circle cx="163" cy="160" r="40" fill="#efe2c6"/><circle cx="237" cy="160" r="40" fill="#efe2c6"/>
+<circle cx="163" cy="160" r="26" fill="#f2b632"/><circle cx="237" cy="160" r="26" fill="#f2b632"/>
+<circle cx="163" cy="160" r="14" fill="#1b1b24"/><circle cx="237" cy="160" r="14" fill="#1b1b24"/>
+<polygon points="200,180 188,196 200,218 212,196" fill="#e8892f"/>
+<!-- szpony -->
+<g fill="#e8892f"><ellipse cx="175" cy="328" rx="16" ry="8"/><ellipse cx="225" cy="328" rx="16" ry="8"/></g>
+</svg>

@@ -1,0 +1,78 @@
+// Bystrzaki – duże obrazki "koloruj po numerkach" (dane: numerki-duze.json)
+(function(){
+var D=null,ORD=[],B=null,FREEB=2,KEY="bystrzaki-numerki-duze";
+function $(i){return document.getElementById(i)}
+function hex(c){return[parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]}
+function decode(p){if(p.reg)return;var b=atob(p.rle),u=new Uint16Array(b.length/2);for(var i=0;i<u.length;i++)u[i]=b.charCodeAt(2*i)|(b.charCodeAt(2*i+1)<<8);
+ var n=p.n,reg=new Uint16Array(n*n),k=0;for(var j=0;j<u.length;j+=2){reg.fill(u[j],k,k+u[j+1]);k+=u[j+1]}
+ var ed=new Uint8Array(n*n);for(var y=0;y<n;y++)for(var x=0;x<n;x++){var i2=y*n+x,r=reg[i2];if((x+1<n&&reg[i2+1]!==r)||(y+1<n&&reg[i2+n]!==r)||(x>0&&reg[i2-1]!==r)||(y>0&&reg[i2-n]!==r))ed[i2]=1}
+ p.reg=reg;p.ed=ed;p.rgb=p.pal.map(hex);
+ p.cnt=p.pal.map(function(){return 0});p.rc.forEach(function(c){p.cnt[c]++});
+ if(p.ink){var im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(p.ink);p.inkImg=im;im.onload=function(){if(B&&B.p===p)draw()}}}
+function saved(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
+function store(id,f){var s=saved();s[id]=f;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function stateOf(id,p){var s=saved()[id],f=new Uint8Array(p.rc.length);if(s)for(var i=0;i<s.length&&i<f.length;i++)f[i]=s.charCodeAt(i)===49?1:0;return f}
+function pack(f){var s="";for(var i=0;i<f.length;i++)s+=f[i]?"1":"0";return s}
+function paintBase(p,filled,sel,full){var n=p.n,cv=document.createElement("canvas");cv.width=cv.height=n;var cx=cv.getContext("2d"),im=cx.createImageData(n,n),d=im.data;
+ for(var i=0,o=0;i<n*n;i++,o+=4){var r=p.reg[i],c,f=filled[r]||full;
+  if(f){c=p.rgb[p.rc[r]];if(p.ed[i]&&!full){d[o]=c[0]*.8;d[o+1]=c[1]*.8;d[o+2]=c[2]*.8}else{d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2]}}
+  else if(p.ed[i]){d[o]=120;d[o+1]=124;d[o+2]=140}
+  else if(p.rc[r]===sel){d[o]=196;d[o+1]=201;d[o+2]=214}
+  else{d[o]=d[o+1]=d[o+2]=255}
+  d[o+3]=255}
+ cx.putImageData(im,0,0);return cv}
+// --- menu ---
+window.bMenu=function(){var el=$("bigs");if(!el)return;
+ if(!D){fetch("numerki-duze.json").then(function(r){return r.json()}).then(function(j){D=j;ORD=Object.keys(j);bMenu()}).catch(function(){el.innerHTML="<p>Nie udało się wczytać obrazków.</p>"});return}
+ var s=saved();el.innerHTML=ORD.map(function(id,i){var p=D[id];return'<button class="pic" onclick="big('+i+')"><canvas id="th'+i+'" width="240" height="240"></canvas>'+p.t+(s[id]&&s[id].indexOf("0")<0?'<span class="done">⭐</span>':'')+'</button>'}).join("");
+ ORD.forEach(function(id,i){var p=D[id];setTimeout(function(){decode(p);var f=stateOf(id,p),any=f.some?false:false;for(var k=0;k<f.length;k++)if(f[k])any=true;
+  var cv=$("th"+i);if(!cv)return;var cx=cv.getContext("2d");cx.imageSmoothingQuality="high";cx.drawImage(paintBase(p,f,-1,!any&&false),0,0,240,240);if(p.inkImg){var go=function(){cx.drawImage(p.inkImg,0,0,240,240)};if(p.inkImg.complete)go();else p.inkImg.addEventListener("load",go)}},30*i)})};
+// --- gra ---
+window.big=function(i){if(i>=FREEB&&window.BystrzakiPremium&&BystrzakiPremium.on&&!BystrzakiPremium.state.ok)return;
+ var id=ORD[i],p=D[id];decode(p);B={id:id,p:p,f:stateOf(id,p),sel:0,z:1};
+ for(var c=0;c<p.pal.length;c++)if(!cdone(c)){B.sel=c;break}
+ $("menu").classList.add("hide");$("play2").classList.remove("hide");$("bttl").textContent=p.t;$("bwin").textContent="";scrollTo(0,0);
+ bpal();draw();prog();say("Wybierz kolor i dotykaj szarych pól z tym numerkiem. Możesz przybliżyć obrazek.")};
+window.bState=function(){return B};
+window.bClose=function(){B=null;$("play2").classList.add("hide");$("menu").classList.remove("hide");bMenu()};
+function cdone(c){var p=B.p;for(var r=0;r<p.rc.length;r++)if(p.rc[r]===c&&!B.f[r])return false;return true}
+function bpal(){var p=B.p;$("bpal").innerHTML=p.pal.map(function(c,i){var l=hex(c),dark=(l[0]*.3+l[1]*.59+l[2]*.11)<120;
+ return'<button class="pc'+(i===B.sel?' sel':'')+(cdone(i)?' fin':'')+'" style="background:'+c+';color:'+(dark?'#fff':'#2b2d42')+'" onclick="bPick('+i+')">'+(i+1)+'</button>'}).join("");
+ var s=$("bpal").querySelector(".sel");if(s&&s.scrollIntoView)try{s.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}}
+window.bPick=function(i){B.sel=i;bpal();draw();say(i+1)};
+function prog(){var n=0;for(var i=0;i<B.f.length;i++)n+=B.f[i];$("bpg").style.width=(n/B.f.length*100)+"%"}
+function draw(){if(!B)return;var p=B.p,cv=$("bcv"),wrap=$("bwrap"),W=wrap.clientWidth||360,css=W*B.z,dpr=Math.min(window.devicePixelRatio||1,3),px=Math.min(Math.round(css*dpr),4096);
+ cv.style.width=css+"px";cv.style.height=css+"px";if(cv.width!==px){cv.width=cv.height=px}
+ var cx=cv.getContext("2d"),all=true;for(var i=0;i<B.f.length;i++)if(!B.f[i]){all=false;break}
+ cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality="high";cx.drawImage(paintBase(p,B.f,B.sel,all),0,0,px,px);
+ if(p.inkImg&&p.inkImg.complete)cx.drawImage(p.inkImg,0,0,px,px);
+ if(all)return;var k=px/p.n;cx.textAlign="center";cx.textBaseline="middle";
+ for(var r=0;r<p.rc.length;r++){if(B.f[r])continue;var L=p.lab[r],fs=Math.min(L[2]*1.15*k,26*dpr*B.z,40*dpr);if(fs<7*dpr)continue;
+  cx.font="700 "+fs+"px 'Baloo 2',sans-serif";cx.fillStyle=p.rc[r]===B.sel?"#1b1d2e":"#7a7f94";cx.fillText(p.rc[r]+1,L[0]*k,L[1]*k+fs*.05)}}
+window.bZoom=function(m){if(!B)return;var w=$("bwrap"),ox=(w.scrollLeft+w.clientWidth/2)/(w.clientWidth*B.z),oy=(w.scrollTop+w.clientHeight/2)/(w.clientWidth*B.z);
+ B.z=m?Math.max(1,Math.min(5,B.z*m)):1;draw();w.scrollLeft=ox*w.clientWidth*B.z-w.clientWidth/2;w.scrollTop=oy*w.clientWidth*B.z-w.clientHeight/2};
+function tap(ev){if(!B)return;var cv=$("bcv"),rc=cv.getBoundingClientRect(),p=B.p,x=Math.floor((ev.clientX-rc.left)/rc.width*p.n),y=Math.floor((ev.clientY-rc.top)/rc.height*p.n);
+ if(x<0||y<0||x>=p.n||y>=p.n)return;var r=p.reg[y*p.n+x];if(B.f[r])return;
+ if(p.rc[r]!==B.sel){var L=p.lab[r],k=rc.width/p.n;
+  // mały obszar obok – sprawdź sąsiadów (palec jest gruby)
+  var best=-1;for(var dy=-6;dy<=6&&best<0;dy+=3)for(var dx=-6;dx<=6;dx+=3){var xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=p.n||yy>=p.n)continue;var r2=p.reg[yy*p.n+xx];if(!B.f[r2]&&p.rc[r2]===B.sel){best=r2;break}}
+  if(best<0){if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}say("To pole ma numerek "+(p.rc[r]+1));return}r=best}
+ B.f[r]=1;store(B.id,pack(B.f));prog();
+ if(cdone(B.sel)){var nx=-1;for(var c=1;c<=p.pal.length;c++){var cc=(B.sel+c)%p.pal.length;if(!cdone(cc)){nx=cc;break}}
+  if(nx<0){draw();bpal();$("bwin").textContent="🎉 Brawo! Obrazek gotowy! ⭐";say("Brawo! Pięknie pomalowany obrazek!");if(window.BZProfil&&BZProfil.star)try{BZProfil.star(3)}catch(e){}return}
+  say("Kolor "+(B.sel+1)+" gotowy! Teraz kolor "+(nx+1));B.sel=nx;bpal()}
+ draw()}
+window.bHint=function(){if(!B)return;var p=B.p,w=$("bwrap");for(var r=0;r<p.rc.length;r++)if(!B.f[r]&&p.rc[r]===B.sel){if(B.z<2.2){B.z=2.5;draw()}
+  var L=p.lab[r],k=w.clientWidth*B.z/p.n;w.scrollLeft=L[0]*k-w.clientWidth/2;w.scrollTop=L[1]*k-w.clientHeight/2;say("Tutaj!");return}};
+// dotyk: tap + szczypanie
+var pts={},pinch=null,downAt=null;
+function init(){var cv=$("bcv");if(!cv)return;
+ cv.addEventListener("pointerdown",function(e){pts[e.pointerId]={x:e.clientX,y:e.clientY};downAt={x:e.clientX,y:e.clientY,t:Date.now(),n:Object.keys(pts).length};
+  var k=Object.keys(pts);if(k.length===2){var a=pts[k[0]],b=pts[k[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:B?B.z:1}}});
+ cv.addEventListener("pointermove",function(e){if(!pts[e.pointerId])return;pts[e.pointerId]={x:e.clientX,y:e.clientY};var k=Object.keys(pts);
+  if(pinch&&k.length===2&&B){var a=pts[k[0]],b=pts[k[1]],d=Math.hypot(a.x-b.x,a.y-b.y),nz=Math.max(1,Math.min(5,pinch.z*d/pinch.d));if(Math.abs(nz-B.z)>.08)bZoom(nz/B.z);e.preventDefault()}});
+ function up(e){var one=downAt&&downAt.n===1&&Object.keys(pts).length===1&&Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y)<10&&Date.now()-downAt.t<600;delete pts[e.pointerId];if(Object.keys(pts).length<2)pinch=null;if(one)tap(e)}
+ cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",function(e){delete pts[e.pointerId];pinch=null;downAt=null});
+ addEventListener("resize",function(){if(B)draw()})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){init();bMenu()});else{init();bMenu()}
+})();
