@@ -108,14 +108,14 @@ var P=[
  ['<circle cx="200" cy="298" r="72"/>',2,200,320],
  ['<circle cx="200" cy="198" r="54"/>',2,175,225],
  ['<circle cx="200" cy="118" r="40"/>',2,180,135],
- ['<rect x="152" y="80" width="96" height="11"/>',3,120,86,12],
+ ['<rect x="152" y="80" width="96" height="11"/>',3,200,86,11],
  ['<rect x="171" y="36" width="58" height="46"/>',3,200,60],
  ['<rect x="160" y="150" width="80" height="17"/>',4,180,159,12],
  ['<rect x="216" y="160" width="18" height="44"/>',4,225,188,12],
  ['<polygon points="202,116 248,126 202,132"/>',5,222,125,11],
- ['<circle cx="200" cy="200" r="8"/>',3,200,201,10],
- ['<circle cx="200" cy="226" r="8"/>',3,200,227,10],
- ['<circle cx="200" cy="282" r="9"/>',3,200,283,10]],fx:'<circle cx="187" cy="108" r="4" fill="#2b2d42"/><circle cx="213" cy="108" r="4" fill="#2b2d42"/>'},
+ ['<circle cx="200" cy="198" r="10"/>',3,200,199,11],
+ ['<circle cx="200" cy="228" r="10"/>',3,200,229,11],
+ ['<circle cx="200" cy="282" r="11"/>',3,200,283,11]],fx:'<circle cx="187" cy="108" r="4" fill="#2b2d42"/><circle cx="213" cy="108" r="4" fill="#2b2d42"/>'},
 {n:"Choinka",c:["#cdb4db","#2a9d8f","#ffd166","#ef476f","#4cc9f0","#8d5524","#e9c46a","#9b5de5"],r:[
  ['<rect x="0" y="0" width="400" height="320"/>',1,50,60],
  ['<rect x="0" y="320" width="400" height="80"/>',7,200,380],
@@ -159,8 +159,8 @@ var P=[
  ['<ellipse cx="242" cy="232" rx="45" ry="40"/>',3,250,240],
  ['<circle cx="160" cy="160" r="14"/>',5,160,161,11],['<circle cx="240" cy="160" r="14"/>',5,240,161,11],
  ['<ellipse cx="200" cy="190" rx="12" ry="72"/>',4,200,215,11],
- ['<circle cx="330" cy="310" r="18"/>',7,330,290,11],['<circle cx="352" cy="330" r="18"/>',7,374,330,11],
- ['<circle cx="330" cy="350" r="18"/>',7,330,372,11],['<circle cx="308" cy="330" r="18"/>',7,286,330,11],
+ ['<circle cx="330" cy="310" r="18"/>',7,330,300,11],['<circle cx="352" cy="330" r="18"/>',7,361,330,11],
+ ['<circle cx="330" cy="350" r="18"/>',7,330,361,11],['<circle cx="308" cy="330" r="18"/>',7,299,330,11],
  ['<circle cx="330" cy="330" r="11"/>',5,330,331,10]]}
 ];
 var FREE=2,mode=0,cur=null,sel=1,st,lab;
@@ -175,9 +175,11 @@ function pic(i){if(i>=FREE&&window.BystrzakiPremium&&!BystrzakiPremium.state.ok&
  cur=P[i];cur.i=i;st=cur.r.map(function(){return 0});lab=cur.r.map(function(r){return mode?expr(r[1]):String(r[1])});
  $("menu").classList.add("hide");$("play").classList.remove("hide");$("ttl").textContent=cur.n;$("win").textContent="";
  var h='<svg viewBox="0 0 400 400">';cur.r.forEach(function(r,k){h+=r[0].replace("/>",' class="rg" data-k="'+k+'" fill="#fff"/>')});
- h+=(cur.fx||"");cur.r.forEach(function(r,k){h+='<text id="t'+k+'" x="'+r[2]+'" y="'+r[3]+'" style="font-size:'+(mode?Math.max(r[4]||17,14):(r[4]||20))+'px">'+lab[k]+'</text>'});
+ h+='<g style="pointer-events:none">'+(cur.fx||"")+'</g>';cur.r.forEach(function(r,k){h+='<text id="t'+k+'" x="'+r[2]+'" y="'+r[3]+'" style="font-size:'+(mode?Math.max(r[4]||17,14):(r[4]||20))+'px">'+lab[k]+'</text>'});
  $("board").innerHTML=h+'</svg>';
- $("board").querySelectorAll(".rg").forEach(function(e){e.addEventListener("click",function(){paint(+e.dataset.k,e)})});
+ $("board").querySelector("svg").addEventListener("click",function(ev){var e=ev.target.closest&&ev.target.closest(".rg");if(!e)return;var k=+e.dataset.k;
+  if(!st[k]&&cur.r[k][1]!==sel){for(var d=6;d<=18&&k===+e.dataset.k;d+=6)for(var a=0;a<8;a++){var o=document.elementFromPoint(ev.clientX+Math.cos(a*.785)*d,ev.clientY+Math.sin(a*.785)*d),g=o&&o.closest&&o.closest(".rg");if(g&&!st[+g.dataset.k]&&cur.r[+g.dataset.k][1]===sel){k=+g.dataset.k;e=g;break}}}
+  paint(k,e)});
  sel=1;pal();prog();say(mode?"Policz wynik i pomaluj pole kolorem z tym numerem.":"Wybierz kolor i pomaluj pola z tym samym numerkiem.")}
 function pal(){$("pal").innerHTML=cur.c.map(function(c,i){var n=i+1,f=cur.r.every(function(r,k){return r[1]!==n||st[k]});return'<button class="pc'+(n===sel?' sel':'')+(f?' fin':'')+'" style="background:'+c+'" onclick="pick('+n+')">'+n+'</button>'}).join("")}
 function pick(n){sel=n;pal();say(n)}
