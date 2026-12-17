@@ -58,6 +58,8 @@ input[type=email],input[type=text]{width:100%;box-sizing:border-box;font:17px sy
 <script>
 (function(){
 var P={m:{n:"Premium – miesiąc (31 dni)",c:"14,99 zł",a:1499},y:{n:"Premium – rok (366 dni)",c:"99,00 zł",a:9900}};
+var XM=Date.now()>=Date.parse('2026-12-18T00:00:00+01:00')&&Date.now()<Date.parse('2026-12-25T00:00:00+01:00');if(XM){P.m.c="12,74 zł <s style=\"opacity:.6;font-weight:400\">14,99 zł</s>";P.m.a=1274;P.y.c="84,15 zł <s style=\"opacity:.6;font-weight:400\">99,00 zł</s>";P.y.a=8415;
+ document.querySelector("#pm .price").innerHTML="12,74 zł<br><small style=\"color:#b3261e\">−15% 🎄</small>";document.querySelector("#py .price").innerHTML="84,15 zł<br><small style=\"color:#b3261e\">−15% 🎄</small>"}
 var q=new URLSearchParams(location.search).get("p");if(!P[q])q="y";
 function sel(v){document.querySelectorAll('input[name=p]').forEach(function(r){r.checked=r.value===v;r.closest('.plan').classList.toggle('on',r.checked)});document.getElementById('sp').textContent=P[v].n;document.getElementById('sc').innerHTML='<b>'+P[v].c+'</b>';q=v}
 document.querySelectorAll('input[name=p]').forEach(function(r){r.onchange=function(){sel(r.value)}});sel(q);
