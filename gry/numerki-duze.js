@@ -41,7 +41,17 @@ window.setLv=function(l){LV=l;try{localStorage.setItem("bystrzaki-numerki-lv2",l
 function lvBar(){[1,2,3].forEach(function(l){var b=$("lv"+l);if(b)b.classList.toggle("on",l===LV)})}
 function sfx(){return LV<3?"_l"+LV:""}
 var SETS={fotos:{dir:"numerki-foto",fn:"foto",I:null},swieta:{dir:"numerki-swieta",fn:"swieta",I:null},zwierzeta:{dir:"numerki-zwierzeta",fn:"zwierz",I:null}};
-function openSet(S,i){if(i>=FREEB&&window.BystrzakiPremium&&BystrzakiPremium.on&&!BystrzakiPremium.state.ok)return;var it=S.I[i],id=S.fn+"_"+it.k+sfx(),ck="p"+LV;
+function askLv(S,i){var it=S.I[i],o=document.createElement("div");o.id="bzlv";
+ o.style.cssText="position:fixed;inset:0;z-index:10030;background:rgba(30,30,60,.55);display:flex;align-items:center;justify-content:center;padding:16px";
+ var L=[[1,"⭐","Łatwy","duże pola","#d3f9e8",2,"#06d6a0"],[2,"⭐⭐","Średni","więcej pól","#fff3bf",4,"#ffb703"],[3,"⭐⭐⭐","Trudny","dużo małych pól","#ffe3e8",7,"#ef476f"]];
+ function grid(n,c){var w=60/n,r="";for(var y=0;y<n;y++)for(var x=0;x<n;x++)r+='<rect x="'+(x*w+1)+'" y="'+(y*w+1)+'" width="'+(w-2)+'" height="'+(w-2)+'" rx="'+Math.min(6,w/4)+'" fill="'+((x+y)%3===0?c:"#fff")+'" stroke="#2b2d42" stroke-width="1.5"/>';return '<svg viewBox="0 0 62 62" width="62" height="62">'+r+'</svg>'}
+ o.innerHTML='<div style="background:#fff;border-radius:26px;padding:16px;max-width:420px;width:100%;text-align:center;font-family:Baloo 2,system-ui"><img src="'+S.dir+'/'+it.k+'.jpg" style="width:120px;height:120px;border-radius:18px;object-fit:cover"><h2 style="margin:6px 0 2px">'+it.t+'</h2><p style="margin:0 0 10px;color:#6b7090">Wybierz poziom</p>'+
+  L.map(function(l){return '<button data-l="'+l[0]+'" style="display:flex;align-items:center;gap:12px;width:100%;margin:8px 0;border:none;border-radius:18px;padding:12px 14px;background:'+l[4]+';font:800 20px Baloo 2,system-ui;cursor:pointer;text-align:left;box-shadow:0 4px 0 rgba(0,0,0,.08)'+(l[0]===LV?';outline:4px solid #2b2d42':'')+'">'+grid(l[5],l[6])+'<span style="flex:1"><span style="font-size:26px;letter-spacing:2px">'+l[1]+'</span><br><small style="font:600 14px system-ui;color:#555">'+l[2]+' – '+l[3]+'</small></span></button>'}).join("")+
+  '<button data-x="1" style="margin-top:6px;border:none;background:none;font:700 15px system-ui;color:#6b7090;cursor:pointer">Anuluj</button></div>';
+ document.body.appendChild(o);say("Wybierz poziom. Duże kwadraty są łatwe, małe kwadraciki są trudne.");
+ o.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(e.target===o||(b&&b.dataset.x)){o.remove();return}if(!b||!b.dataset.l)return;o.remove();LV=+b.dataset.l;say(["","Łatwy","Średni","Trudny"][LV]);try{localStorage.setItem("bystrzaki-numerki-lv2",LV)}catch(x){}lvBar();go(S,i)})}
+function openSet(S,i){if(i>=FREEB&&window.BystrzakiPremium&&BystrzakiPremium.on&&!BystrzakiPremium.state.ok)return;askLv(S,i)}
+function go(S,i){var it=S.I[i],id=S.fn+"_"+it.k+sfx(),ck="p"+LV;
  if(it[ck])return openP(id,it[ck]);var el=$(S.el).children[i];if(el)el.style.opacity=.5;
  fetch(S.dir+"/"+it.k+sfx()+".json?v=2").then(function(r){return r.json()}).then(function(p){p.hd=S.dir+"/"+it.k+"_hd.jpg";it[ck]=p;if(el)el.style.opacity=1;openP(id,p)}).catch(function(){if(el)el.style.opacity=1;alert("Nie udało się wczytać obrazka. Sprawdź internet.")})}
 function sMenu(key){var S=SETS[key];S.el=key;var el=$(key);if(!el)return;
