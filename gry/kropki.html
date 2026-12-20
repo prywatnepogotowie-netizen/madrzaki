@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="../profil.js?v=3"></script>
-<script src="../premium.js"></script>
+<script src="../premium.js?v=2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Połącz kropki – rysowanie po numerkach dla dzieci – Bystrzaki</title>
 <meta name="description" content="Łącz kropki po numerkach i odkryj obrazek: gwiazda, domek, rybka, rakieta, motyl i więcej. Poziomy do 10, 20 i 30.">
@@ -105,6 +105,6 @@ function draw(glow){var sh=SH[G.i];cx.clearRect(0,0,S,S);
 function win(){var sh=SH[G.i],s=lv+(G.miss<3?2:1);star(s);ls("bystrzaki-kropki-d"+G.i,"1");var f=document.getElementById("fb");f.className="fb ok";f.innerHTML="🏆 To "+sh.n.toLowerCase()+"! +"+s+" ⭐<div class='row'><button class='btn main' onclick='start((G.i+1)%SH.length)'>▶ Następny obrazek</button><button class='btn' onclick='menu()'>🏠 Menu</button></div>";say("Brawo! To "+sh.n.toLowerCase()+"!")}
 menu();
 </script>
-<script src="../glos.js?v=3"></script>
+<script src="../glos.js?v=4"></script>
 </body>
 </html>

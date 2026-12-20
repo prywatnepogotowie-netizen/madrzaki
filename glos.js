@@ -23,7 +23,7 @@
  // ---- Nagrany głos Cioci Mądrali (Google Chirp HD), z plików /glos/ ----
  var BASE=(document.currentScript&&document.currentScript.src||"").replace(/glos\.js.*$/,"")||"/";
  var MAN=null,SH={},SHL={},NSH=32,AU=null,Q=[],CUR=null,GEN=0;
- function recOn(){return !cfg.sys}
+ function recOn(){return !cfg.sys&&!window.BZ_JEDEN_GLOS}
  function nrm(t){return String(t||"").replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{2B00}-\u{2BFF}]/gu,"").replace(/\s+/g," ").trim()}
  function sents(t){return nrm(t).replace(/([.!?…])\s+/g,"$1\n").split("\n").map(function(x){return x.trim()}).filter(Boolean)}
  function hh(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return ("0000000"+h.toString(16)).slice(-8)}

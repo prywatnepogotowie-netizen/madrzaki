@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="../profil.js?v=3"></script>
-<script src="../premium.js"></script>
+<script src="../premium.js?v=2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Usłysz liczbę – gra dla dzieci, liczby ze słuchu – Bystrzaki</title>
 <meta name="description" content="Gra dla dzieci 4–9 lat: lektor mówi liczbę, a dziecko ją wskazuje albo wpisuje cyframi. Poziomy do 10, 20, 100 i 1000.">
@@ -100,6 +100,6 @@ function check(){if(!G.typed)return;if(+G.typed===G.n)win(document.getElementByI
 function end(){var s=G.ok+lv;star(s);app.innerHTML='<div class="panel"><div class="big">🏆</div><h2>'+G.ok+' / '+G.N+' za pierwszym razem</h2><p style="font-size:20px">+'+s+' ⭐</p><div class="row"><button class="btn main" onclick="start(M)">🔁 Jeszcze raz</button><button class="btn" onclick="menu()">🏠 Menu</button></div></div>';say(G.ok>=8?"Brawo! Świetnie słyszysz liczby!":"Dobra robota! Ćwiczymy dalej!")}
 menu();
 </script>
-<script src="../glos.js?v=3"></script>
+<script src="../glos.js?v=4"></script>
 </body>
 </html>
