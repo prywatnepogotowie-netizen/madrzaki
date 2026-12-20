@@ -15,7 +15,7 @@
   soroban:{t:["Tabliczka w rytmie"],fn:[/sTask\((\d+)\)/,3]},
   kalendarz:{t:["Ułóż miesiące","Pory roku"]},
   puzle:{t:["16 kawałków","25 kawałków","36 kawałków","49 kawałków"],fn:[/setLv\((2|3|4|5)\)/,0]},
-  rysuj:{fn:[/open_\('(kot|rakieta|serce|zamek|dino|morze|miasto|motyl)'\)/,0]},
+  rysuj:{fn:[/open_\('(kot|rakieta|serce|zamek|dino|morze|miasto|motyl|pantera|czarnapantera|hipo|tukan|nosorozec|jaszczurka|europa)'\)/,0]},
   szachy:{t:["Hetman","Król","Skoczek","Pionek","Bitwa pionków","Zagadki","Mini partia"]},
   zegar:{t:["Kwadranse","Co 5 minut"]},
   sklepik:{t:["Do 50 zł","Do 100 zł"]},
