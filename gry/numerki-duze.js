@@ -15,7 +15,9 @@ function decode(p){if(p.reg)return;var b=atob(p.rle),u=new Uint16Array(b.length/
  if(p.ink){var im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(p.ink);p.inkImg=im;im.onload=function(){if(B&&B.p===p)draw()}}}
 function saved(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
 function store(id,f){var s=saved();s[id]=f;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
-function stateOf(id,p){var s=saved()[id],f=new Uint8Array(p.rc.length);if(s&&s.length===f.length)for(var i=0;i<s.length&&i<f.length;i++)f[i]=s.charCodeAt(i)===49?1:0;return f}
+function stateOf(id,p){var s=saved()[id],f=new Uint8Array(p.rc.length);if(s&&s.length===f.length)for(var i=0;i<s.length&&i<f.length;i++)f[i]=s.charCodeAt(i)===49?1:0;
+ // malutkie plamki (za małe, żeby je znaleźć i dotknąć) kolorujemy od razu
+ if(p.lab)for(var j=0;j<f.length;j++)if(p.lab[j]&&p.lab[j][2]<7)f[j]=1;return f}
 function pack(f){var s="";for(var i=0;i<f.length;i++)s+=f[i]?"1":"0";return s}
 var BASE=null;
 // jedno płótno pomocnicze na całą grę – iPhone (Safari) blokuje rysowanie, gdy tworzymy za dużo płócien
