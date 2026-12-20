@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="../profil.js?v=3"></script>
-<script src="../premium.js?v=2"></script>
+<script src="../premium.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Zaprogramuj robota – programowanie dla dzieci – Bystrzaki</title>
 <meta name="description" content="Pierwsze programowanie dla dzieci 5–9 lat bez czytania: ułóż strzałki i doprowadź robota do baterii. 12 poziomów, lektor, gwiazdki.">
@@ -56,6 +56,13 @@ main{max-width:620px;margin:0 auto;padding:14px 14px 90px}
 input.name{font:800 24px "Baloo 2";padding:10px 14px;border-radius:14px;border:3px solid #c7cdf7;width:100%;max-width:300px;text-align:center}
 .hint{color:var(--muted);font-size:15px;text-align:center}
 #home{position:fixed;left:12px;bottom:12px;z-index:9999;background:#2b2d42;color:#fff;text-decoration:none;font:700 15px system-ui,sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+
+.room .grid{background:#8f7cff;gap:3px;width:min(100%,max(150px,calc(100vh - 560px)),520px)}.room .cell{background:repeating-conic-gradient(#7ec8f5 0 25%,#9fd8fb 0 50%) 0 0/50% 50%;border-radius:7px}
+.room .cell.fur{background:#a594ff}.room .cell.done{background:#c3f5df}
+.cmd.act{background:#b8e0ff!important;box-shadow:0 3px 0 #6aa9d8!important}
+.acts{display:flex;gap:6px;justify-content:center;margin-top:6px}.acts button{border:none;border-radius:14px;background:#b8e0ff;font:800 16px "Baloo 2";padding:8px 10px;cursor:pointer;box-shadow:0 4px 0 #6aa9d8;color:#2b2d42}
+.bag{text-align:center;font-size:16px;color:#2b2d42;margin-top:4px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 14px}.mode button{border:none;border-radius:22px;padding:14px 8px;font:800 19px "Baloo 2";cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.14);color:#2b2d42}.mode button span{display:block;font-size:44px}
 </style>
 </head>
 <body>
@@ -78,10 +85,10 @@ var app=document.getElementById("app"),L=null,prog=[],busy=false,AUTO=null;
 var REP_FROM=8;
 function rname(){return RNAME||"Robocik"}
 function cap(){return L&&LV[L.i].lim||16}
-function menu(){clearTimeout(AUTO);app.classList.remove("play");document.body.classList.remove("playing");try{speechSynthesis.cancel()}catch(e){}
+function menu(){clearTimeout(AUTO);app.classList.remove("play");app.classList.remove("room");document.body.classList.remove("playing");try{speechSynthesis.cancel()}catch(e){}
  if(!RNAME){naming();return;}
  var nx=0;while(nx<LV.length-1&&done.indexOf(nx)>-1)nx++;
- var h=(done.length?'<div class="row"><button class="btn main" style="font-size:20px" onclick="level('+nx+')">▶ Kontynuuj – poziom '+(nx+1)+'</button></div>':'')+'<p class="hint" style="font-size:19px;color:#2b2d42">🤖 '+rname()+' potrzebuje baterii 🔋! Wybierz poziom:</p><div class="levels">';
+ var h='<div class="mode"><button style="background:#d9d3ff" onclick="say(\'Bateria. Strzałki na planszy.\')"><span>🔋</span>Bateria</button><button style="background:#ffe0f0" onclick="pMenu()"><span>🏠</span>Przygody w pokoju <small style="display:block;font:600 13px system-ui">nowe! klucz, drzwi, przyjaciele</small></button></div>'+(done.length?'<div class="row"><button class="btn main" style="font-size:20px" onclick="level('+nx+')">▶ Kontynuuj – poziom '+(nx+1)+'</button></div>':'')+'<p class="hint" style="font-size:19px;color:#2b2d42">🤖 '+rname()+' potrzebuje baterii 🔋! Wybierz poziom:</p><div class="levels">';
  LV.forEach(function(_,i){var unlocked=i===0||done.indexOf(i-1)>-1||done.indexOf(i)>-1;h+='<button class="'+(done.indexOf(i)>-1?"done":"")+(unlocked?"":" lock")+'" '+(unlocked?'onclick="level('+i+')"':'onclick="say(\'Najpierw przejdź poprzedni poziom\')"')+'>'+(unlocked?(i+1):"🔒")+'</button>'});
  h+='</div><p class="hint">Poziomy 1–8: plansza 5×5 · 9–12: większa plansza i powtórzenia · 13–16: zbieranie gwiazdek ⭐ · 17–20: mało klocków, trzeba użyć powtórzeń.</p><div class="row"><button class="btn" onclick="naming()">✏️ Zmień imię robota</button></div>'+
  '<div class="parent">👨‍👩‍👧 <b>Dla rodzica:</b> to pierwsze programowanie, bez czytania. Dziecko układa najpierw cały „program” ze strzałek, a dopiero potem robot go wykonuje. Od poziomu 9 jest przycisk powtórzeń (×2, ×3, ×4), czyli pierwsza „pętla”. Od poziomu 13 robot musi zebrać gwiazdki przed baterią, a od 17 program może mieć tylko kilka klocków. Uczy to planowania, kolejności i szukania błędów („debugowania”). Jeśli robot nie doszedł, zapytaj: „Który krok był zły?”</div>';
@@ -92,7 +99,7 @@ function naming(){app.classList.remove("play");
  '</div><div class="row"><button class="btn main" onclick="saveName()">✅ Gotowe</button></div></div>';
  say("Jak ma się nazywać Twój robot? Wpisz imię albo wybierz jedno z podpowiedzi.");}
 function saveName(){var v=document.getElementById("nm").value.trim();RNAME=v||"Robocik";ls("bystrzaki-robot-name",RNAME);say("Cześć! Jestem "+RNAME+"! Pomożesz mi znaleźć baterię?");menu();}
-function level(i){clearTimeout(AUTO);var m=LV[i].m;L={i:i,n:m.length,map:m.map(function(r){return r.split("")}),stars:0};prog=[];busy=false;
+function level(i){clearTimeout(AUTO);app.classList.remove("room");var m=LV[i].m;L={i:i,n:m.length,map:m.map(function(r){return r.split("")}),stars:0};prog=[];busy=false;
  for(var r=0;r<L.n;r++)for(var c=0;c<L.n;c++){if(L.map[r][c]==="R"){L.r=r;L.c=c;L.sr=r;L.sc=c;L.map[r][c]="."}if(L.map[r][c]==="*")L.stars++}
  L.got={};draw();
  var t=i===0?"Ułóż strzałki, żeby robot doszedł do baterii. Potem naciśnij start!":"Poziom "+(i+1)+". Ułóż program i naciśnij start.";
@@ -137,6 +144,63 @@ function finish(win,wall){busy=false;var fb=document.getElementById("fb");
   if(!last){var nxt=L.i+1;AUTO=setTimeout(function(){level(nxt)},3200)}}
  else{var miss=L.stars&&Object.keys(L.got).length<L.stars;fb.textContent=wall?"🧱 Ściana! Popraw program.":(miss?"⭐ Najpierw zbierz wszystkie gwiazdki!":"Robot się zatrzymał. Jeszcze kawałek!");
   if(!wall)say(miss?"Najpierw zbierz wszystkie gwiazdki!":"Robot nie doszedł do baterii. Dodaj albo popraw strzałki.");}}
+
+// ===== Przygody w pokoju: polecenia „idź”, „weź”, „otwórz drzwi” =====
+var PLV=[
+ {m:["p....",".R...","....F",".....","s...."],f:"🐻",n:"Miś",t:"Idź do misia. Ułóż strzałki i naciśnij start."},
+ {m:["R..b.",".T...",".....","..s.F","....."],f:"🐱",n:"Kotek",t:"Kotek chce piłkę. Idź do piłki, dotknij: weź. Potem zanieś ją kotkowi."},
+ {m:["R....","..K..","bbDbb",".....","..F.."],f:"🐥",n:"Kurczaczek",t:"Kurczaczek jest za drzwiami. Weź klucz, stań przy drzwiach i dotknij: otwórz."},
+ {m:["T.K.R",".....","pbDbs",".....","F...."],f:"🐰",n:"Zajączek",t:"Weź klucz i zabawkę, otwórz drzwi i idź do zajączka."},
+ {m:["....R.",".K....","bbbbDb",".T....",".....s","F....."],f:"🐶",n:"Piesek",t:"Weź klucz, otwórz drzwi, weź zabawkę i idź do pieska."},
+ {m:["R.c...","....K.","sbDbbp","......","..T.bb","p....F"],f:"🐼",n:"Panda",t:"Panda czeka na zabawkę. Pamiętaj o kluczu!"},
+ {m:["F..b..","...bT.","bDbb..","...pK.","......","s....R"],f:"🦊",n:"Lisek",t:"Lisek jest w kącie za drzwiami. Zaplanuj całą drogę."},
+ {m:["T.p..F","..b.bb","..b.b.","..b...","..bbb.","R....."],f:"🦁",n:"Lew",t:"Długa droga do lwa. Najpierw zabawka!"}];
+var FURN={s:"🛋️",p:"🪴",b:"📚",c:"🪑",l:"🛏️"},ITEM={T:["🧸","zabawkę"],K:["🔑","klucz"]};
+var PD=JSON.parse(ls("bystrzaki-robot-pdone")||"[]"),P=null,pprog=[];
+var CMD={up:["⬆️","idź do góry"],down:["⬇️","idź w dół"],left:["⬅️","idź w lewo"],right:["➡️","idź w prawo"],take:["✋","weź"],open:["🔓","otwórz drzwi"]};
+function pMenu(){clearTimeout(AUTO);app.classList.remove("play");document.body.classList.remove("playing");
+ var h='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>🏠 Przygody w pokoju</h2></div><p class="hint" style="font-size:18px;color:#2b2d42">Odwiedź przyjaciół! Robot umie: iść ⬆️⬇️⬅️➡️, wziąć ✋ i otworzyć drzwi 🔓.</p><div class="levels">';
+ PLV.forEach(function(l,i){var u=i===0||PD.indexOf(i-1)>-1||PD.indexOf(i)>-1;h+='<button class="'+(PD.indexOf(i)>-1?"done":"")+(u?"":" lock")+'" '+(u?'onclick="pLevel('+i+')"':'onclick="say(\'Najpierw odwiedź poprzedniego przyjaciela\')"')+' style="font-size:26px">'+(u?l.f:"🔒")+'</button>'});
+ app.innerHTML=h+'</div><div class="parent">👨‍👩‍👧 <b>Dla rodzica:</b> oprócz strzałek są dwa nowe polecenia: „weź” (✋) i „otwórz drzwi” (🔓). Robot wykonuje je dopiero po naciśnięciu Start, po kolei – tak jak program. Drzwi otwierają się tylko, gdy robot ma klucz i stoi tuż obok nich.</div>';
+ say("Przygody w pokoju! Wybierz przyjaciela, którego odwiedzisz.")}
+function pLevel(i){clearTimeout(AUTO);var m=PLV[i].m;P={i:i,n:m.length,map:m.map(function(r){return r.split("")}),key:false,toy:false,needT:m.join("").indexOf("T")>-1};pprog=[];busy=false;
+ for(var r=0;r<P.n;r++)for(var c=0;c<P.n;c++)if(P.map[r][c]==="R"){P.sr=r;P.sc=c;P.map[r][c]="."}
+ P.base=P.map.map(function(r){return r.slice()});pReset();say(PLV[i].t)}
+function pReset(){P.map=P.base.map(function(r){return r.slice()});P.r=P.sr;P.c=P.sc;P.key=false;P.toy=false;pDraw()}
+function pDraw(trail){app.classList.add("play");app.classList.add("room");document.body.classList.add("playing");var n=P.n,l=PLV[P.i];
+ var h='<div class="top"><button class="btn" onclick="pMenu()">⬅</button><h2>'+l.f+' '+l.n+'</h2><button class="btn" onclick="say(PLV['+P.i+'].t)">🔊</button></div><div class="grid" style="grid-template-columns:repeat('+n+',1fr);grid-template-rows:repeat('+n+',1fr)">';
+ for(var r=0;r<n;r++)for(var c=0;c<n;c++){var t=P.map[r][c],k=r+","+c;
+  h+='<div class="cell'+(FURN[t]?" fur":"")+(trail&&trail[k]?" done":"")+'">'+(FURN[t]||"")+(t==="D"?"🚪":"")+(t==="K"?"🔑":"")+(t==="T"?"🧸":"")+(t==="F"?l.f:"")+(r===P.r&&c===P.c?'<div class="robot" id="rb">🤖</div>':"")+'</div>'}
+ h+='</div><div class="bag">🎒 Plecak: '+(P.key?"🔑 ":"")+(P.toy?"🧸":"")+(!P.key&&!P.toy?"pusty":"")+'</div>';
+ h+='<div class="prog">'+(pprog.length?pprog.map(function(c,k){return '<div class="cmd'+(c==="take"||c==="open"?" act":"")+'" onclick="pDel('+k+')">'+CMD[c][0]+'</div>'}).join(""):'<span class="empty">👇 Tu pojawi się program.</span>')+'</div>'+
+  '<div class="ctrl"><div><div class="pad"><button class="up" onclick="pAdd(\'up\')">⬆️</button><button class="left" onclick="pAdd(\'left\')">⬅️</button><button class="down" onclick="pAdd(\'down\')">⬇️</button><button class="right" onclick="pAdd(\'right\')">➡️</button></div>'+
+  '</div>'+
+  '<div class="side"><div class="acts" style="margin:0"><button onclick="pAdd(\'take\')">✋ Weź</button><button onclick="pAdd(\'open\')">🔓 Otwórz</button></div><button class="btn main" onclick="pRun()">▶ Start</button><div class="row two"><button class="btn" onclick="pUndo()">↩️ Cofnij</button><button class="btn red" onclick="pprog=[];pReset()">🧹</button></div></div></div><div class="fb" id="fb"></div>';
+ app.innerHTML=h}
+function pAdd(c){if(busy)return;if(pprog.length>=30){say("Za dużo klocków!");return}pprog.push(c);say(CMD[c][1]);pReset()}
+function pUndo(){if(busy||!pprog.length)return;pprog.pop();pReset()}
+function pDel(k){if(busy)return;pprog.splice(k,1);pReset()}
+var DV={up:[-1,0],down:[1,0],left:[0,-1],right:[0,1]};
+function pRun(){if(busy)return;if(!pprog.length){say("Najpierw ułóż program!");return}busy=true;pReset();var k=0,trail={};trail[P.r+","+P.c]=1;
+ function mark(){var c=document.querySelectorAll(".prog .cmd");c.forEach(function(x){x.classList.remove("run")});if(c[k])c[k].classList.add("run")}
+ function fail(msg){busy=false;var rb=document.getElementById("rb");if(rb)rb.classList.add("bump");document.getElementById("fb").textContent="🤔 "+msg;say(msg)}
+ (function step(){if(k>=pprog.length){var t=P.map[P.r][P.c];busy=false;document.getElementById("fb").textContent="Robot się zatrzymał. Jeszcze kawałek!";say("Robot nie doszedł do przyjaciela. Popraw program.");return}
+  mark();var c=pprog[k];
+  if(DV[c]){var nr=P.r+DV[c][0],nc=P.c+DV[c][1];
+   if(nr<0||nr>=P.n||nc<0||nc>=P.n||FURN[P.map[nr][nc]]){fail("Bum! Tu nie da się przejść.");return}
+   if(P.map[nr][nc]==="D"){fail("Drzwi są zamknięte! Weź klucz i dotknij: otwórz.");return}
+   P.r=nr;P.c=nc;trail[nr+","+nc]=1}
+  else if(c==="take"){var t=P.map[P.r][P.c];if(!ITEM[t]){fail("Tu nie ma nic do wzięcia.");return}if(t==="K")P.key=true;else P.toy=true;P.map[P.r][P.c]=".";say("Mam "+ITEM[t][1]+"!")}
+  else if(c==="open"){var dd=null;[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){var r=P.r+d[0],cc=P.c+d[1];if(r>=0&&r<P.n&&cc>=0&&cc<P.n&&P.map[r][cc]==="D")dd=[r,cc]});
+   if(!dd){fail("Tu nie ma drzwi. Stań tuż obok drzwi.");return}if(!P.key){fail("Potrzebny jest klucz!");return}P.map[dd[0]][dd[1]]=".";say("Drzwi otwarte!")}
+  pDraw(trail);mark();
+  if(P.map[P.r][P.c]==="F"){if(P.needT&&!P.toy){fail(PLV[P.i].n+" czeka na zabawkę! Najpierw weź 🧸.");return}setTimeout(pWin,400);return}
+  k++;setTimeout(step,450)})()}
+function pWin(){busy=false;var l=PLV[P.i],first=PD.indexOf(P.i)<0;if(first){PD.push(P.i);ls("bystrzaki-robot-pdone",JSON.stringify(PD));star(2)}
+ var last=P.i>=PLV.length-1,fb=document.getElementById("fb");fb.innerHTML=l.f+" Hurra! "+l.n+" się cieszy!"+(first?" ⭐⭐":"");
+ say((P.needT?l.n+" dostał zabawkę! ":"")+"Hurra! Brawo, jesteś programistą!");
+ var nx=document.createElement("div");nx.className="row";nx.innerHTML=last?'<button class="btn main" onclick="pMenu()">🏆 Wszyscy odwiedzeni!</button>':'<button class="btn main" onclick="pLevel('+(P.i+1)+')">➡ Następny przyjaciel</button>';fb.after(nx);
+ if(!last){var n=P.i+1;AUTO=setTimeout(function(){pLevel(n)},3500)}}
 menu();
 </script>
 <script src="../glos.js?v=4"></script>

@@ -20,7 +20,7 @@
   zegar:{t:["Kwadranse","Co 5 minut"]},
   sklepik:{t:["Do 50 zł","Do 100 zł"]},
   kosz:{fn:[/start\('(to10|add20|mul)'\)/,0]},
-  robot:{fn:[/level\((\d+)\)/,4],lv:4},
+  robot:{fn:[/(?:level|pLevel)\((\d+)\)/,4],lv:4},
   drukuj:{fn:[/(?:pr|dl)\((\d+)\)/,2]},flagi:{fn:[/pk\((\d+)\)/,4]},
  numerki:{fn:[/(?:pic|big|foto|swieta|zwierz)\((\d+)\)/,2]}
  };
