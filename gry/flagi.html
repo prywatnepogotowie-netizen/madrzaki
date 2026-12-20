@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<script src="../profil.js?v=3"></script>
+<script src="../premium.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Flagi i stolice – gra dla dzieci: flagi Europy i świata – Bystrzaki</title>
+<meta name="description" content="Gra dla dzieci: poznaj flagi Europy i świata oraz stolice państw. Lektor czyta nazwy, więc dzieci, które jeszcze nie czytają, też zagrają. Na telefon i komputer.">
+<link rel="canonical" href="https://bystrzaki.online/gry/flagi.html">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../ikona.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2d42;--muted:#6b7090;--g:#06d6a0;--y:#ffd166;--r:#ef476f;--b:#4cc9f0;--v:#b197fc;--bg:#fff4e6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Andika",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:"Baloo 2","Andika",sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.07);position:sticky;top:0;z-index:5}
+header h1{font-size:22px;margin:0;flex:1;cursor:pointer}
+.stars{font-weight:800;font-size:18px}
+main{max-width:760px;margin:0 auto;padding:16px 14px 110px}
+.hello{text-align:center;font-size:19px;margin:6px 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.tile{border:none;border-radius:24px;padding:18px 10px;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.13);text-align:center}
+.tile .ic{font-size:48px;display:block}.tile b{display:block;font:800 21px "Baloo 2"}.tile small{font-size:14px;color:#3d405b}
+.btn{border:none;border-radius:16px;padding:12px 18px;font:800 18px "Baloo 2";cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.btn.on{background:var(--y)}.btn.main{background:var(--g)}.btn:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.top h2{margin:0;flex:1;font-size:23px}
+.panel{background:#fff;border-radius:26px;padding:18px 14px;box-shadow:0 6px 0 rgba(0,0,0,.08);text-align:center}
+.prog{height:12px;background:#e9ecef;border-radius:8px;overflow:hidden;margin:0 0 12px}.prog i{display:block;height:100%;background:var(--g);transition:width .3s}
+.fb{text-align:center;font:800 22px "Baloo 2";min-height:34px;margin:10px 0}
+.fb.ok{color:#118a5c}.fb.no{color:#c9184a}
+.big{font-size:70px;line-height:1.1}
+.hear{border:none;background:var(--b);color:#fff;border-radius:50%;width:110px;height:110px;font-size:52px;cursor:pointer;box-shadow:0 6px 0 #2a9bc0}
+.parent{background:#fff;border-radius:20px;padding:14px 16px;margin-top:20px;color:#444;line-height:1.5;font-size:15px}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.wrong{animation:shake .35s}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+.good{animation:pop .4s;background:var(--g)!important;color:#fff!important}
+
+
+
+.fl{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;box-shadow:0 0 0 2px rgba(0,0,0,.12)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
+.grid button{border:none;background:#fff;border-radius:16px;padding:8px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.1);font:700 13px "Andika";color:var(--ink)}
+.grid button small{display:block;margin-top:5px;line-height:1.15}
+.pick4{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:460px;margin:0 auto}
+.pick4 button{border:5px solid #fff;background:#fff;border-radius:20px;padding:8px;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.pick4 button.ok{border-color:#06d6a0}.pick4 button.bad{border-color:#ef476f;opacity:.55}
+.caps{display:grid;gap:10px;max-width:420px;margin:12px auto 0}
+.caps button{border:4px solid #fff;border-radius:18px;background:#f1f7ff;padding:14px;font:800 22px "Baloo 2";cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.1);color:var(--ink);position:relative}
+.caps button.rd{border-color:#ffd166}.caps button.ok{background:#d3f9e8;border-color:#06d6a0}.caps button.bad{background:#ffe3e8;border-color:#ef476f}
+.caps button i{position:absolute;left:-8px;top:-10px;width:28px;height:28px;border-radius:50%;background:#2b2d42;color:#fff;font:800 15px system-ui;display:flex;align-items:center;justify-content:center;font-style:normal}
+.say2{border:none;border-radius:999px;background:#3a86ff;color:#fff;font:800 20px "Baloo 2";padding:10px 22px;cursor:pointer;box-shadow:0 5px 0 #2563c9;margin:6px 0 12px}
+.ov{position:fixed;inset:0;background:rgba(30,30,60,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.ov .panel{max-width:420px;width:100%}
+.sec{font:800 20px "Baloo 2";margin:18px 0 8px}
+</style>
+</head>
+<body>
+<header><h1 onclick="menu()">🌍 Flagi i stolice</h1><span class="stars">⭐ <span id="stars">0</span></span></header>
+<main id="app"></main>
+<script>
+var app=document.getElementById("app");
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var SK="bystrzaki-flagi-stars",stars=+ls(SK)||0;document.getElementById("stars").textContent=stars;
+function star(n){stars+=n;document.getElementById("stars").textContent=stars;ls(SK,stars);if(window.BZProfil&&BZProfil.star)try{BZProfil.star(n)}catch(e){}}
+function say(t){try{speechSynthesis.cancel();[].concat(t).forEach(function(x){var u=new SpeechSynthesisUtterance(String(x));u.lang="pl-PL";u.rate=.92;speechSynthesis.speak(u)})}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function img(c){return '<img class="fl" src="flagi/'+c+'.svg" alt="">'}
+var EU=[["pl", "Polska", "Warszawa"], ["de", "Niemcy", "Berlin"], ["fr", "Francja", "Paryż"], ["it", "Włochy", "Rzym"], ["es", "Hiszpania", "Madryt"], ["pt", "Portugalia", "Lizbona"], ["gb", "Wielka Brytania", "Londyn"], ["ie", "Irlandia", "Dublin"], ["nl", "Holandia", "Amsterdam"], ["be", "Belgia", "Bruksela"], ["lu", "Luksemburg", "Luksemburg"], ["ch", "Szwajcaria", "Berno"], ["at", "Austria", "Wiedeń"], ["cz", "Czechy", "Praga"], ["sk", "Słowacja", "Bratysława"], ["hu", "Węgry", "Budapeszt"], ["si", "Słowenia", "Lublana"], ["hr", "Chorwacja", "Zagrzeb"], ["ba", "Bośnia i Hercegowina", "Sarajewo"], ["rs", "Serbia", "Belgrad"], ["me", "Czarnogóra", "Podgorica"], ["mk", "Macedonia Północna", "Skopje"], ["al", "Albania", "Tirana"], ["gr", "Grecja", "Ateny"], ["bg", "Bułgaria", "Sofia"], ["ro", "Rumunia", "Bukareszt"], ["md", "Mołdawia", "Kiszyniów"], ["ua", "Ukraina", "Kijów"], ["by", "Białoruś", "Mińsk"], ["lt", "Litwa", "Wilno"], ["lv", "Łotwa", "Ryga"], ["ee", "Estonia", "Tallinn"], ["fi", "Finlandia", "Helsinki"], ["se", "Szwecja", "Sztokholm"], ["no", "Norwegia", "Oslo"], ["dk", "Dania", "Kopenhaga"], ["is", "Islandia", "Reykjavik"], ["ru", "Rosja", "Moskwa"], ["mt", "Malta", "Valletta"], ["cy", "Cypr", "Nikozja"], ["ad", "Andora", "Andora"], ["mc", "Monako", "Monako"], ["sm", "San Marino", "San Marino"], ["va", "Watykan", "Watykan"], ["li", "Liechtenstein", "Vaduz"]];
+var WO=[["us", "Stany Zjednoczone", "Waszyngton"], ["ca", "Kanada", "Ottawa"], ["mx", "Meksyk", "Meksyk"], ["br", "Brazylia", "Brasília"], ["ar", "Argentyna", "Buenos Aires"], ["cl", "Chile", "Santiago"], ["pe", "Peru", "Lima"], ["co", "Kolumbia", "Bogota"], ["ve", "Wenezuela", "Caracas"], ["ec", "Ekwador", "Quito"], ["uy", "Urugwaj", "Montevideo"], ["cu", "Kuba", "Hawana"], ["jm", "Jamajka", "Kingston"], ["cr", "Kostaryka", "San José"], ["cn", "Chiny", "Pekin"], ["jp", "Japonia", "Tokio"], ["kr", "Korea Południowa", "Seul"], ["mn", "Mongolia", "Ułan Bator"], ["in", "Indie", "Nowe Delhi"], ["pk", "Pakistan", "Islamabad"], ["np", "Nepal", "Katmandu"], ["th", "Tajlandia", "Bangkok"], ["vn", "Wietnam", "Hanoi"], ["my", "Malezja", "Kuala Lumpur"], ["sg", "Singapur", "Singapur"], ["id", "Indonezja", "Dżakarta"], ["ph", "Filipiny", "Manila"], ["tr", "Turcja", "Ankara"], ["ge", "Gruzja", "Tbilisi"], ["am", "Armenia", "Erywań"], ["az", "Azerbejdżan", "Baku"], ["kz", "Kazachstan", "Astana"], ["sa", "Arabia Saudyjska", "Rijad"], ["ae", "Zjednoczone Emiraty Arabskie", "Abu Zabi"], ["qa", "Katar", "Doha"], ["ir", "Iran", "Teheran"], ["eg", "Egipt", "Kair"], ["ma", "Maroko", "Rabat"], ["dz", "Algieria", "Algier"], ["tn", "Tunezja", "Tunis"], ["sn", "Senegal", "Dakar"], ["gh", "Ghana", "Akra"], ["ng", "Nigeria", "Abudża"], ["et", "Etiopia", "Addis Abeba"], ["ke", "Kenia", "Nairobi"], ["ug", "Uganda", "Kampala"], ["tz", "Tanzania", "Dodoma"], ["mg", "Madagaskar", "Antananarywa"], ["au", "Australia", "Canberra"], ["nz", "Nowa Zelandia", "Wellington"]];
+
+var SETS=[["Europa","🇪🇺",EU],["Świat","🌍",WO]],MODES=[["👀","Poznaj flagi","dotknij flagi – usłyszysz nazwę"],["🎯","Znajdź flagę","lektor mówi kraj, a Ty szukasz"],["🏛️","Stolice","jaka jest stolica?"]];
+var PR=["Brawo!","Super!","Świetnie!","Doskonale!","Ekstra!","Wspaniale!"];
+function menu(){try{speechSynthesis.cancel()}catch(e){}
+ var h='<p class="hello">Poznaj flagi i stolice państw! 🗺️ Lektor wszystko czyta.</p>';
+ SETS.forEach(function(S,si){h+='<div class="sec">'+S[1]+' '+S[0]+'</div><div class="tiles">'+MODES.map(function(M,mi){var n=si*3+mi;return '<button class="tile" style="background:'+["#e3f2ff","#fff3bf","#e6fcf5"][mi]+'" onclick="pk('+n+')"><span class="ic">'+M[0]+'</span><b>'+M[1]+'</b><small>'+M[2]+'</small></button>'}).join("")+'</div>'});
+ h+='<div class="parent"><b>Dla rodzica:</b> w „Poznaj flagi” dziecko dotyka flagi i słyszy nazwę kraju i stolicę. W „Znajdź flagę” lektor mówi nazwę kraju, a dziecko wybiera flagę – nie trzeba umieć czytać. W „Stolice” pierwsze dotknięcie odpowiedzi czyta ją na głos, drugie ją wybiera. Zacznijcie od Europy i od krajów, w których byliście albo które oglądacie w sporcie.</div>';
+ app.innerHTML=h;say("Wybierz: Europa albo świat. Poznaj flagi, znajdź flagę albo stolice.")}
+function pk(n){var S=SETS[n/3|0],m=n%3;if(m===0)learn(S);else quiz(S,m)}
+function back(){return '<button class="btn" onclick="menu()">⬅</button>'}
+// --- poznaj ---
+function learn(S){app.innerHTML='<div class="top">'+back()+'<h2>'+S[1]+' Poznaj flagi</h2></div><div class="grid">'+S[2].map(function(c,i){return '<button onclick="card(\''+c[0]+'\')">'+img(c[0])+'<small>'+c[1]+'</small></button>'}).join("")+'</div>';say("Dotknij flagi, a powiem ci, jaki to kraj.")}
+function find(code){return EU.concat(WO).filter(function(c){return c[0]===code})[0]}
+function card(code){var c=find(code),o=document.createElement("div");o.className="ov";
+ o.innerHTML='<div class="panel">'+img(c[0])+'<h2 style="margin:12px 0 2px;font-size:30px">'+c[1]+'</h2><p style="font-size:20px;margin:4px 0 12px">🏛️ Stolica: <b>'+c[2]+'</b></p><button class="say2">🔊 Posłuchaj</button><div class="row"><button class="btn main">👍 Dalej</button></div></div>';
+ document.body.appendChild(o);var t=[c[1]+".","Stolica: "+c[2]+"."];say(t);if(!card.n){card.n=0}card.n++;if(card.n%5===0)star(1);
+ o.onclick=function(e){if(e.target.closest(".say2")){say(t);return}if(e.target===o||e.target.closest(".btn"))o.remove()}}
+// --- quiz ---
+var Q=null;
+function quiz(S,m){var all=S[2],easy=all.slice(0,20);Q={S:S,m:m,n:0,ok:0,tot:10,used:{}};next()}
+function pickC(){var all=Q.S[2],pool=Q.n<5?all.slice(0,20):all,c;do{c=pool[Math.floor(Math.random()*pool.length)]}while(Q.used[c[0]]&&Object.keys(Q.used).length<pool.length);Q.used[c[0]]=1;return c}
+function others(c,k,f){return shuffle(Q.S[2].filter(function(x){return x[0]!==c[0]&&f(x)!==f(c)})).slice(0,k)}
+function topBar(){return '<div class="top">'+back()+'<h2>'+Q.S[1]+' '+MODES[Q.m][1]+' · '+(Q.n+1)+'/'+Q.tot+'</h2></div><div class="prog"><i style="width:'+(Q.n/Q.tot*100)+'%"></i></div>'}
+function next(){if(Q.n>=Q.tot){end();return}var c=pickC();Q.c=c;Q.miss=0;
+ if(Q.m===1){var opts=shuffle([c].concat(others(c,3,function(x){return x[0]})));Q.opts=opts;
+  app.innerHTML=topBar()+'<div class="panel"><p style="font-size:22px;margin:0">Znajdź flagę:</p><h2 style="font-size:32px;margin:4px 0">'+c[1]+'</h2><button class="say2" onclick="sayQ()">🔊 Posłuchaj</button><div class="pick4">'+opts.map(function(o,i){return '<button onclick="tapF('+i+',this)">'+img(o[0])+'</button>'}).join("")+'</div><div class="fb" id="fb"></div></div>'}
+ else{var opts=shuffle([c].concat(others(c,2,function(x){return x[2]})));Q.opts=opts;Q.last=-1;
+  app.innerHTML=topBar()+'<div class="panel"><div style="max-width:240px;margin:0 auto">'+img(c[0])+'</div><h2 style="font-size:30px;margin:8px 0 0">'+c[1]+'</h2><p style="font-size:20px;margin:2px 0">Jaka jest stolica?</p><button class="say2" onclick="sayQ()">🔊 Posłuchaj</button><p style="font-size:14px;color:#6b7090;margin:0">👆 Dotknij – usłyszysz. Dotknij jeszcze raz – wybierasz.</p><div class="caps">'+opts.map(function(o,i){return '<button onclick="tapC('+i+',this)"><i>'+(i+1)+'</i>'+o[2]+'</button>'}).join("")+'</div><div class="fb" id="fb"></div></div>'}
+ sayQ()}
+var NUM=["Pierwsza","Druga","Trzecia"];
+function sayQ(){var c=Q.c;if(Q.m===1)say("Znajdź flagę: "+c[1]+".");else say(["Jaka jest stolica? "+c[1]+"."].concat(Q.opts.map(function(o,i){return NUM[i]+": "+o[2]+"."})))}
+function good(txt){Q.ok++;var s=Q.miss?1:2;star(s);var p=PR[Math.floor(Math.random()*PR.length)];document.getElementById("fb").className="fb ok";document.getElementById("fb").textContent=p+" +"+s+"⭐";
+ say([p,txt]);[].forEach.call(document.querySelectorAll(".pick4 button,.caps button"),function(b){b.disabled=true});Q.n++;setTimeout(next,2600)}
+function tapF(i,b){if(b.disabled)return;var o=Q.opts[i],c=Q.c;if(o[0]===c[0]){b.classList.add("ok");good("To "+c[1]+". Stolica: "+c[2]+".")}
+ else{Q.miss++;b.classList.add("bad","wrong");b.disabled=true;say(["To jest "+o[1]+".","Szukaj: "+c[1]+"."])}}
+function tapC(i,b){if(b.disabled)return;var o=Q.opts[i],c=Q.c,B=document.querySelectorAll(".caps button");
+ if(Q.last!==i){Q.last=i;[].forEach.call(B,function(x){x.classList.remove("rd")});b.classList.add("rd");say(NUM[i]+": "+o[2]+". Jeśli to wybierasz, dotknij jeszcze raz.");return}
+ Q.last=-1;b.classList.remove("rd");
+ if(o[0]===c[0]||o[2]===c[2]){b.classList.add("ok");good(c[1]+". Stolica: "+c[2]+".")}
+ else{Q.miss++;b.classList.add("bad","wrong");b.disabled=true;say(["Nie. "+o[2]+" to stolica: "+o[1]+".","Spróbuj jeszcze raz."])}}
+function end(){var t=Q.ok;app.innerHTML='<div class="panel"><div class="big">🏆</div><h2>Koniec! Dobrze: '+t+' z '+Q.tot+'</h2><div class="row"><button class="btn main" onclick="quiz(Q.S,Q.m)">🔁 Jeszcze raz</button><button class="btn" onclick="menu()">🌍 Menu</button></div></div>';say(["Koniec!","Dobrze: "+t+" z "+Q.tot+".",t>=8?"Jesteś mistrzem flag!":"Zagraj jeszcze raz, będzie jeszcze lepiej!"])}
+menu();
+</script>
+<script src="../glos.js"></script>
+</body>
+</html>
