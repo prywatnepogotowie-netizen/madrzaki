@@ -38,15 +38,15 @@ var LV=1;try{LV=+(localStorage.getItem("bystrzaki-numerki-lv2")||1)}catch(e){}
 window.setLv=function(l){LV=l;try{localStorage.setItem("bystrzaki-numerki-lv2",l)}catch(e){}lvBar();fMenu();say("Super!")};
 function lvBar(){[1,2,3].forEach(function(l){var b=$("lv"+l);if(b)b.classList.toggle("on",l===LV)})}
 function sfx(){return LV<3?"_l"+LV:""}
-var SETS={fotos:{dir:"numerki-foto",fn:"foto",I:null},swieta:{dir:"numerki-swieta",fn:"swieta",I:null}};
+var SETS={fotos:{dir:"numerki-foto",fn:"foto",I:null},swieta:{dir:"numerki-swieta",fn:"swieta",I:null},zwierzeta:{dir:"numerki-zwierzeta",fn:"zwierz",I:null}};
 function openSet(S,i){if(i>=FREEB&&window.BystrzakiPremium&&BystrzakiPremium.on&&!BystrzakiPremium.state.ok)return;var it=S.I[i],id=S.fn+"_"+it.k+sfx(),ck="p"+LV;
  if(it[ck])return openP(id,it[ck]);var el=$(S.el).children[i];if(el)el.style.opacity=.5;
  fetch(S.dir+"/"+it.k+sfx()+".json?v=2").then(function(r){return r.json()}).then(function(p){p.hd=S.dir+"/"+it.k+"_hd.jpg";it[ck]=p;if(el)el.style.opacity=1;openP(id,p)}).catch(function(){if(el)el.style.opacity=1;alert("Nie udało się wczytać obrazka. Sprawdź internet.")})}
 function sMenu(key){var S=SETS[key];S.el=key;var el=$(key);if(!el)return;
  if(!S.I){fetch(S.dir+"/index.json").then(function(r){return r.json()}).then(function(j){S.I=j;sMenu(key)}).catch(function(){el.innerHTML=""});return}
  var s=saved();el.innerHTML=S.I.map(function(it,i){var sv=s[S.fn+"_"+it.k+sfx()];return'<button class="pic" onclick="'+S.fn+'('+i+')"><img src="'+S.dir+'/'+it.k+'.jpg" alt="" loading="lazy" style="width:100%;display:block;border-radius:14px">'+it.t+(sv&&sv.indexOf("0")<0?'<span class="done">⭐</span>':(sv&&sv.indexOf("1")>=0?'<span class="done">🖌️</span>':''))+'</button>'}).join("")}
-window.foto=function(i){openSet(SETS.fotos,i)};window.swieta=function(i){openSet(SETS.swieta,i)};
-function fMenu(){lvBar();sMenu("swieta");sMenu("fotos")}
+window.foto=function(i){openSet(SETS.fotos,i)};window.swieta=function(i){openSet(SETS.swieta,i)};window.zwierz=function(i){openSet(SETS.zwierzeta,i)};
+function fMenu(){lvBar();sMenu("swieta");sMenu("zwierzeta");sMenu("fotos")}
 window.fMenu=fMenu;
 function openP(id,p){decode(p);B={id:id,p:p,f:stateOf(id,p),sel:0,z:1};
  for(var c=0;c<p.pal.length;c++)if(!cdone(c)){B.sel=c;break}
