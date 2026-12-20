@@ -111,7 +111,7 @@
   ".bzr-hi{outline:5px solid #ef476f!important;outline-offset:3px;animation:bzrp .7s ease-in-out infinite alternate;position:relative}@keyframes bzrp{to{outline-color:#ffd166;transform:scale(1.03)}}"+
   ".bzr-hi::after{content:'👆 Jeszcze raz';position:absolute;left:50%;top:-14px;transform:translateX(-50%);background:#ef476f;color:#fff;font:800 13px system-ui,sans-serif;padding:3px 9px;border-radius:999px;white-space:nowrap;z-index:3}@media print{#bzr{display:none}}";document.head.appendChild(s)}
  function clear(){var o=document.querySelectorAll(".bzr-hi");for(var i=0;i<o.length;i++)o[i].classList.remove("bzr-hi")}
- document.addEventListener("click",function(e){if(!on)return;var el=e.target.closest&&e.target.closest(SEL);if(!el)return;
+ document.addEventListener("click",function(e){if(!on)return;var el=e.target.closest&&e.target.closest(SEL);if(!el||el.closest("[data-od-razu]"))return;
   if(el===last&&Date.now()-lastT<6000){last=null;clear();return}
   e.preventDefault();e.stopImmediatePropagation();last=el;lastT=Date.now();clear();el.classList.add("bzr-hi");
   speak(txt(el)+(told<2?". Dotknij jeszcze raz, żeby zagrać.":""));told++},true);
