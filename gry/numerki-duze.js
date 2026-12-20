@@ -24,7 +24,7 @@ function paintBase(p,filled,sel,full,own){var n=p.n,cv;if(own){cv=document.creat
   if(f&&p.ph){d[o]=p.ph[o];d[o+1]=p.ph[o+1];d[o+2]=p.ph[o+2]}
   else if(f){c=p.rgb[p.rc[r]];if(p.ed[i]){d[o]=d[o+1]=40;d[o+2]=52}else{d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2]}}
   else if(p.ed[i]){d[o]=d[o+1]=40;d[o+2]=52}
-  else if(p.rc[r]===sel){d[o]=150;d[o+1]=160;d[o+2]=184}
+  else if(p.rc[r]===sel){d[o]=255;d[o+1]=214;d[o+2]=102}
   else{d[o]=d[o+1]=d[o+2]=255}
   d[o+3]=255}
  cx.putImageData(im,0,0);return cv}
@@ -74,10 +74,10 @@ window.bZoom=function(m){if(!B)return;var w=$("bwrap"),ox=(w.scrollLeft+w.client
  B.z=m?Math.max(1,Math.min(5,B.z*m)):1;draw();w.scrollLeft=ox*w.clientWidth*B.z-w.clientWidth/2;w.scrollTop=oy*w.clientWidth*B.z-w.clientHeight/2};
 function tap(ev){if(!B)return;var cv=$("bcv"),rc=cv.getBoundingClientRect(),p=B.p,x=Math.floor((ev.clientX-rc.left)/rc.width*p.n),y=Math.floor((ev.clientY-rc.top)/rc.height*p.n);
  if(x<0||y<0||x>=p.n||y>=p.n)return;var r=p.reg[y*p.n+x];
- if(B.f[r]||p.rc[r]!==B.sel){var k=rc.width/p.n,R=Math.max(3,Math.ceil(26/k)),st=Math.max(1,Math.floor(R/12)),best=-1,bd=1e9;
+ if(B.f[r]||p.rc[r]!==B.sel){var k=rc.width/p.n,R=Math.max(3,Math.ceil(34/k)),st=Math.max(1,Math.floor(R/12)),best=-1,bd=1e9;
   // palec jest gruby – szukamy najbliższego pustego pola wybranego koloru w promieniu ~26 px ekranu
   for(var dy=-R;dy<=R;dy+=st)for(var dx=-R;dx<=R;dx+=st){var d=dx*dx+dy*dy;if(d>R*R||d>=bd)continue;var xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=p.n||yy>=p.n)continue;var r2=p.reg[yy*p.n+xx];if(!B.f[r2]&&p.rc[r2]===B.sel){best=r2;bd=d}}
-  if(best<0){var left=0;for(var q=0;q<p.rc.length;q++)if(!B.f[q]&&p.rc[q]===B.sel)left++;if(left&&left<=3){bHint();return}if(B.f[r])return;if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}say(p.rc[r]+1);return}r=best}
+  if(best<0){var left=0;for(var q=0;q<p.rc.length;q++)if(!B.f[q]&&p.rc[q]===B.sel)left++;if(left&&left<=3){bHint();return}B.miss=(B.miss||0)+1;if(B.miss>=2){B.miss=0;bHint();return}if(B.f[r])return;if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}say(p.rc[r]+1);return}r=best}B.miss=0;
  B.f[r]=1;store(B.id,pack(B.f));prog();
  if(cdone(B.sel)){var nx=-1;for(var c=1;c<=p.pal.length;c++){var cc=(B.sel+c)%p.pal.length;if(!cdone(cc)){nx=cc;break}}
   if(nx<0){draw();bpal();$("bwin").textContent="🎉 Brawo! Obrazek gotowy! ⭐";say(["Brawo!","Wspaniale!","Ekstra!","Ślicznie!","Doskonale!","Jesteś Mistrzem Bystrzaków"][Math.floor(Math.random()*6)]);if(window.BZProfil&&BZProfil.star)try{BZProfil.star(3)}catch(e){}return}
@@ -99,11 +99,11 @@ function initPinch(){var w=$("bwrap");if(!w||w._pinch)return;w._pinch=1;
  w.addEventListener("touchend",function(e){if(e.touches.length<2)tp=null},{passive:true});
  ["gesturestart","gesturechange"].forEach(function(n){w.addEventListener(n,function(e){e.preventDefault()},{passive:false})})}
 function init(){var cv=$("bcv");if(!cv)return;initPinch();
- cv.addEventListener("pointerdown",function(e){pts[e.pointerId]={x:e.clientX,y:e.clientY};downAt={x:e.clientX,y:e.clientY,t:Date.now(),n:Object.keys(pts).length};
+ cv.addEventListener("pointerdown",function(e){if(e.isPrimary)pts={};pts[e.pointerId]={x:e.clientX,y:e.clientY};downAt={x:e.clientX,y:e.clientY,t:Date.now(),n:Object.keys(pts).length};
   var k=Object.keys(pts);if(k.length===2){var a=pts[k[0]],b=pts[k[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:B?B.z:1}}});
  cv.addEventListener("pointermove",function(e){if(!pts[e.pointerId])return;pts[e.pointerId]={x:e.clientX,y:e.clientY};var k=Object.keys(pts);
   if(false&&pinch&&k.length===2&&B){var a=pts[k[0]],b=pts[k[1]],d=Math.hypot(a.x-b.x,a.y-b.y),nz=Math.max(1,Math.min(5,pinch.z*d/pinch.d));if(Math.abs(nz-B.z)>.08)bZoom(nz/B.z);e.preventDefault()}});
- function up(e){var one=!tp&&downAt&&downAt.n===1&&Object.keys(pts).length===1&&Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y)<10&&Date.now()-downAt.t<600;delete pts[e.pointerId];if(Object.keys(pts).length<2)pinch=null;if(one)tap(e)}
+ function up(e){var one=!tp&&downAt&&downAt.n===1&&Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y)<10&&Date.now()-downAt.t<600;delete pts[e.pointerId];if(Object.keys(pts).length<2)pinch=null;if(one)tap(e)}
  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",function(e){delete pts[e.pointerId];pinch=null;downAt=null});
  addEventListener("resize",function(){if(B)draw()})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){init();bMenu();fMenu()});else{init();bMenu();fMenu()}
