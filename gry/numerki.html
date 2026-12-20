@@ -196,13 +196,13 @@ function paint(k,e){if(st[k])return;var r=cur.r[k];
  st[k]=1;e.setAttribute("fill",cur.c[r[1]-1]);var t=$("t"+k);if(t)t.style.display="none";prog();pal();
  if(cur.r.every(function(r2,j){return r2[1]!==sel||st[j]})&&!st.every(Boolean))say("Super!");
  if(st.every(Boolean)){var d=done();d[cur.i]=1;try{localStorage.setItem("bystrzaki-numerki",JSON.stringify(d))}catch(x){}
-  $("win").textContent="🎉 Brawo! Obrazek gotowy! ⭐";say("Brawo, artysto!");if(window.BZProfil&&BZProfil.star)try{BZProfil.star(1)}catch(x){}}}
+  $("win").textContent="🎉 Brawo! Obrazek gotowy! ⭐";say(["Brawo!","Wspaniale!","Ekstra!","Ślicznie!","Doskonale!","Jesteś Mistrzem Bystrzaków"][Math.floor(Math.random()*6)]);if(window.BZProfil&&BZProfil.star)try{BZProfil.star(1)}catch(x){}}}
 function prog(){var n=st.filter(Boolean).length;$("pg").style.width=(n/st.length*100)+"%"}
 function hint(){var k=st.findIndex(function(s,j){return!s&&cur.r[j][1]===sel});if(k<0){k=st.indexOf(0);if(k<0)return;sel=cur.r[k][1];pal()}
  var e=$("board").querySelector('[data-k="'+k+'"]');e.setAttribute("fill","#fff3b0");setTimeout(function(){if(!st[k])e.setAttribute("fill","#fff")},900);say("Dotknij obrazka.")}
 menu();
 </script>
-<script src="numerki-duze.js?v=20261220b"></script>
+<script src="numerki-duze.js?v=20261220c"></script>
 <script src="../glos.js"></script>
 </body>
 </html>

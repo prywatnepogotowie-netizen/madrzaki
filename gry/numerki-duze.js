@@ -78,7 +78,7 @@ function tap(ev){if(!B)return;var cv=$("bcv"),rc=cv.getBoundingClientRect(),p=B.
   if(best<0){var left=0;for(var q=0;q<p.rc.length;q++)if(!B.f[q]&&p.rc[q]===B.sel)left++;if(left&&left<=3){bHint();return}if(B.f[r])return;if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}say(p.rc[r]+1);return}r=best}
  B.f[r]=1;store(B.id,pack(B.f));prog();
  if(cdone(B.sel)){var nx=-1;for(var c=1;c<=p.pal.length;c++){var cc=(B.sel+c)%p.pal.length;if(!cdone(cc)){nx=cc;break}}
-  if(nx<0){draw();bpal();$("bwin").textContent="🎉 Brawo! Obrazek gotowy! ⭐";say("Brawo, artysto!");if(window.BZProfil&&BZProfil.star)try{BZProfil.star(3)}catch(e){}return}
+  if(nx<0){draw();bpal();$("bwin").textContent="🎉 Brawo! Obrazek gotowy! ⭐";say(["Brawo!","Wspaniale!","Ekstra!","Ślicznie!","Doskonale!","Jesteś Mistrzem Bystrzaków"][Math.floor(Math.random()*6)]);if(window.BZProfil&&BZProfil.star)try{BZProfil.star(3)}catch(e){}return}
   say("Super!");B.sel=nx;bpal()}
  draw()}
 window.bHint=function(){if(!B)return;var p=B.p,w=$("bwrap");for(var r=0;r<p.rc.length;r++)if(!B.f[r]&&p.rc[r]===B.sel){if(B.z<2.2){B.z=2.5;draw()}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<script src="../profil.js"></script>
+<script src="../premium.js"></script>
+<script src="mapy.js"></script>
+<script src="rysuj-pics.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Do druku – karty pracy, kolorowanki, labirynty i dyplomy dla dzieci – Bystrzaki</title>
+<meta name="description" content="Materiały do druku dla dzieci 4–9 lat: kolorowanki zwierząt i map, karty pracy z dodawania i odejmowania, szlaczki, literki i cyfry do pisania, labirynty, dyplomy, tabela nagród i karta 112. Format A4.">
+<link rel="canonical" href="https://bystrzaki.online/gry/drukuj.html">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../ikona.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2d42;--muted:#6b7090;--g:#06d6a0;--y:#ffd166;--r:#ef476f;--b:#4cc9f0;--v:#b197fc;--bg:#fff4e6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Andika",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:"Baloo 2","Andika",sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.07);position:sticky;top:0;z-index:5}
+header h1{font-size:22px;margin:0;flex:1;cursor:pointer}
+.stars{font-weight:800;font-size:18px}
+main{max-width:760px;margin:0 auto;padding:16px 14px 110px}
+.hello{text-align:center;font-size:19px;margin:6px 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.tile{border:none;border-radius:24px;padding:18px 10px;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.13);text-align:center}
+.tile .ic{font-size:48px;display:block}.tile b{display:block;font:800 21px "Baloo 2"}.tile small{font-size:14px;color:#3d405b}
+.btn{border:none;border-radius:16px;padding:12px 18px;font:800 18px "Baloo 2";cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.btn.on{background:var(--y)}.btn.main{background:var(--g)}.btn:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.top h2{margin:0;flex:1;font-size:23px}
+.panel{background:#fff;border-radius:26px;padding:18px 14px;box-shadow:0 6px 0 rgba(0,0,0,.08);text-align:center}
+.prog{height:12px;background:#e9ecef;border-radius:8px;overflow:hidden;margin:0 0 12px}.prog i{display:block;height:100%;background:var(--g);transition:width .3s}
+.fb{text-align:center;font:800 22px "Baloo 2";min-height:34px;margin:10px 0}
+.fb.ok{color:#118a5c}.fb.no{color:#c9184a}
+.big{font-size:70px;line-height:1.1}
+.hear{border:none;background:var(--b);color:#fff;border-radius:50%;width:110px;height:110px;font-size:52px;cursor:pointer;box-shadow:0 6px 0 #2a9bc0}
+.parent{background:#fff;border-radius:20px;padding:14px 16px;margin-top:20px;color:#444;line-height:1.5;font-size:15px}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.wrong{animation:shake .35s}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+.good{animation:pop .4s;background:var(--g)!important;color:#fff!important}
+
+
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sh{background:#fff;border-radius:18px;padding:10px;box-shadow:0 5px 0 rgba(0,0,0,.08);text-align:center}
+.sh canvas{width:100%;border:1px solid #e4e6ee;border-radius:6px;background:#fff;display:block}
+.sh b{display:block;margin:8px 0 6px;font:800 16px "Baloo 2";line-height:1.15}
+.sh .bt{display:flex;gap:6px;justify-content:center}
+.sh .bt button{border:none;border-radius:12px;padding:8px 10px;font:800 15px "Baloo 2";cursor:pointer;background:#ffd166}
+.sh .bt button+button{background:#e9ecef}
+.sec{text-align:center;margin:22px 0 8px;font-size:22px}
+.namebox{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0}
+.namebox input{font:700 18px "Andika";padding:10px 12px;border-radius:12px;border:2px solid #dfe3ea;width:200px}
+#printArea{display:none}
+@media print{@page{size:A4;margin:0}body{background:#fff}header,main,#bzp,#bzpp,#bzpw,#bzg,.bz-float,[id^=bz]{display:none!important}#printArea{display:block!important}#printArea img{width:210mm;height:297mm;display:block;page-break-after:always}}
+</style>
+</head>
+<body>
+<header><h1 onclick="location.href='../index.html'">🖨️ Do druku</h1></header>
+<main id="app"></main>
+<div id="printArea"></div>
+<script>
+var W=1240,H=1754,app=document.getElementById("app");
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function nm(){var e=document.getElementById("imie");return e?e.value.trim():""}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function F(c,s,w){c.font=(w||800)+" "+s+"px 'Baloo 2','Andika',sans-serif"}
+function frame(c,title,sub){c.fillStyle="#fff";c.fillRect(0,0,W,H);c.fillStyle="#2b2d42";c.textAlign="center";c.textBaseline="alphabetic";F(c,68);c.fillText(title,W/2,140);
+ if(sub){F(c,34,600);c.fillStyle="#555";c.fillText(sub,W/2,195)}
+ F(c,30,600);c.fillStyle="#2b2d42";c.textAlign="left";var n=nm();c.fillText("Imię: "+(n||""),90,255);if(!n){c.strokeStyle="#999";c.lineWidth=2;c.beginPath();c.moveTo(185,258);c.lineTo(560,258);c.stroke()}
+ c.textAlign="right";c.fillText("Data: ____________",W-90,255);
+ c.textAlign="center";F(c,24,600);c.fillStyle="#9aa0b4";c.fillText("🦉 Bystrzaki · bystrzaki.online",W/2,H-50)}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+// --- generatory kart ---
+function gColor(k){return function(c){frame(c,"Pokoloruj: "+PICS[k].n,"Wybierz ładne kolory i pomaluj obrazek");c.save();c.translate(120,330);c.scale(1250/1000,1250/1000);c.save();c.scale(1000/800*.8,1000/800*.8);PICS[k].f(c);c.restore();c.restore();
+ c.save();c.globalCompositeOperation="destination-over";c.fillStyle="#fff";c.fillRect(0,0,W,H);c.restore()}}
+function gMath(type){return function(c){var t={d10:["Dodawanie do 10","Policz i wpisz wynik"],o10:["Odejmowanie do 10","Policz i wpisz wynik"],m20:["Dodawanie i odejmowanie do 20","Policz i wpisz wynik"],mn:["Tabliczka mnożenia","Policz i wpisz wynik"]}[type];frame(c,t[0],t[1]);
+ F(c,58,700);c.fillStyle="#2b2d42";c.textAlign="left";for(var i=0;i<20;i++){var a,b,op;
+  if(type==="d10"){a=rnd(0,9);b=rnd(1,10-a);op="+"}else if(type==="o10"){a=rnd(2,10);b=rnd(1,a);op="−"}else if(type==="m20"){if(Math.random()<.5){a=rnd(3,15);b=rnd(1,20-a);op="+"}else{a=rnd(8,20);b=rnd(1,a-1);op="−"}}else{a=rnd(2,10);b=rnd(2,10);op="·"}
+  var x=i<10?120:690,y=380+(i%10)*130;c.fillText(a+" "+op+" "+b+" = ",x,y);c.strokeStyle="#bbb";c.lineWidth=3;rr(c,x+(type==="mn"?300:290),y-62,120,82,14);c.stroke()}}}
+var EM=["🍎","🍓","🍌","⭐","🐞","🐟","🌸","🚗","🎈","🍪"];
+function gCount(c){frame(c,"Policz i wpisz","Ile jest rzeczy w każdym rzędzie?");for(var r=0;r<9;r++){var n=rnd(1,10),e=EM[rnd(0,EM.length-1)],y=360+r*140;c.font="64px serif";c.textAlign="left";c.textBaseline="middle";for(var i=0;i<n;i++)c.fillText(e,100+i*78,y);c.strokeStyle="#bbb";c.lineWidth=3;rr(c,W-220,y-50,120,100,16);c.stroke()}}
+function dashed(c,fn,col){c.save();c.setLineDash([14,12]);c.strokeStyle=col||"#9aa0b4";c.lineWidth=6;c.lineCap="round";fn();c.restore()}
+function gSzlaczki(c){frame(c,"Szlaczki","Pisz po kropkach, potem dokończ sam");var P=[function(x,y,w){c.beginPath();for(var i=0;i<=w;i+=4)c.lineTo(x+i,y+28*Math.sin(i/40*Math.PI));c.stroke()},
+ function(x,y,w){c.beginPath();c.moveTo(x,y+30);for(var i=0;i<w;i+=60){c.lineTo(x+i+30,y-30);c.lineTo(x+i+60,y+30)}c.stroke()},
+ function(x,y,w){c.beginPath();c.moveTo(x,y+30);for(var i=0;i<w;i+=70){c.bezierCurveTo(x+i+70,y+30,x+i+70,y-40,x+i+35,y-40);c.bezierCurveTo(x+i,y-40,x+i,y+30,x+i+70,y+30)}c.stroke()},
+ function(x,y,w){c.beginPath();c.moveTo(x,y+30);for(var i=0;i<w;i+=80){c.lineTo(x+i,y-30);c.lineTo(x+i+40,y-30);c.lineTo(x+i+40,y+30);c.lineTo(x+i+80,y+30)}c.stroke()},
+ function(x,y,w){c.beginPath();c.moveTo(x,y+30);for(var i=0;i<w;i+=70){c.arc(x+i+35,y+30,35,Math.PI,0)}c.stroke()},
+ function(x,y,w){c.beginPath();for(var i=0;i<w;i+=70){c.moveTo(x+i+30,y);c.arc(x+i+30,y,22,0,Math.PI*2)}c.stroke()}];
+ P.forEach(function(p,k){var y=400+k*215;c.save();c.strokeStyle="#2b2d42";c.lineWidth=7;c.lineCap="round";c.lineJoin="round";c.beginPath();c.rect(90,y-70,150,140);c.clip();p(100,y,140);c.restore();dashed(c,function(){c.save();c.beginPath();c.rect(250,y-70,900,140);c.clip();p(260,y,880);c.restore()});c.strokeStyle="#e3e6ee";c.lineWidth=2;c.beginPath();c.moveTo(90,y+75);c.lineTo(W-90,y+75);c.stroke()})}
+function gLetters(set,title){return function(c){frame(c,title,"Napisz literki po śladzie");var per=set.length/2;
+ set.forEach(function(ch,i){var col=i%2,row=Math.floor(i/2),x=110+col*530,y=370+row*(1220/per);F(c,118,700);c.textAlign="left";c.textBaseline="middle";c.fillStyle="#2b2d42";c.fillText(ch,x,y);
+  for(var k=1;k<4;k++){c.save();c.setLineDash([8,8]);c.strokeStyle="#9aa0b4";c.lineWidth=3;c.strokeText(ch,x+k*115,y);c.restore()}})}}
+function gDigits(c){frame(c,"Cyfry 0–9","Napisz cyfry po śladzie");for(var d=0;d<10;d++){var y=360+d*128;F(c,104,700);c.textAlign="left";c.textBaseline="middle";c.fillStyle="#2b2d42";c.fillText(d,110,y);for(var k=1;k<9;k++){c.save();c.setLineDash([7,7]);c.strokeStyle="#9aa0b4";c.lineWidth=3;c.strokeText(d,110+k*118,y);c.restore()}}}
+function gMaze(n,lvl){return function(c){frame(c,"Labirynt – "+lvl,"Pomóż myszce dojść do sera");var cs=Math.floor(1000/n),ox=(W-cs*n)/2,oy=360,v=[],walls=[];for(var i=0;i<n*n;i++){v.push(0);walls.push([1,1,1,1])}
+ var st=[0];v[0]=1;while(st.length){var cur=st[st.length-1],x=cur%n,y=Math.floor(cur/n),nb=[];if(y>0&&!v[cur-n])nb.push([cur-n,0,2]);if(x<n-1&&!v[cur+1])nb.push([cur+1,1,3]);if(y<n-1&&!v[cur+n])nb.push([cur+n,2,0]);if(x>0&&!v[cur-1])nb.push([cur-1,3,1]);
+  if(!nb.length){st.pop();continue}var q=nb[Math.floor(Math.random()*nb.length)];walls[cur][q[1]]=0;walls[q[0]][q[2]]=0;v[q[0]]=1;st.push(q[0])}
+ walls[0][3]=0;walls[n*n-1][1]=0;c.strokeStyle="#2b2d42";c.lineWidth=n>14?5:7;c.lineCap="round";c.beginPath();
+ for(var j=0;j<n*n;j++){var X=ox+(j%n)*cs,Y=oy+Math.floor(j/n)*cs,w=walls[j];if(w[0]){c.moveTo(X,Y);c.lineTo(X+cs,Y)}if(w[1]){c.moveTo(X+cs,Y);c.lineTo(X+cs,Y+cs)}if(w[2]){c.moveTo(X,Y+cs);c.lineTo(X+cs,Y+cs)}if(w[3]){c.moveTo(X,Y);c.lineTo(X,Y+cs)}}c.stroke();
+ c.font="64px serif";c.textAlign="center";c.textBaseline="middle";c.fillText("🐭",ox-48,oy+cs/2);c.fillText("🧀",ox+n*cs+48,oy+(n-.5)*cs)}}
+function gDyplom(kind){return function(c){c.fillStyle="#fff";c.fillRect(0,0,W,H);var col=kind==="rat"?"#ef476f":"#06a77d";
+ c.strokeStyle=col;c.lineWidth=18;rr(c,60,60,W-120,H-120,40);c.stroke();c.lineWidth=4;rr(c,100,100,W-200,H-200,30);c.stroke();
+ c.textAlign="center";c.textBaseline="middle";c.font="150px serif";c.fillText(kind==="rat"?"🚑":"🦉",W/2,330);
+ c.fillStyle=col;F(c,130);c.fillText("DYPLOM",W/2,540);c.fillStyle="#2b2d42";F(c,60,700);c.fillText(kind==="rat"?"Małego Ratownika":"Super Bystrzaka",W/2,650);
+ F(c,40,600);c.fillText("dla",W/2,790);var n=nm();if(n){F(c,96);c.fillStyle=col;c.fillText(n,W/2,900)}else{c.strokeStyle="#999";c.lineWidth=3;c.beginPath();c.moveTo(300,930);c.lineTo(W-300,930);c.stroke()}
+ c.fillStyle="#2b2d42";F(c,40,600);var t=kind==="rat"?["za to, że wiem, jak wezwać pomoc,","znam numer 112","i umiem pomóc innym!"]:["za naukę, wytrwałość","i świetną zabawę","z Bystrzakami!"];t.forEach(function(s,i){c.fillText(s,W/2,1060+i*62)});
+ c.font="80px serif";c.fillText("⭐ ⭐ ⭐",W/2,1320);F(c,32,600);c.textAlign="left";c.fillText("Data: ______________",170,1530);c.textAlign="right";c.fillText("Podpis: ______________",W-170,1530)}}
+function gNagrody(c){frame(c,"Tabela nagród","Za każde zadanie przyklej naklejkę albo narysuj gwiazdkę");var days=["Pn","Wt","Śr","Cz","Pt","So","Nd"],tasks=["🪥 Myję zęby","🧸 Sprzątam zabawki","📖 Czytam","🍽️ Pomagam w domu","👕 Ubieram się sam","🌙 Idę spać o czasie"];
+ var x0=420,cw=(W-x0-80)/7,y0=330,rh=185;F(c,36,800);c.textAlign="center";c.textBaseline="middle";c.fillStyle="#2b2d42";days.forEach(function(d,i){c.fillText(d,x0+cw*(i+.5),y0+40)});
+ tasks.forEach(function(t,r){var y=y0+90+r*rh;c.textAlign="left";F(c,34,700);c.fillStyle="#2b2d42";c.fillText(t,90,y+rh/2);for(var i=0;i<7;i++){c.strokeStyle="#c9ced6";c.lineWidth=3;c.beginPath();c.arc(x0+cw*(i+.5),y+rh/2,Math.min(cw,rh)/2-14,0,7);c.stroke()}
+  c.strokeStyle="#e3e6ee";c.beginPath();c.moveTo(80,y);c.lineTo(W-80,y);c.stroke()});F(c,36,700);c.textAlign="center";c.fillText("Nagroda za cały tydzień: ________________________",W/2,y0+90+6*rh+60)}
+function g112(c){c.fillStyle="#fff";c.fillRect(0,0,W,H);c.fillStyle="#ef476f";rr(c,60,60,W-120,330,40);c.fill();c.fillStyle="#fff";c.textAlign="center";c.textBaseline="middle";F(c,190);c.fillText("112",W/2,200);F(c,40,700);c.fillText("Dzwonię, gdy ktoś potrzebuje pomocy",W/2,330);
+ c.fillStyle="#2b2d42";F(c,56);c.fillText("Co mówię?",W/2,480);var s=[["🙋","Kto dzwoni:","Nazywam się ..."],["❗","Co się stało:","np. babcia upadła i nie odpowiada"],["🏠","Gdzie jestem:","adres ................................................."],["☎️","Nie rozłączam się!","Słucham, co mówi dyspozytor"]];
+ s.forEach(function(q,i){var y=600+i*165;c.font="80px serif";c.textAlign="left";c.fillText(q[0],100,y);F(c,46);c.fillText(q[1],230,y-28);F(c,38,600);c.fillStyle="#555";c.fillText(q[2],230,y+30);c.fillStyle="#2b2d42"});
+ F(c,44);c.textAlign="center";c.fillText("Ważne numery",W/2,1300);F(c,38,700);[["Mama","..........................."],["Tata","..........................."],["999 Pogotowie","998 Straż · 997 Policja"]].forEach(function(r,i){c.textAlign="left";c.fillText(r[0],150,1390+i*80);c.textAlign="right";c.fillText(r[1],W-150,1390+i*80)});F(c,24,600);c.fillStyle="#9aa0b4";c.textAlign="center";c.fillText("🦉 Bystrzaki · bystrzaki.online · powieś na lodówce",W/2,H-50)}
+// lista: pierwsze 2 za darmo
+var IT=[{s:"🧩 Labirynty",n:"Labirynt – łatwy",f:gMaze(7,"łatwy")},{s:"🖍️ Kolorowanki",n:"Kolorowanka: Lew",f:gColor("lew")},
+ {s:"🧩 Labirynty",n:"Labirynt – średni",f:gMaze(11,"średni")},{s:"🧩 Labirynty",n:"Labirynt – trudny",f:gMaze(16,"trudny")},
+ {s:"🔢 Liczenie",n:"Policz i wpisz",f:gCount},{s:"🔢 Liczenie",n:"Dodawanie do 10",f:gMath("d10")},{s:"🔢 Liczenie",n:"Odejmowanie do 10",f:gMath("o10")},{s:"🔢 Liczenie",n:"Dodawanie i odejmowanie do 20",f:gMath("m20")},{s:"🔢 Liczenie",n:"Tabliczka mnożenia",f:gMath("mn")},
+ {s:"✏️ Pisanie",n:"Szlaczki",f:gSzlaczki},{s:"✏️ Pisanie",n:"Literki A–Ł",f:gLetters("A Ą B C Ć D E Ę F G H I J K L Ł".split(" "),"Literki A–Ł")},{s:"✏️ Pisanie",n:"Literki M–Ż",f:gLetters("M N Ń O Ó P R S Ś T U W Y Z Ź Ż".split(" "),"Literki M–Ż")},{s:"✏️ Pisanie",n:"Cyfry 0–9",f:gDigits},
+ {s:"🏅 Dyplomy i plansze",n:"Dyplom Super Bystrzaka",f:gDyplom("bz")},{s:"🏅 Dyplomy i plansze",n:"Dyplom Małego Ratownika",f:gDyplom("rat")},{s:"🏅 Dyplomy i plansze",n:"Tabela nagród",f:gNagrody},{s:"🏅 Dyplomy i plansze",n:"Karta 112 na lodówkę",f:g112}];
+for(var k in PICS)if(k!=="lew")IT.push({s:"🖍️ Kolorowanki",n:"Kolorowanka: "+PICS[k].n,f:gColor(k)});
+function render(i,sc){var cv=document.createElement("canvas");cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);var c=cv.getContext("2d");c.scale(sc,sc);c.lineJoin="round";IT[i].f(c);return cv}
+function pr(i){var cv=render(i,1),a=document.getElementById("printArea");a.innerHTML='<img src="'+cv.toDataURL("image/png")+'">';setTimeout(function(){window.print()},250)}
+function dl(i){var cv=render(i,1),a=document.createElement("a");a.download="bystrzaki-"+IT[i].n.toLowerCase().replace(/[^a-z0-9ąćęłńóśźż]+/g,"-")+".png";a.href=cv.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove()}
+function pall(sec){var a=document.getElementById("printArea"),h="";IT.forEach(function(it,i){if(it.s===sec)h+='<img src="'+render(i,1).toDataURL("image/png")+'">'});a.innerHTML=h;setTimeout(function(){window.print()},300)}
+function draw(){var secs=[],h='<p class="hello">🖨️ Karty do wydrukowania w formacie A4. Każdy wydruk labiryntu i działań jest nowy!</p><div class="namebox"><label for="imie"><b>Imię dziecka</b> (pojawi się na kartach i dyplomach):</label><input id="imie" maxlength="24" value="'+(ls("bystrzaki-druk-imie")||"").replace(/"/g,"")+'" oninput="ls(\'bystrzaki-druk-imie\',this.value)" onchange="thumbs()"></div>';
+ IT.forEach(function(it){if(secs.indexOf(it.s)<0)secs.push(it.s)});
+ secs.forEach(function(s){h+='<h2 class="sec">'+s+'</h2><div class="sheets">';IT.forEach(function(it,i){if(it.s===s)h+='<div class="sh"><canvas id="th'+i+'"></canvas><b>'+it.n+'</b><div class="bt"><button onclick="pr('+i+')">🖨️ Drukuj</button><button onclick="dl('+i+')">⬇️</button></div></div>'});h+='</div>'});
+ h+='<div class="parent"><b>Dla rodzica:</b> karty drukują się na całej kartce A4 (w ustawieniach drukarki wybierz „Dopasuj do strony”, bez marginesów). Labirynty i działania losują się przy każdym wydruku, więc można drukować wiele razy. Przycisk ⬇️ zapisuje kartę jako obrazek. Dwie pierwsze karty są za darmo, pozostałe są w pakiecie Premium.</div>';
+ app.innerHTML=h;thumbs()}
+function thumbs(){IT.forEach(function(it,i){setTimeout(function(){var t=document.getElementById("th"+i);if(!t)return;var s=render(i,.16);t.width=s.width;t.height=s.height;t.getContext("2d").drawImage(s,0,0)},20*i)})}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(draw);
+</script>
+<script src="../glos.js"></script>
+</body>
+</html>

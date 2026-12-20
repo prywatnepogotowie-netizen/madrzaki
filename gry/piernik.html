@@ -282,7 +282,7 @@ function decorate(keep){
  svg.innerHTML=sceneBase()+(H.custom?H.custom.map(function(q){return '<g transform="translate('+q[1]+','+q[2]+') scale('+q[3]+')">'+PARTS[q[0]].svg+'</g>'}).join(""):"")+H.ord.map(function(id){var p=byId(id);if(H.spin===id)return '<g><animateTransform attributeName="transform" type="rotate" from="0 '+p.cx+' '+p.cy+'" to="360 '+p.cx+' '+p.cy+'" dur="9s" repeatCount="indefinite"/>'+p.svg+'</g>';return '<g>'+p.svg+'</g>'}).join("")+'<g id="snow"></g><g id="dl"></g>';
  var dk=document.getElementById("dk");DORD.forEach(function(k){var b=document.createElement("button");b.innerHTML='<svg viewBox="-20 -20 40 40" style="background:#c98a4b;border-radius:10px">'+DECO[k]+'</svg>';b.onclick=function(){sel=k;[].forEach.call(dk.children,function(x){x.classList.remove("on")});b.classList.add("on");document.getElementById("msg").textContent="Dotknij domku 👆"};dk.appendChild(b)});
  dk.children[0].click();redraw();
- svg.addEventListener("pointerdown",function(e){if(!sel){say("Najpierw coś wybierz.");return}var q=pt4(e);decos.push([sel,Math.round(q[0]),Math.round(q[1]),rnd(-20,20)]);add(decos[decos.length-1],true);save();if(decos.length%6===0)say(pick(["Pięknie!","Super!","Brawo, artysto!"]))})}
+ svg.addEventListener("pointerdown",function(e){if(!sel){say("Najpierw coś wybierz.");return}var q=pt4(e);decos.push([sel,Math.round(q[0]),Math.round(q[1]),rnd(-20,20)]);add(decos[decos.length-1],true);save();if(decos.length%6===0)say(pick(["Pięknie!","Super!","Ekstra!","Ślicznie!","Wspaniale!"]))})}
 function pt4(e){var r=svg.getBoundingClientRect();return [(e.clientX-r.left)/r.width*400,(e.clientY-r.top)/r.height*400]}
 function add(d,an){var g=el("g",{transform:"translate("+d[1]+","+d[2]+") rotate("+d[3]+") scale(1.35)"});var i=el("g",an?{"class":"pop"}:{},DECO[d[0]]);g.appendChild(i);document.getElementById("dl").appendChild(g)}
 function redraw(){var L=document.getElementById("dl");L.innerHTML="";decos.forEach(function(d){add(d,false)});drawSnow()}
@@ -293,7 +293,7 @@ function snow(){snowOn=!snowOn;drawSnow();save();if(snowOn)say("Super!")}
 function undo(){decos.pop();redraw();save()}
 function clr(){decos=[];redraw();save()}
 function fin(){if(decos.length<3){say("Najpierw coś wybierz.");document.getElementById("msg").textContent="Dodaj jeszcze kilka ozdób 🍬";return}
- star(3);say("Brawo, artysto!");document.getElementById("msg").textContent="🎉 Pięknie udekorowane! +3 ⭐";if(window.BZProfil&&BZProfil.star)try{BZProfil.star(3)}catch(e){}}
+ star(3);say(["Brawo!","Wspaniale!","Ekstra!","Ślicznie!","Doskonale!","Jesteś Mistrzem Bystrzaków"][Math.floor(Math.random()*6)]);document.getElementById("msg").textContent="🎉 Pięknie udekorowane! +3 ⭐";if(window.BZProfil&&BZProfil.star)try{BZProfil.star(3)}catch(e){}}
 menu();
 
 </script>
