@@ -182,7 +182,7 @@ function setHouse(id){H=house(id);PIECES=H.P}
 function byId(id){return PIECES.filter(function(q){return q.id===id})[0]}
 function el(t,a,html){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(html)e.innerHTML=html;return e}
 function load(){try{return JSON.parse(ls(KEYH)||"null")}catch(e){return null}}
-function save(){ls(KEYH,JSON.stringify({h:H.id,d:decos,s:snowOn}))}
+function save(){ls(KEYH,JSON.stringify({h:H.id,d:decos,s:snowOn,parts:H.custom||undefined}))}
 var snowOn=false;
 function sceneBase(){return '<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3f5"/><stop offset="1" stop-color="#dff1fb"/></linearGradient></defs>'+
  '<rect width="400" height="400" fill="url(#sk)"/><circle cx="345" cy="55" r="30" fill="#ffd23f"/>'+
@@ -193,9 +193,9 @@ function sceneBase(){return '<defs><linearGradient id="sk" x1="0" y1="0" x2="0" 
 function thumb(h){return '<svg viewBox="40 60 320 280" style="width:100%;max-width:140px;display:block;margin:0 auto 6px">'+h.ord.map(function(id){var p=h.P.filter(function(q){return q.id===id})[0];return '<g>'+p.svg+'</g>'}).join("")+'</svg>'}
 function menu(){
  var d=load();app.innerHTML='<p class="hello">🏠 Wybierz domek, zbuduj go z części, a potem udekoruj słodyczami!</p><div class="tiles">'+
- HOUSES.map(function(h){return '<button class="tile" style="background:'+h.bg+'" onclick="build(\''+h.id+'\')">'+thumb(h)+'<b>'+h.n+'</b><small>'+h.P.length+' części</small></button>'}).join("")+'</div>'+
- (d&&d.d&&d.d.length?'<div class="row"><button class="btn on" onclick="decorate(true)">🍬 Mój ostatni domek</button></div>':'')+
- '<div class="parent"><b>Dla rodzica:</b> dziecko wybiera jeden z 8 domków i zamków z piernika, przeciąga części na przerywane kontury (ćwiczy dopasowanie kształtów i precyzję ruchu), a potem ozdabia go cukierkami, lukrem i śniegiem. Ostatni domek zapisuje się na tym urządzeniu.</div>';
+ '<button class="tile" style="background:#fff" onclick="free(false)"><span class="ic" style="font-size:64px;margin:14px 0">🛠️</span><b>Buduję sam!</b><small>Ułóż własny domek z części</small></button>'+HOUSES.map(function(h){return '<button class="tile" style="background:'+h.bg+'" onclick="build(\''+h.id+'\')">'+thumb(h)+'<b>'+h.n+'</b><small>'+h.P.length+' części</small></button>'}).join("")+'</div>'+
+ (d&&((d.d&&d.d.length)||(d.parts&&d.parts.length))?'<div class="row"><button class="btn on" onclick="decorate(true)">🍬 Mój ostatni domek</button>'+(d.h==="wlasny"?'<button class="btn" onclick="free(true)">🛠️ Buduję dalej</button>':'')+'</div>':'')+
+ '<div class="parent"><b>Dla rodzica:</b> dziecko wybiera jeden z 8 domków i zamków z piernika albo buduje własny z 15 części (ściany, dachy, wieże, okna, drzwi…), przeciąga części na przerywane kontury (ćwiczy dopasowanie kształtów i precyzję ruchu), a potem ozdabia go cukierkami, lukrem i śniegiem. Ostatni domek zapisuje się na tym urządzeniu.</div>';
  say("Gotowy do zabawy?")}
 function build(id){
  setHouse(id||H.id);placed=0;app.innerHTML='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>🔨 '+H.n+'</h2></div><div class="msg" id="msg">Przeciągnij części na swoje miejsca 👇</div><svg class="scene" id="sc" viewBox="0 0 400 560"></svg>';
@@ -221,12 +221,55 @@ function dropUp(e){var p=DR;if(!p)return;DR=null;document.getElementById("layer"
    else{say(pick(["Super!","Świetnie!","Pięknie!"]));document.getElementById("msg").textContent=p.n+" ✔ Zostało: "+(PIECES.length-placed)}}
   else{setT(p,p.home[0],p.home[1],p.hs);var g=document.getElementById("gh-"+p.id);g.classList.remove("hint");void g.getBoundingClientRect();g.classList.add("hint");if(navigator.vibrate)try{navigator.vibrate(60)}catch(x){}}}
 addEventListener("pointerup",dropUp);addEventListener("pointercancel",dropUp);
+
+// ===== Buduję sam: części do swobodnego układania =====
+var PARTS={
+ sciana:{n:"Ściana",svg:'<rect x="-90" y="-70" width="180" height="140" rx="6" fill="#c98a4b" stroke="#8a5230" stroke-width="3"/><path d="'+WAVE(-90,90,-50,11.25)+'" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'},
+ sciana2:{n:"Wąska ściana",svg:'<rect x="-45" y="-80" width="90" height="160" rx="5" fill="#d79a5a" stroke="#8a5230" stroke-width="3"/><path d="M-45 -45 L45 -45 M-45 30 L45 30" stroke="#fff" stroke-width="5" stroke-dasharray="7 6"/>'},
+ mur:{n:"Mur z blankami",svg:'<path d="'+CREN(-90,90,-60,60,15)+'" fill="#b97a3e" stroke="#7a4a22" stroke-width="3" stroke-linejoin="round"/>'},
+ wieza:{n:"Wieża",svg:'<rect x="-30" y="-95" width="60" height="190" rx="4" fill="#a0612f" stroke="#6b3e26" stroke-width="3"/><path d="M-30 -60 L30 -60 M-30 40 L30 40" stroke="#fff" stroke-width="5" stroke-dasharray="6 6"/>'},
+ dach:{n:"Dach",svg:'<polygon points="-115,55 0,-60 115,55" fill="#6b3e26" stroke="#4a2a18" stroke-width="3" stroke-linejoin="round"/><path d="'+WAVE(-115,115,55,14.375)+'" fill="#fff" stroke="#fff" stroke-width="3"/>'},
+ dach2:{n:"Czerwony dach",svg:'<polygon points="-115,55 0,-60 115,55" fill="#e8556b" stroke="#a8324a" stroke-width="3" stroke-linejoin="round"/>'+DOTS([[0,-25],[-25,10],[25,10],[-55,40],[0,40],[55,40]])},
+ szpic:{n:"Spiczasty dach",svg:'<polygon points="-42,50 0,-70 42,50" fill="#b197fc" stroke="#7b61ff" stroke-width="3" stroke-linejoin="round"/>'+DOTS([[0,-30],[-12,5],[12,5],[-22,38],[0,38],[22,38]])},
+ drzwi:{n:"Drzwi",svg:'<path d="M-24 40 L-24 -16 A24 24 0 0 1 24 -16 L24 40 Z" fill="#8a5230" stroke="#5a3218" stroke-width="3"/><circle cx="12" cy="10" r="5" fill="#ffd23f"/>'},
+ brama:{n:"Brama",svg:'<path d="M-30 40 L-30 -5 A30 30 0 0 1 30 -5 L30 40 Z" fill="#6b3e26" stroke="#4a2a18" stroke-width="3"/><path d="M-15 -28 L-15 40 M0 -35 L0 40 M15 -28 L15 40 M-30 5 L30 5 M-30 22 L30 22" stroke="#ffd23f" stroke-width="3"/>'},
+ okno:{n:"Okno",svg:'<rect x="-24" y="-22" width="48" height="44" rx="4" fill="#ffe9a8" stroke="#fff" stroke-width="6"/><path d="M0 -22 L0 22 M-24 0 L24 0" stroke="#fff" stroke-width="5"/>'},
+ okno2:{n:"Okrągłe okno",svg:'<circle r="20" fill="#ffe9a8" stroke="#fff" stroke-width="5"/><path d="M0 -20 L0 20 M-20 0 L20 0" stroke="#fff" stroke-width="4"/>'},
+ komin:{n:"Komin",svg:'<rect x="-16" y="-35" width="32" height="70" fill="#e8556b" stroke="#a8324a" stroke-width="3"/><rect x="-21" y="-43" width="42" height="15" rx="5" fill="#fff"/><path d="M-16 -10 L16 -18 M-16 10 L16 2" stroke="#fff" stroke-width="5"/>'},
+ flaga:{n:"Flaga",svg:'<path d="M-15 45 L-15 -40" stroke="#6b3e26" stroke-width="4" stroke-linecap="round"/><polygon points="-15,-40 25,-27 -15,-14" fill="#e8556b" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>'},
+ choinka:{n:"Choinka",svg:'<rect x="-8" y="40" width="16" height="22" fill="#8a5230"/><polygon points="0,-60 -40,0 -22,0 -50,45 50,45 22,0 40,0" fill="#3f8a5a" stroke="#2b6a42" stroke-width="3" stroke-linejoin="round"/><path d="M-30 30 Q0 40 30 30 M-22 -5 Q0 5 22 -5" fill="none" stroke="#fff" stroke-width="4"/>'},
+ ludzik:{n:"Piernikowy ludzik",svg:'<g transform="scale(2)">'+'<g fill="#c98a4b" stroke="#fff" stroke-width="2.5"><circle cy="-14" r="9"/><path d="M-8 -5 L-18 2 L-15 7 L-7 2 L-10 20 L-4 22 L0 10 L4 22 L10 20 L7 2 L15 7 L18 2 L8 -5 Z"/></g><circle cx="-3" cy="-15" r="1.6" fill="#4a2a18"/><circle cx="3" cy="-15" r="1.6" fill="#4a2a18"/><circle cy="2" r="2" fill="#e8556b"/><circle cy="9" r="2" fill="#6cc56a"/></g>'}
+};
+var PORD=["sciana","sciana2","mur","wieza","dach","dach2","szpic","drzwi","brama","okno","okno2","komin","flaga","choinka","ludzik"];
+var FP=[],FSEL=-1,FDR=null;
+function partEl(q,i){var g=el("g",{transform:"translate("+q[1]+","+q[2]+") scale("+q[3]+")","data-i":i},PARTS[q[0]].svg);return g}
+function free(keep){
+ var d=load();FP=keep&&d&&d.h==="wlasny"&&d.parts?d.parts:[];FSEL=-1;H={id:"wlasny",n:"Mój domek",ord:[],P:[]};PIECES=H.P;
+ app.innerHTML='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>🛠️ Buduję sam</h2></div><div class="msg" id="msg">Dotknij części na dole – pojawi się na obrazku. Przesuń ją palcem.</div>'+
+ '<svg class="scene" id="sc" viewBox="0 0 400 400"></svg><div class="tools" id="ft"><button class="btn" onclick="fScale(1.15)">➕ Większe</button><button class="btn" onclick="fScale(1/1.15)">➖ Mniejsze</button><button class="btn" onclick="fFront()">⬆️ Na wierzch</button><button class="btn" onclick="fBack()">⬇️ Pod spód</button><button class="btn" onclick="fDel()">🗑️ Usuń</button></div>'+
+ '<div class="deco" id="pk"></div><div class="tools"><button class="btn" onclick="fClear()">🧽 Od nowa</button><button class="btn main" onclick="fDone()">✅ Gotowe – dekoruję</button></div>';
+ svg=document.getElementById("sc");svg.innerHTML=sceneBase()+'<g id="fl"></g>';
+ var pk=document.getElementById("pk");PORD.forEach(function(k){var b=document.createElement("button");b.title=PARTS[k].n;b.innerHTML='<svg viewBox="-120 -100 240 200"><g>'+PARTS[k].svg+'</g></svg>';b.onclick=function(){FP.push([k,200,200,k==="ludzik"||k==="okno"||k==="okno2"||k==="drzwi"||k==="komin"||k==="flaga"?1:.8]);FSEL=FP.length-1;fDraw();fSave();say(pick(["Super!","Świetnie!"]))};pk.appendChild(b);try{var sv=b.firstChild,bb=sv.firstChild.getBBox(),m=Math.max(bb.width,bb.height)/2+8,cx=bb.x+bb.width/2,cy=bb.y+bb.height/2;sv.setAttribute("viewBox",(cx-m)+" "+(cy-m)+" "+2*m+" "+2*m)}catch(_){}});
+ fDraw();
+ svg.addEventListener("pointerdown",function(e){var t=e.target.closest&&e.target.closest("[data-i]");if(!t){FSEL=-1;fDraw();return}var i=+t.getAttribute("data-i"),q=pt4(e);FSEL=i;FDR={i:i,dx:FP[i][1]-q[0],dy:FP[i][2]-q[1]};fDraw();e.preventDefault()});
+ svg.addEventListener("pointermove",function(e){if(!FDR)return;var q=pt4(e);FP[FDR.i][1]=Math.round(Math.max(0,Math.min(400,q[0]+FDR.dx)));FP[FDR.i][2]=Math.round(Math.max(0,Math.min(400,q[1]+FDR.dy)));var g=svg.querySelector('[data-i="'+FDR.i+'"]');if(g)g.setAttribute("transform","translate("+FP[FDR.i][1]+","+FP[FDR.i][2]+") scale("+FP[FDR.i][3]+")");e.preventDefault()},{passive:false});
+ function up(){if(FDR){FDR=null;fSave()}}svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);svg.addEventListener("pointerleave",up);
+ say("Gotowy do zabawy?")}
+function fDraw(){var L=document.getElementById("fl");if(!L)return;L.innerHTML="";FP.forEach(function(q,i){var g=partEl(q,i);g.style.cursor="grab";L.appendChild(g);if(i===FSEL){var b=g.getBBox();var r=el("rect",{x:b.x-6,y:b.y-6,width:b.width+12,height:b.height+12,rx:10,fill:"none",stroke:"#ef476f","stroke-width":3/q[3],"stroke-dasharray":(10/q[3])+" "+(7/q[3])});g.appendChild(r)}});
+ var t=document.getElementById("ft");if(t)t.style.visibility=FSEL>=0?"visible":"hidden"}
+function fSave(){ls(KEYH,JSON.stringify({h:"wlasny",parts:FP,d:[],s:false}))}
+function fScale(k){if(FSEL<0)return;FP[FSEL][3]=Math.max(.3,Math.min(2.5,+(FP[FSEL][3]*k).toFixed(2)));fDraw();fSave()}
+function fFront(){if(FSEL<0)return;FP.push(FP.splice(FSEL,1)[0]);FSEL=FP.length-1;fDraw();fSave()}
+function fBack(){if(FSEL<0)return;FP.unshift(FP.splice(FSEL,1)[0]);FSEL=0;fDraw();fSave()}
+function fDel(){if(FSEL<0)return;FP.splice(FSEL,1);FSEL=-1;fDraw();fSave()}
+function fClear(){FP=[];FSEL=-1;fDraw();fSave()}
+function fDone(){if(FP.length<2){document.getElementById("msg").textContent="Dodaj jeszcze kilka części 🧱";say("Najpierw coś wybierz.");return}star(2);say("Brawo!");H.custom=FP;ls(KEYH,JSON.stringify({h:"wlasny",parts:FP,d:[],s:false}));setTimeout(function(){decorate(true)},600)}
 function decorate(keep){
- var d=load();if(keep&&d)setHouse(d.h||"klasyczny");decos=keep&&d?d.d||[]:[];snowOn=keep&&d?!!d.s:false;if(!keep)save();
+ var d=load();if(keep&&d){if(d.h==="wlasny"){H={id:"wlasny",n:"Mój domek",ord:[],P:[],custom:d.parts||[]};PIECES=H.P}else setHouse(d.h||"klasyczny")}decos=keep&&d?d.d||[]:[];snowOn=keep&&d?!!d.s:false;if(!keep)save();
  app.innerHTML='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>🍬 Udekoruj</h2></div><div class="msg" id="msg">Wybierz ozdobę i dotknij domku</div>'+
  '<svg class="scene" id="sc" viewBox="0 0 400 400"></svg><div class="deco" id="dk"></div><div class="tools"><button class="btn" onclick="undo()">↩️ Cofnij</button><button class="btn" id="sn" onclick="snow()">❄️ Śnieg</button><button class="btn" onclick="clr()">🧽 Wyczyść</button><button class="btn main" onclick="fin()">✅ Gotowe</button></div>';
  svg=document.getElementById("sc");
- svg.innerHTML=sceneBase()+H.ord.map(function(id){var p=byId(id);if(H.spin===id)return '<g><animateTransform attributeName="transform" type="rotate" from="0 '+p.cx+' '+p.cy+'" to="360 '+p.cx+' '+p.cy+'" dur="9s" repeatCount="indefinite"/>'+p.svg+'</g>';return '<g>'+p.svg+'</g>'}).join("")+'<g id="snow"></g><g id="dl"></g>';
+ svg.innerHTML=sceneBase()+(H.custom?H.custom.map(function(q){return '<g transform="translate('+q[1]+','+q[2]+') scale('+q[3]+')">'+PARTS[q[0]].svg+'</g>'}).join(""):"")+H.ord.map(function(id){var p=byId(id);if(H.spin===id)return '<g><animateTransform attributeName="transform" type="rotate" from="0 '+p.cx+' '+p.cy+'" to="360 '+p.cx+' '+p.cy+'" dur="9s" repeatCount="indefinite"/>'+p.svg+'</g>';return '<g>'+p.svg+'</g>'}).join("")+'<g id="snow"></g><g id="dl"></g>';
  var dk=document.getElementById("dk");DORD.forEach(function(k){var b=document.createElement("button");b.innerHTML='<svg viewBox="-20 -20 40 40" style="background:#c98a4b;border-radius:10px">'+DECO[k]+'</svg>';b.onclick=function(){sel=k;[].forEach.call(dk.children,function(x){x.classList.remove("on")});b.classList.add("on");document.getElementById("msg").textContent="Dotknij domku 👆"};dk.appendChild(b)});
  dk.children[0].click();redraw();
  svg.addEventListener("pointerdown",function(e){if(!sel){say("Najpierw coś wybierz.");return}var q=pt4(e);decos.push([sel,Math.round(q[0]),Math.round(q[1]),rnd(-20,20)]);add(decos[decos.length-1],true);save();if(decos.length%6===0)say(pick(["Pięknie!","Super!","Brawo, artysto!"]))})}
