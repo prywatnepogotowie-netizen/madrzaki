@@ -6,7 +6,7 @@
  function mark(){try{SS.setItem(K,"1")}catch(e){}}
  function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="pl-PL";u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
  function esc(s){return String(s||"").replace(/[<>&"]/g,"")}
- function shrink(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),z=220;c.width=c.height=z;var m=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,z,z);cb(c.toDataURL("image/jpeg",.8))};im.src=r.result};r.readAsDataURL(file)}
+ function shrink(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),z=220;c.width=c.height=z;var m=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,z,z);cb(c.toDataURL("image/jpeg",.8))};im.onerror=function(){alert("Nie udało się wczytać tego zdjęcia. Spróbuj inne.")};im.src=r.result};r.readAsDataURL(file)}
  function pickPhoto(){}
  document.addEventListener("change",function(e){var t=e.target;if(!t||t.type!=="file"||!t.closest)return;var L=t.closest("label[data-k]");if(!L||!t.closest("#bzkto"))return;
   var f=t.files&&t.files[0],k=L.dataset.k,B=window.Bystrzaki;t.value="";if(!f||!B)return;var nmI=document.querySelector("#bzkto #bzkn"),nm=nmI?nmI.value.trim():"";
@@ -38,7 +38,7 @@
  function show(){var B=window.Bystrzaki;if(!B||!B.list)return;mark();css();var list=B.list(),cur=B.current(),d=document.createElement("div");d.id="bzkto";
   var named=list.filter(function(p){return p.n});
   if(!named.length){ // pierwszy raz: dziecko wybiera swoje zwierzątko
-   d.innerHTML='<button class="ear" id="bzke" aria-label="Posłuchaj">👂</button><h2>Wybierz swoje zwierzątko!</h2><p>To będzie Twój znaczek w grach 🌟</p><label class="bigcam" id="bzkf" data-k="first">📷 albo zrób zdjęcie<input type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"></label><div class="av">'+AV.map(function(a){return '<button data-a="'+a+'">'+a+'</button>'}).join("")+'</div>'+
+   d.innerHTML='<button class="ear" id="bzke" aria-label="Posłuchaj">👂</button><h2>Wybierz swoje zwierzątko!</h2><p>To będzie Twój znaczek w grach 🌟</p><label class="bigcam" id="bzkf" data-k="first">📷 albo zrób zdjęcie<input type="file" accept="image/*" style="position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;font-size:40px;cursor:pointer;z-index:2;-webkit-appearance:none"></label><div class="av">'+AV.map(function(a){return '<button data-a="'+a+'">'+a+'</button>'}).join("")+'</div>'+
     '<input id="bzkn" maxlength="14" placeholder="Imię – wpisuje rodzic"><div class="small"><button id="bzkx">Pomiń</button></div>';
    var msg="Wybierz swoje zwierzątko. To będzie twój znaczek w grach.";
    document.body.appendChild(d);say(msg);
@@ -49,7 +49,7 @@
   var T=window.BZtwarz,face1=T&&T.on();
   d.innerHTML='<button class="ear" id="bzke" aria-label="Posłuchaj">👂</button><h2>Kto dziś gra?</h2>'+
    (face1?'<div class="lens"><video id="bzkv" playsinline muted autoplay></video></div><p id="bzks">👀 Popatrz w aparat</p><button class="skip" id="bzkskip">Pomiń ➡️</button><p style="margin:10px 0 8px">albo dotknij siebie 👇</p>':'<p>Dotknij siebie 👇</p>')+
-   '<div class="ps">'+list.map(function(p){return '<div class="pp" role="button" data-id="'+p.id+'">'+face(p,B)+esc(p.n||"…")+'<label class="cam" data-k="'+p.id+'" aria-label="Dodaj zdjęcie">📷<input type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"></label></div>'}).join("")+'</div>'+
+   '<div class="ps">'+list.map(function(p){return '<div class="pp" role="button" data-id="'+p.id+'">'+face(p,B)+esc(p.n||"…")+'<label class="cam" data-k="'+p.id+'" aria-label="Dodaj zdjęcie">📷<input type="file" accept="image/*" style="position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;font-size:40px;cursor:pointer;z-index:2;-webkit-appearance:none"></label></div>'}).join("")+'</div>'+
    '<div class="small"><button id="bzkn2">➕ Nowe dziecko</button><button id="bzkset">⚙️ Zmień imię / usuń</button>'+(T?(face1?'<button id="bzkoff">🚫 Wyłącz zabawę z aparatem</button>':'<button id="bzkon">📸 Zabawa: poznaj mnie!</button>'):'')+'</div>';
   var msg2=face1?"Kto dziś gra? Popatrz w aparat. Albo dotknij siebie.":"Kto dziś gra? Dotknij siebie.";
   document.body.appendChild(d);say(msg2);
@@ -77,7 +77,7 @@
   document.body.appendChild(d);
   d.addEventListener("click",function(e){if(e.target.id==="bzkyes"){window.BZtwarz.enable();d.remove();show()}else if(e.target.id==="bzkno"){d.remove();show()}})}
  function addKid(){var B=window.Bystrzaki,d=document.createElement("div");d.id="bzkto";
-  d.innerHTML='<button class="ear" id="bzke">👂</button><h2>Nowy gracz!</h2><input id="bzkn" maxlength="14" placeholder="Imię – wpisuje rodzic" style="margin:6px 0 10px"><p>Zrób zdjęcie albo wybierz zwierzątko</p><label class="bigcam" id="bzkf" data-k="new">📷 Zrób zdjęcie<input type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"></label><div class="av">'+AV.map(function(a){return '<button data-a="'+a+'">'+a+'</button>'}).join("")+'</div><div class="small"><button id="bzkx">Anuluj</button></div>';
+  d.innerHTML='<button class="ear" id="bzke">👂</button><h2>Nowy gracz!</h2><input id="bzkn" maxlength="14" placeholder="Imię – wpisuje rodzic" style="margin:6px 0 10px"><p>Zrób zdjęcie albo wybierz zwierzątko</p><label class="bigcam" id="bzkf" data-k="new">📷 Zrób zdjęcie<input type="file" accept="image/*" style="position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;font-size:40px;cursor:pointer;z-index:2;-webkit-appearance:none"></label><div class="av">'+AV.map(function(a){return '<button data-a="'+a+'">'+a+'</button>'}).join("")+'</div><div class="small"><button id="bzkx">Anuluj</button></div>';
   var msg="Nowy gracz! Zrób zdjęcie albo wybierz swoje zwierzątko.";document.body.appendChild(d);say(msg);
   function nm(){return d.querySelector("#bzkn").value.trim()}
   d.addEventListener("click",function(e){var t=e.target;if(t.id==="bzke"){say(msg);return}if(t.id==="bzkx"){d.remove();return}
