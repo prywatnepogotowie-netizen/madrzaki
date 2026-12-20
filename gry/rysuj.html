@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <script src="../profil.js"></script>
 <script src="../premium.js"></script>
+<script src="mapy.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Rysuję i koloruję – kolorowanki online dla dzieci – Bystrzaki</title>
 <meta name="description" content="Kolorowanki online dla dzieci 4–8 lat: robot, koszykówka, domek, kotek, rakieta. Malowanie palcem, wiadro z farbą, zapis i druk rysunku.">
@@ -75,6 +76,8 @@ var PICS={
   ln(c,[110,150,130,190,110,230,90,190,110,150]);ln(c,[680,250,700,290,680,330,660,290,680,250]);circ(c,150,450,14);circ(c,660,520,14);}},
  serce:{n:"Serce i tęcza",f:function(c){L(c);for(var i=0;i<4;i++){c.beginPath();c.arc(400,460,330-i*50,Math.PI,0);c.stroke();}
   c.beginPath();c.moveTo(400,700);c.bezierCurveTo(200,580,250,420,400,500);c.bezierCurveTo(550,420,600,580,400,700);c.stroke();ln(c,[30,460,170,460]);ln(c,[630,460,770,460]);}},
+ polska:{n:"Mapa Polski",h:1,f:function(c){L(c);c.lineWidth=5;if(window.Path2D&&window.MAPA_PL){c.stroke(new Path2D(MAPA_PL));c.lineWidth=4;c.beginPath();var x=MAPA_WAW[0],y=MAPA_WAW[1];for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,r=i%2?9:22;c.lineTo(x+r*Math.cos(a),y+r*Math.sin(a))}c.closePath();c.stroke();}}},
+ europa:{n:"Mapa Europy",h:1,f:function(c){L(c);c.lineWidth=3;if(window.Path2D&&window.MAPA_EU)c.stroke(new Path2D(MAPA_EU));c.lineWidth=6;c.strokeRect(3,3,794,794);}},
  mandala:{n:"Mandala",h:1,f:function(c){L(c);c.lineWidth=6;var cx=400,cy=400;[360,290,210,130,60].forEach(function(r){circ(c,cx,cy,r)});
   for(var i=0;i<12;i++){var a=i*Math.PI/6;c.beginPath();c.ellipse(cx+Math.cos(a)*250,cy+Math.sin(a)*250,40,22,a,0,Math.PI*2);c.stroke();
    ln(c,[cx+Math.cos(a)*130,cy+Math.sin(a)*130,cx+Math.cos(a)*210,cy+Math.sin(a)*210]);
