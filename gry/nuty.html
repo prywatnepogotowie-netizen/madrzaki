@@ -114,6 +114,6 @@ function mark(){var S=SONGS[G.k];document.querySelectorAll(".key").forEach(funct
 function demo(){var S=SONGS[G.k];S.s.forEach(function(x,i){setTimeout(function(){tone(x,.5);var k=document.getElementById("k"+x);if(k){k.classList.add("down");setTimeout(function(){k.classList.remove("down")},200)}},i*450)})}
 menu();
 </script>
-<script src="../glos.js"></script>
+<script src="../glos.js?v=3"></script>
 </body>
 </html>

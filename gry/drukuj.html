@@ -135,6 +135,6 @@ function draw(){var secs=[],h='<p class="hello">🖨️ Karty do wydrukowania w 
 function thumbs(){IT.forEach(function(it,i){setTimeout(function(){var t=document.getElementById("th"+i);if(!t)return;var s=render(i,.16);t.width=s.width;t.height=s.height;t.getContext("2d").drawImage(s,0,0)},20*i)})}
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(draw);
 </script>
-<script src="../glos.js"></script>
+<script src="../glos.js?v=3"></script>
 </body>
 </html>

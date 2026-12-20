@@ -107,6 +107,6 @@ function fill(x,y){var img=ctx.getImageData(0,0,S,S),d=img.data,i0=(y*S+x)*4,tr=
 function save(){try{var a=document.createElement("a");a.download="moj-rysunek-bystrzaki.png";a.href=cv.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove();say(["Brawo!","Wspaniale!","Ekstra!","Ślicznie!","Doskonale!","Jesteś Mistrzem Bystrzaków"][Math.floor(Math.random()*6)]);try{localStorage.setItem("bystrzaki-rysuj-stars",(+localStorage.getItem("bystrzaki-rysuj-stars")||0)+1)}catch(_){}}catch(e){}}
 menu();
 </script>
-<script src="../glos.js"></script>
+<script src="../glos.js?v=3"></script>
 </body>
 </html>

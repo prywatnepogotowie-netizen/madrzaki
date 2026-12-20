@@ -96,27 +96,28 @@
 (function(){try{if(window.__bzHit)return;var s=document.createElement('script');s.src='/stat.js?v=1';s.defer=true;document.head.appendChild(s)}catch(e){}})();
 
 /* Bystrzaki – „Czytaj mi”: dla dzieci, które jeszcze nie czytają.
-   Pierwsze dotknięcie kafelka gry czyta na głos jego nazwę, drugie otwiera grę.
-   Przycisk 👂 w lewym dolnym rogu włącza i wyłącza czytanie (zapis na tym urządzeniu). */
+   Jedno dotknięcie kafelka od razu otwiera grę. Mały głośniczek 🔊 na kafelku czyta jego nazwę.
+   Przycisk 👂 w lewym dolnym rogu pokazuje i chowa głośniczki (zapis na tym urządzeniu). */
 (function(){
  if(!("speechSynthesis" in window))return;
  var K="bystrzaki-czytaj",on=true;try{on=localStorage.getItem(K)!=="0"}catch(e){}
- var SEL="a.game,.tiles .tile,.bigs .pic,.pics .pic,.menu .pic",last=null,lastT=0,told=0;
+ var SEL="a.game,.tiles .tile,.bigs .pic,.pics .pic,.menu .pic";
  function txt(el){var h=el.querySelector("h3,b"),t=h?h.textContent:el.textContent;
   if(el.matches("a.game")){var p=el.querySelector("p");if(p)t+=". "+p.textContent}
-  return t.replace(/[\u{1F000}-\u{1FFFF}\u{2190}-\u{2BFF}\u{FE0F}\u{200D}]/gu," ").replace(/\s+/g," ").trim()}
+  return t.replace(/🔊/g,"").replace(/[\u{1F000}-\u{1FFFF}\u{2190}-\u{2BFF}\u{FE0F}\u{200D}]/gu," ").replace(/\s+/g," ").trim()}
  function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="pl-PL";u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
  function css(){if(document.getElementById("bzrcss"))return;var s=document.createElement("style");s.id="bzrcss";
   s.textContent="#bzr{position:fixed;left:12px;bottom:12px;z-index:9999;border:none;border-radius:50%;width:52px;height:52px;padding:0;font:26px system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2);background:#fff;color:#2b2d42}#bzr.on{background:#ffd166}"+
-  ".bzr-hi{outline:5px solid #ef476f!important;outline-offset:3px;animation:bzrp .7s ease-in-out infinite alternate;position:relative}@keyframes bzrp{to{outline-color:#ffd166;transform:scale(1.03)}}"+
-  ".bzr-hi::after{content:'👆 Jeszcze raz';position:absolute;left:50%;top:-14px;transform:translateX(-50%);background:#ef476f;color:#fff;font:800 13px system-ui,sans-serif;padding:3px 9px;border-radius:999px;white-space:nowrap;z-index:3}@media print{#bzr{display:none}}";document.head.appendChild(s)}
- function clear(){var o=document.querySelectorAll(".bzr-hi");for(var i=0;i<o.length;i++)o[i].classList.remove("bzr-hi")}
- document.addEventListener("click",function(e){if(!on)return;var el=e.target.closest&&e.target.closest(SEL);if(!el||el.closest("[data-od-razu]"))return;
-  if(el===last&&Date.now()-lastT<6000){last=null;clear();return}
-  e.preventDefault();e.stopImmediatePropagation();last=el;lastT=Date.now();clear();el.classList.add("bzr-hi");
-  speak(txt(el)+(told<2?". Dotknij jeszcze raz, żeby zagrać.":""));told++},true);
- function btn(){css();if(document.getElementById("bzr"))return;var b=document.createElement("button");b.id="bzr";b.type="button";
-  function lab(){b.textContent="👂";b.title=on?"Czytam nazwy gier – dotknij, żeby wyłączyć":"Czytaj mi nazwy gier";b.setAttribute("aria-label",b.title);b.classList.toggle("on",on)}lab();
-  b.onclick=function(){on=!on;try{localStorage.setItem(K,on?"1":"0")}catch(e){}lab();clear();speak(on?"Dotknij obrazka, a przeczytam, co to jest.":"Wyłączone.")};document.body.appendChild(b)}
+  ".bzr-b{position:absolute;left:6px;top:6px;z-index:4;width:38px;height:38px;border-radius:50%;background:#3a86ff;color:#fff;display:flex;align-items:center;justify-content:center;font:20px system-ui,sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.18);cursor:pointer;line-height:1}"+
+  ".bzr-b.say{background:#ffd166;transform:scale(1.15)}body.bzr-off .bzr-b{display:none}@media print{#bzr,.bzr-b{display:none}}";document.head.appendChild(s)}
+ function add(){var L=document.querySelectorAll(SEL);for(var i=0;i<L.length;i++){var el=L[i];if(el.__bzr||el.closest("[data-od-razu]"))continue;el.__bzr=1;
+  if(getComputedStyle(el).position==="static")el.style.position="relative";var b=document.createElement("span");b.className="bzr-b";b.setAttribute("role","button");b.setAttribute("aria-label","Posłuchaj");b.textContent="🔊";el.appendChild(b)}}
+ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".bzr-b");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+  var o=document.querySelectorAll(".bzr-b.say");for(var i=0;i<o.length;i++)o[i].classList.remove("say");b.classList.add("say");setTimeout(function(){b.classList.remove("say")},1500);speak(txt(b.parentNode))},true);
+ var tm=0;function sched(){clearTimeout(tm);tm=setTimeout(add,120)}
+ function btn(){css();document.body.classList.toggle("bzr-off",!on);add();try{new MutationObserver(sched).observe(document.body,{childList:true,subtree:true})}catch(e){}
+  if(document.getElementById("bzr"))return;var b=document.createElement("button");b.id="bzr";b.type="button";
+  function lab(){b.textContent="👂";b.title=on?"Głośniczki na kafelkach – dotknij, żeby schować":"Pokaż głośniczki na kafelkach";b.setAttribute("aria-label",b.title);b.classList.toggle("on",on);document.body.classList.toggle("bzr-off",!on)}lab();
+  b.onclick=function(){on=!on;try{localStorage.setItem(K,on?"1":"0")}catch(e){}lab();speak(on?"Dotknij niebieskiego głośniczka, a przeczytam nazwę.":"Wyłączone.")};document.body.appendChild(b)}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",btn);else btn();
 })();
