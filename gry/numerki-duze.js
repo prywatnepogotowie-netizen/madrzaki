@@ -11,13 +11,15 @@ function decode(p){if(p.reg)return;var b=atob(p.rle),u=new Uint16Array(b.length/
  p.reg=reg;p.ed=ed;p.rgb=p.pal.map(hex);
  p.cnt=p.pal.map(function(){return 0});p.rc.forEach(function(c){p.cnt[c]++});
  // realistyczne: pomalowane pola pokazują prawdziwe zdjęcie
- if(p.hd&&!p.ph){var ih=new Image();ih.onload=function(){try{var c2=document.createElement("canvas");c2.width=c2.height=n;var x2=c2.getContext("2d");x2.drawImage(ih,0,0,n,n);p.ph=x2.getImageData(0,0,n,n).data;if(B&&B.p===p)draw()}catch(e){}};ih.src=p.hd}
+ if(p.hd&&!p.ph){var ih=new Image();ih.onload=function(){try{var c2=document.createElement("canvas");c2.width=c2.height=n;var x2=c2.getContext("2d");x2.drawImage(ih,0,0,n,n);p.ph=x2.getImageData(0,0,n,n).data;c2.width=c2.height=0;if(B&&B.p===p)draw()}catch(e){}};ih.src=p.hd}
  if(p.ink){var im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(p.ink);p.inkImg=im;im.onload=function(){if(B&&B.p===p)draw()}}}
 function saved(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
 function store(id,f){var s=saved();s[id]=f;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
 function stateOf(id,p){var s=saved()[id],f=new Uint8Array(p.rc.length);if(s&&s.length===f.length)for(var i=0;i<s.length&&i<f.length;i++)f[i]=s.charCodeAt(i)===49?1:0;return f}
 function pack(f){var s="";for(var i=0;i<f.length;i++)s+=f[i]?"1":"0";return s}
-function paintBase(p,filled,sel,full){var n=p.n,cv=document.createElement("canvas");cv.width=cv.height=n;var cx=cv.getContext("2d"),im=cx.createImageData(n,n),d=im.data;
+var BASE=null;
+// jedno płótno pomocnicze na całą grę – iPhone (Safari) blokuje rysowanie, gdy tworzymy za dużo płócien
+function paintBase(p,filled,sel,full,own){var n=p.n,cv;if(own){cv=document.createElement("canvas")}else{cv=BASE||(BASE=document.createElement("canvas"))}if(cv.width!==n){cv.width=cv.height=n}var cx=cv.getContext("2d"),im=cx.createImageData(n,n),d=im.data;
  for(var i=0,o=0;i<n*n;i++,o+=4){var r=p.reg[i],c,f=filled[r]||full;
   if(f&&p.ph){d[o]=p.ph[o];d[o+1]=p.ph[o+1];d[o+2]=p.ph[o+2]}
   else if(f){c=p.rgb[p.rc[r]];if(p.ed[i]){d[o]=d[o+1]=40;d[o+2]=52}else{d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2]}}
@@ -60,7 +62,7 @@ function bpal(){var p=B.p;$("bpal").innerHTML=p.pal.map(function(c,i){var l=hex(
  var s=$("bpal").querySelector(".sel");if(s&&s.scrollIntoView)try{s.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}}
 window.bPick=function(i){B.sel=i;bpal();draw();say(i+1)};
 function prog(){var n=0;for(var i=0;i<B.f.length;i++)n+=B.f[i];$("bpg").style.width=(n/B.f.length*100)+"%"}
-function draw(){if(!B)return;var p=B.p,cv=$("bcv"),wrap=$("bwrap"),W=wrap.clientWidth||360,css=W*B.z,dpr=Math.min(window.devicePixelRatio||1,3),px=Math.min(Math.round(css*dpr),4096);
+function draw(){if(!B)return;var p=B.p,cv=$("bcv"),wrap=$("bwrap"),W=wrap.clientWidth||360,css=W*B.z,dpr=Math.min(window.devicePixelRatio||1,3),px=Math.min(Math.round(css*dpr),/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)&&"ontouchend" in document?2600:4096);
  cv.style.width=css+"px";cv.style.height=css+"px";if(cv.width!==px){cv.width=cv.height=px}
  var cx=cv.getContext("2d"),all=true;for(var i=0;i<B.f.length;i++)if(!B.f[i]){all=false;break}
  cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality="high";cx.drawImage(paintBase(p,B.f,B.sel,all),0,0,px,px);
