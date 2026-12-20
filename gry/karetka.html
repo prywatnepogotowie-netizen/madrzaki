@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<script src="../profil.js"></script>
+<script src="../premium.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Jazda karetką – gra dla dzieci: dojedź i udziel pierwszej pomocy – Bystrzaki</title>
+<meta name="description" content="Gra dla dzieci: poprowadź karetkę z syreną, omijaj samochody i dojedź na czas. Na miejscu wybierz, jak pomóc: plaster, chłodzenie oparzenia, krwotok z nosa, telefon 112. Za darmo, na telefon i komputer.">
+<link rel="canonical" href="https://bystrzaki.online/gry/karetka.html">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../ikona.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2d42;--muted:#6b7090;--g:#06d6a0;--y:#ffd166;--r:#ef476f;--b:#4cc9f0;--v:#b197fc;--bg:#fff4e6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Andika",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:"Baloo 2","Andika",sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.07);position:sticky;top:0;z-index:5}
+header h1{font-size:22px;margin:0;flex:1;cursor:pointer}
+.stars{font-weight:800;font-size:18px}
+main{max-width:760px;margin:0 auto;padding:16px 14px 110px}
+.hello{text-align:center;font-size:19px;margin:6px 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.tile{border:none;border-radius:24px;padding:18px 10px;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.13);text-align:center}
+.tile .ic{font-size:48px;display:block}.tile b{display:block;font:800 21px "Baloo 2"}.tile small{font-size:14px;color:#3d405b}
+.btn{border:none;border-radius:16px;padding:12px 18px;font:800 18px "Baloo 2";cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.btn.on{background:var(--y)}.btn.main{background:var(--g)}.btn:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.top h2{margin:0;flex:1;font-size:23px}
+.panel{background:#fff;border-radius:26px;padding:18px 14px;box-shadow:0 6px 0 rgba(0,0,0,.08);text-align:center}
+.prog{height:12px;background:#e9ecef;border-radius:8px;overflow:hidden;margin:0 0 12px}.prog i{display:block;height:100%;background:var(--g);transition:width .3s}
+.fb{text-align:center;font:800 22px "Baloo 2";min-height:34px;margin:10px 0}
+.fb.ok{color:#118a5c}.fb.no{color:#c9184a}
+.big{font-size:70px;line-height:1.1}
+.hear{border:none;background:var(--b);color:#fff;border-radius:50%;width:110px;height:110px;font-size:52px;cursor:pointer;box-shadow:0 6px 0 #2a9bc0}
+.parent{background:#fff;border-radius:20px;padding:14px 16px;margin-top:20px;color:#444;line-height:1.5;font-size:15px}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.wrong{animation:shake .35s}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+.good{animation:pop .4s;background:var(--g)!important;color:#fff!important}
+
+
+.road{width:100%;max-width:440px;display:block;margin:0 auto;border-radius:24px;box-shadow:0 6px 0 rgba(0,0,0,.1);touch-action:none;user-select:none;-webkit-user-select:none;background:#6fbf73}
+.ctl{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.ctl button{border:none;border-radius:20px;font:800 34px "Baloo 2";width:96px;height:76px;background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.13);cursor:pointer}
+.ctl button.sir{background:#ef476f;color:#fff;font-size:30px}.ctl button.sir.cd{opacity:.45}
+.card{background:#fff;border-radius:24px;padding:16px;box-shadow:0 6px 0 rgba(0,0,0,.08);text-align:center;max-width:520px;margin:0 auto}
+.who{font-size:84px;line-height:1.1}
+.ans{display:grid;gap:10px;margin-top:12px}
+.ans button{border:3px solid #fff;border-radius:20px;background:#f1f7ff;padding:14px 12px;font:700 19px "Andika";text-align:left;display:flex;gap:12px;align-items:center;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.1);color:var(--ink)}
+.ans button span{font-size:38px}
+.ans button.ok{background:#d3f9e8;border-color:#06d6a0}.ans button.bad{background:#ffe3e8;border-color:#ef476f}
+.why{margin-top:12px;font-size:18px;line-height:1.45;text-align:left;background:#fff8e1;border-radius:16px;padding:12px}
+.disp{display:flex;gap:12px;align-items:center;text-align:left;background:#e8f4ff;border-radius:18px;padding:12px;font-size:18px;line-height:1.4}
+.disp .ic{font-size:46px}
+</style>
+</head>
+<body>
+<header><h1 onclick="menu()">🚑 Jazda karetką</h1><span class="stars">⭐ <span id="stars">0</span></span></header>
+<main id="app"></main>
+<script>
+var app=document.getElementById("app");
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var SK="bystrzaki-karetka-stars",stars=+ls(SK)||0;document.getElementById("stars").textContent=stars;
+function star(n){stars+=n;document.getElementById("stars").textContent=stars;ls(SK,stars);if(window.BZProfil&&BZProfil.star)try{BZProfil.star(n)}catch(e){}}
+function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t));u.lang="pl-PL";u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+
+// Misje: kto potrzebuje pomocy i jak dziecko może pomóc (bezpiecznie, z dorosłym)
+var MIS=[
+ {who:"🧒🚲",n:"Przewrócił się na rowerze",call:"Staś przewrócił się na rowerze i ma otarte kolano. Jedź szybko!",q:"Kolano jest otarte i trochę krwawi. Co robisz?",
+  a:[["🩹","Przemywam ranę czystą wodą i naklejam plaster",1],["🧈","Smaruję kolano masłem",0],["🙈","Nic nie robię, samo przejdzie",0]],
+  w:"Brawo! Otarcie przemywamy czystą wodą, a potem przyklejamy plaster albo jałowy opatrunek. Zawsze powiedz o tym dorosłemu."},
+ {who:"👧☕",n:"Oparzenie gorącą herbatą",call:"Zosia oparzyła rękę gorącą herbatą. Pędzimy!",q:"Ręka jest czerwona i piecze. Co robisz?",
+  a:[["🚿","Chłodzę rękę letnią wodą przez długą chwilę",1],["🧊","Przykładam kostkę lodu prosto na skórę",0],["🧴","Smaruję kremem albo masłem",0]],
+  w:"Brawo! Oparzenie chłodzimy letnią, bieżącą wodą przez kilkanaście minut. Lód może zaszkodzić skórze, a masło nie pomaga."},
+ {who:"👴📞",n:"Dziadek nie odpowiada",call:"Dziadek leży na podłodze i nie odpowiada. Liczy się każda chwila!",q:"Dziadek nie odpowiada, gdy go wołasz. Co robisz najpierw?",
+  a:[["📞","Wołam dorosłego i dzwonię pod numer 112",1],["🎮","Wracam do zabawy",0],["🚪","Wychodzę na dwór",0]],
+  w:"Brawo! Gdy ktoś nie odpowiada, wołamy dorosłego i dzwonimy pod 112. Mówimy spokojnie: co się stało, gdzie jesteśmy i jak się nazywamy."},
+ {who:"👦👃",n:"Krew leci z nosa",call:"Kubie leci krew z nosa. Jedziemy z pomocą!",q:"Kubie leci krew z nosa. Jak usiąść?",
+  a:[["⬇️","Pochylam głowę do przodu i ściskam nos",1],["⬆️","Odchylam głowę mocno do tyłu",0],["🏃","Biegam szybko w kółko",0]],
+  w:"Brawo! Przy krwawieniu z nosa pochylamy głowę do przodu i ściskamy miękką część nosa przez kilka minut. Nie odchylamy głowy do tyłu."},
+ {who:"👧🐝",n:"Użądlenie pszczoły",call:"Pszczoła użądliła Anię w rękę. Ruszamy!",q:"Ręka trochę puchnie. Co robisz?",
+  a:[["❄️","Przykładam zimny okład i mówię dorosłemu",1],["✋","Mocno drapię to miejsce",0],["🍯","Smaruję miodem",0]],
+  w:"Brawo! Na użądlenie pomaga zimny okład. Jeśli komuś trudno oddychać albo puchnie twarz, dorosły dzwoni pod 112."},
+ {who:"⚽🦶",n:"Skręcona kostka",call:"Tomek skręcił kostkę na boisku. Jedź ostrożnie!",q:"Kostka boli i puchnie. Co robisz?",
+  a:[["🧊","Odpoczynek, zimny okład w ręczniku i noga do góry",1],["⚽","Gram dalej, przejdzie",0],["🦘","Skaczę na tej nodze",0]],
+  w:"Brawo! Przy skręconej kostce: odpoczynek, zimny okład owinięty w ręcznik i noga uniesiona wyżej. Dorosły sprawdzi, czy trzeba do lekarza."},
+ {who:"👶🍬",n:"Zakrztuszenie",call:"Maluch zakrztusił się cukierkiem, ale kaszle. Szybko!",q:"Maluch głośno kaszle i może mówić. Co robisz?",
+  a:[["🗣️","Zachęcam do kaszlu i wołam dorosłego",1],["💧","Daję szybko wodę do picia",0],["👆","Wkładam palec do buzi",0]],
+  w:"Brawo! Jeśli ktoś mocno kaszle, kaszel sam usuwa jedzenie. Zachęcamy do kaszlu i wołamy dorosłego. Gdy przestaje oddychać, dzwonimy pod 112."},
+ {who:"🧑🌡️",n:"Bardzo gorąco",call:"Ola źle się czuje w upale na placu zabaw. Jedziemy!",q:"Ola ma czerwoną buzię i kręci się jej w głowie. Co robisz?",
+  a:[["🌳","Prowadzę do cienia, daję wodę i wołam dorosłego",1],["☀️","Zostawiam na słońcu",0],["🏃","Każę jej biegać",0]],
+  w:"Brawo! W upale prowadzimy do cienia, dajemy pić wodę i chłodzimy mokrym ręcznikiem. Dorosły zdecyduje, czy dzwonić po pomoc."}
+];
+var FREE=4,MK="bystrzaki-karetka-done";
+function doneSet(){try{return JSON.parse(ls(MK)||"{}")}catch(e){return{}}}
+function menu(){stop();var d=doneSet();
+ app.innerHTML='<p class="hello">🚨 Dyspozytor wzywa karetkę! Dojedź na miejsce i pomóż.</p><div class="tiles">'+MIS.map(function(m,i){return '<button class="tile" style="background:'+["#ffe3e3","#e3f2ff","#e6fcf5","#fff3bf"][i%4]+'" onclick="go('+i+')"><span class="ic">'+m.who+'</span><b>'+m.n+'</b><small>'+(d[i]?'⭐ Pomoc udzielona':'Misja '+(i+1))+'</small></button>'}).join("")+'</div>'+
+ '<div class="parent"><b>Dla rodzica:</b> dziecko prowadzi karetkę (strzałki albo dotknięcie lewej/prawej strony drogi), włącza syrenę, żeby auta zjechały na bok, a na miejscu wybiera właściwą pomoc. Każda misja kończy się krótkim, prostym wyjaśnieniem. Gra uczy, że w poważnej sytuacji zawsze wołamy dorosłego i dzwonimy pod 112. Porozmawiajcie, gdzie w domu jest apteczka.</div>';
+ say("Wybierz misję.")}
+// ===== jazda =====
+var G=null,raf=0;
+function stop(){if(raf)cancelAnimationFrame(raf);raf=0;G=null}
+function go(i){stop();var m=MIS[i];
+ app.innerHTML='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>'+m.who+' '+m.n+'</h2></div><div class="disp"><span class="ic">🎧</span><div><b>Dyspozytor:</b> '+m.call+'</div></div><div style="height:10px"></div><button class="btn main" style="display:block;margin:0 auto;font-size:22px" onclick="drive('+i+')">🚑 Ruszamy!</button>';
+ say(m.call)}
+function drive(i){stop();var m=MIS[i];
+ app.innerHTML='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>🚑 Jedziemy do: '+m.n+'</h2></div><div class="prog"><i id="pg" style="width:0"></i></div><canvas class="road" id="rd" width="360" height="520"></canvas><div class="ctl"><button onclick="steer(-1)">⬅️</button><button class="sir" id="sir" onclick="siren()">🚨</button><button onclick="steer(1)">➡️</button></div><div class="msg" id="msg">Omijaj auta! 🚨 = syrena, auta zjadą na bok</div>';
+ var cv=document.getElementById("rd");
+ G={i:i,cv:cv,c:cv.getContext("2d"),lane:1,x:180,t:0,dist:0,goal:2600,speed:4.2,cars:[],deco:[],sir:0,cd:0,bump:0,hits:0,last:performance.now(),off:0};
+ for(var k=0;k<8;k++)G.deco.push({y:k*70,side:k%2,e:["🌳","🏠","🌲","🏡","🌷","🏪"][k%6]});
+ cv.addEventListener("pointerdown",function(e){var r=cv.getBoundingClientRect();steer(e.clientX-r.left<r.width/2?-1:1)});
+ raf=requestAnimationFrame(loop)}
+var LX=[110,180,250];
+function steer(d){if(!G)return;G.lane=Math.max(0,Math.min(2,G.lane+d))}
+addEventListener("keydown",function(e){if(!G)return;if(e.key==="ArrowLeft")steer(-1);if(e.key==="ArrowRight")steer(1);if(e.key===" ")siren()});
+function siren(){if(!G||G.cd>0)return;G.sir=150;G.cd=420;var b=document.getElementById("sir");if(b)b.classList.add("cd");
+ G.cars.forEach(function(c){c.side=c.lane===0?-1:c.lane===2?1:(Math.random()<.5?-1:1)});beep()}
+var AC=null;function beep(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.connect(g);g.connect(AC.destination);g.gain.value=.06;var t=AC.currentTime;for(var k=0;k<4;k++){o.frequency.setValueAtTime(880,t+k*.5);o.frequency.setValueAtTime(660,t+k*.5+.25)}o.start(t);o.stop(t+2)}catch(e){}}
+function loop(now){if(!G)return;var dt=Math.min(2,(now-G.last)/16.7);G.last=now;var g=G,c=g.c;
+ // ruch
+ g.x+= (LX[g.lane]-g.x)*.25*dt;var sp=g.speed*(g.bump>0?.45:1);g.dist+=sp*dt;g.off=(g.off+sp*dt)%40;
+ if(g.sir>0)g.sir-=dt;if(g.cd>0){g.cd-=dt;if(g.cd<=0){var b=document.getElementById("sir");if(b)b.classList.remove("cd")}}if(g.bump>0)g.bump-=dt;
+ if(Math.random()<.022*dt&&g.dist<g.goal-300){var ln=Math.floor(Math.random()*3);if(!g.cars.some(function(q){return q.y<120&&q.lane===ln}))g.cars.push({lane:ln,x:LX[ln],y:-60,v:1.6+Math.random()*1.2,col:["#4cc9f0","#ffd166","#7b61ff","#06d6a0","#f78fb3","#ff8c42"][Math.floor(Math.random()*6)],side:0})}
+ g.cars.forEach(function(q){q.y+=(sp-q.v+ (g.sir>0?1.5:0))*dt+ (sp>q.v?0:.6*dt);if(g.sir>0&&q.side){var tx=q.side<0?62:298;q.x+=(tx-q.x)*.08*dt}
+  if(!q.hit&&Math.abs(q.x-g.x)<46&&Math.abs(q.y-430)<70){q.hit=1;g.bump=50;g.hits++;if(navigator.vibrate)try{navigator.vibrate(80)}catch(e){}document.getElementById("msg").textContent="Ups! Uważaj na auta 🚗";}});
+ g.cars=g.cars.filter(function(q){return q.y<600});
+ g.deco.forEach(function(d){d.y+=sp*dt;if(d.y>540){d.y-=560;d.e=["🌳","🏠","🌲","🏡","🌷","🏪","🏫","⛪"][Math.floor(Math.random()*8)]}});
+ // rysowanie
+ c.fillStyle="#6fbf73";c.fillRect(0,0,360,520);c.fillStyle="#555b6e";c.fillRect(70,0,220,520);
+ c.fillStyle="#fff";c.fillRect(70,0,5,520);c.fillRect(285,0,5,520);
+ c.fillStyle="#ffd166";for(var y=-40+g.off;y<520;y+=40){c.fillRect(143,y,5,22);c.fillRect(213,y,5,22)}
+ c.font="34px serif";c.textAlign="center";c.textBaseline="middle";g.deco.forEach(function(d){c.fillText(d.e,d.side?325:35,d.y)});
+ var near=g.goal-g.dist;if(near<520){c.font="70px serif";c.fillText("🏠",325,430-near+40);c.font="22px serif";c.fillText(MIS[g.i].who,330,470-near+40)}
+ g.cars.forEach(function(q){car(c,q.x,q.y,q.col)});
+ amb(c,g.x,430,now,g.sir>0,g.bump>0);
+ document.getElementById("pg").style.width=Math.min(100,g.dist/g.goal*100)+"%";
+ if(g.dist>=g.goal){arrive();return}
+ raf=requestAnimationFrame(loop)}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function car(c,x,y,col){c.save();c.translate(x,y);c.fillStyle="rgba(0,0,0,.15)";rr(c,-21,-31,46,66,12);c.fill();c.fillStyle=col;rr(c,-23,-34,46,66,12);c.fill();c.fillStyle="#cfe8ff";rr(c,-17,-6,34,16,5);c.fill();rr(c,-17,-26,34,10,4);c.fill();c.fillStyle="#222";c.fillRect(-26,-24,4,14);c.fillRect(22,-24,4,14);c.fillRect(-26,12,4,14);c.fillRect(22,12,4,14);c.restore()}
+function amb(c,x,y,t,on,bump){c.save();c.translate(x+(bump?Math.sin(t/30)*3:0),y);c.fillStyle="rgba(0,0,0,.18)";rr(c,-25,-44,54,94,12);c.fill();
+ c.fillStyle="#fff";rr(c,-27,-47,54,94,12);c.fill();c.strokeStyle="#c9ced6";c.lineWidth=2;c.stroke();
+ c.fillStyle="#ef476f";c.fillRect(-27,4,54,9);c.fillStyle="#cfe8ff";rr(c,-20,-40,40,16,5);c.fill();
+ c.fillStyle="#ef476f";c.fillRect(-4,20,8,22);c.fillRect(-11,27,22,8);
+ var bl=Math.floor(t/160)%2;c.fillStyle=on?(bl?"#3a86ff":"#9ec5ff"):"#9ec5ff";rr(c,-18,-22,16,8,3);c.fill();c.fillStyle=on?(bl?"#9ec5ff":"#3a86ff"):"#9ec5ff";rr(c,2,-22,16,8,3);c.fill();
+ if(on){c.globalAlpha=.25;c.fillStyle=bl?"#3a86ff":"#ef476f";c.beginPath();c.arc(0,-18,48,0,7);c.fill()}
+ c.restore()}
+function arrive(){var i=G.i,hits=G.hits;stop();var m=MIS[i];
+ var opts=shuffle(m.a);
+ app.innerHTML='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>🏁 Jesteśmy na miejscu!</h2></div><div class="card"><div class="who">'+m.who+'</div><p style="font-size:20px;margin:6px 0"><b>'+m.q+'</b></p><div class="ans" id="ans">'+opts.map(function(o,k){return '<button data-ok="'+o[2]+'"><span>'+o[0]+'</span>'+o[1]+'</button>'}).join("")+'</div><div id="why"></div></div>';
+ say((hits?"":"Super jazda! ")+m.q);
+ [].forEach.call(document.querySelectorAll("#ans button"),function(b){b.onclick=function(){if(b.dataset.ok==="1"){[].forEach.call(document.querySelectorAll("#ans button"),function(x){x.disabled=true});b.classList.add("ok");var s=hits?2:3;star(s);var d=doneSet();d[i]=1;ls(MK,JSON.stringify(d));
+   document.getElementById("why").innerHTML='<div class="why">✅ '+m.w+'</div><p style="font-size:20px">+'+s+' ⭐'+(hits?'':' (jazda bez stłuczki!)')+'</p><div class="row"><button class="btn" onclick="menu()">📋 Misje</button>'+(i+1<MIS.length?'<button class="btn main" onclick="go('+(i+1)+')">🚑 Następna misja</button>':'')+'</div>';say(m.w)}
+  else{b.classList.add("bad");b.disabled=true;say("Spróbuj jeszcze raz.")}}})}
+menu();
+</script>
+<script src="../glos.js"></script>
+</body>
+</html>
