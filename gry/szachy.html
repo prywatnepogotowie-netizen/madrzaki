@@ -263,9 +263,10 @@ function game(fresh,go){if(!FULL)N=6;FULL=false;var sv=null;try{sv=!fresh&&JSON.
  G={bd:bd,turn:"w",sel:null,over:false,last:null};drawG();
  if(N===8){say("Prawdziwa partia od początku! Grasz białymi na dużej szachownicy. Pionek za pierwszym razem może iść o dwa pola. Wygrywa ten, kto da szach mat.");return}
  say("Mini partia! Grasz białymi na małej szachownicy. Wszystkie figury chodzą tak, jak już umiesz. Uważaj na swojego króla! Wygrywa ten, kto da szach mat.")}
-function drawG(msg){if(G.turn==="w"||G.over)saveP();var mv=G.sel?legal(G.bd,G.sel[0],G.sel[1]):[];
+var AUTOH=ls("bystrzaki-szachy-podp")==="1";
+function drawG(msg){if(G.turn==="w"||G.over)saveP();if(AUTOH&&G.turn==="w"&&!G.over&&!G.hint){var hb=bestW();if(hb.m)G.hint=hb.m}var mv=G.sel?legal(G.bd,G.sel[0],G.sel[1]):[];
  var h='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>'+(N===8?'♛ Prawdziwa partia':'♚ Mini partia')+'</h2><button class="btn" title="Podpowiedź" onclick="hintG()">💡</button><button class="btn" title="Nowa partia" onclick="'+(N===8?'full(1)':'game(1)')+'">🔁</button></div>'+
- '<div class="row" style="margin:4px 0"><button class="btn'+(COACH?' on':'')+'" style="font-size:15px;padding:8px 12px" onclick="COACH=!COACH;ls(\'bystrzaki-szachy-coach\',COACH?\'1\':\'0\');drawG()">🦉 Sowa pomaga: '+(COACH?'TAK':'NIE')+'</button></div>'+
+ '<div class="row" style="margin:4px 0"><button class="btn'+(COACH?' on':'')+'" style="font-size:15px;padding:8px 12px" onclick="COACH=!COACH;ls(\'bystrzaki-szachy-coach\',COACH?\'1\':\'0\');drawG()">🦉 Sowa pomaga: '+(COACH?'TAK':'NIE')+'</button><button class="btn'+(AUTOH?' on':'')+'" style="font-size:15px;padding:8px 12px" onclick="AUTOH=!AUTOH;ls(\'bystrzaki-szachy-podp\',AUTOH?\'1\':\'0\');if(!AUTOH)G.hint=null;drawG();say(AUTOH?\'Podpowiadam. Najlepszy ruch świeci na żółto.\':\'Nie podpowiadam.\')">💡 Podpowiadaj: '+(AUTOH?'TAK':'NIE')+'</button></div>'+
  (G.coach?'':'<div class="tip"><button class="say" onclick="say(\'Dotknij swojej białej figury, a potem zielonej kropki. Szach to atak na króla. Mat to szach, przed którym nie da się uciec.\')">🔊</button><span>Dotknij białej figury, potem zielonej kropki.</span></div>')+
  (G.coach||'')+board(G.bd,function(r,c){var m=mv.some(function(x){return x[0]===r&&x[1]===c});return (m?" mv":"")+(m&&G.bd[r][c]?" cap":"")+(G.sel&&G.sel[0]===r&&G.sel[1]===c?" sel":"")+(G.last&&G.last[0]===r&&G.last[1]===c?" last":"")+(G.hint&&((G.hint.f[0]===r&&G.hint.f[1]===c)||(G.hint.t[0]===r&&G.hint.t[1]===c))?" hint":"")},"tapG")+
  '<div class="fb" id="fb">'+(msg||(G.turn==="w"?(inCheck(G.bd,"w")?"⚠️ Szach! Ratuj króla!":"Twój ruch 🙂"):"Komputer myśli… 🤔"))+'</div>';app.innerHTML=h}
@@ -275,7 +276,7 @@ function tapG(r,c){if(G.over||G.turn!=="w")return;var p=G.bd[r][c];G.coach='';
  if(!ok){var pseudo=gen(G.bd,G.sel[0],G.sel[1]).some(function(m){return m[0]===r&&m[1]===c});say(pseudo?"Tak nie wolno! Twój król byłby w szachu.":"Tam ta figura nie może iść.");return}
  if(COACH&&!G.force){var w=warnG({f:G.sel,t:[r,c]});if(w){G.pend={f:G.sel,t:[r,c]};G.hint=w.best;G.sel=null;G.coach='<div class="coach">🦉 <b>Hmm, to nie najlepszy ruch.</b><br>'+w.why+'<br>Spróbuj na początek tego ruchu – zobacz <b>żółte pola</b>.<div class="row"><button class="btn main" onclick="G.coach=\'\';drawG()">👍 Spróbuję inaczej</button><button class="btn" onclick="playAnyway()">Zagram mimo to</button></div></div>';drawG();say("Hmm, to nie najlepszy ruch.");say(w.say,true);say("Spróbuj tego ruchu: zobacz żółte pola.",true);return}}
  G.force=false;G.hint=null;G.pend=null;
- var cap=G.bd[r][c];G.bd=apply(G.bd,G.sel,[r,c]);G.last=[r,c];G.sel=null;if(cap)say("Bach! "+(cap.k==="R"?"Zbita ":"Zbity ")+pname(cap.k).toLowerCase()+"!");
+ var cap=G.bd[r][c];G.bd=apply(G.bd,G.sel,[r,c]);G.hint=null;G.last=[r,c];G.sel=null;if(cap)say("Bach! "+(cap.k==="R"?"Zbita ":"Zbity ")+pname(cap.k).toLowerCase()+"!");
  if(after("b"))return;G.turn="b";drawG();setTimeout(aiG,900)}
 function after(next){var ms=allLegal(G.bd,next),ch=inCheck(G.bd,next);
  if(!ms.length){G.over=true;var win=next==="b";var msg=ch?(win?"🏆 Szach mat! Wygrałeś!":"Szach mat. Tym razem wygrał komputer."):"Pat – remis! Nikt nie może się ruszyć.";
@@ -289,7 +290,10 @@ function defended(bd,r,c,side){var n=bd.map(function(x){return x.slice()}),p=n[r
 function loss(nb){var worst=0,who=null;for(var i=0;i<N;i++)for(var j=0;j<N;j++){var p=nb[i][j];if(!p||p.s!=="w"||p.k==="K")continue;var a=minAtt(nb,i,j,"b");if(a===999)continue;var l=defended(nb,i,j,"w")?Math.max(0,VAL[p.k]-a):VAL[p.k];if(l>worst){worst=l;who=p.k}}return {v:worst,k:who}}
 function mateNext(nb){var rs=allLegal(nb,"b");for(var i=0;i<rs.length;i++){var n2=apply(nb,rs[i].f,rs[i].t);if(inCheck(n2,"w")&&!allLegal(n2,"w").length)return true}return false}
 function evalW(m){var t=G.bd[m.t[0]][m.t[1]],gain=t?VAL[t.k]:0,nb=apply(G.bd,m.f,m.t),L=loss(nb),s=gain*10-L.v*9;
- if(inCheck(nb,"b")){s+=2;if(!allLegal(nb,"b").length)s+=10000}if(mateNext(nb))s-=5000;var p=G.bd[m.f[0]][m.f[1]];if(p.k==="P")s+=(N-1-m.t[0])*.3;if(p.k==="K")s-=1;return {s:s,L:L,gain:gain,mate:mateNext(nb)}}
+ if(inCheck(nb,"b")){s+=2;if(!allLegal(nb,"b").length)s+=10000}if(mateNext(nb))s-=5000;var p=G.bd[m.f[0]][m.f[1]];if(p.k==="P")s+=(N-1-m.t[0])*.3;if(p.k==="K")s-=1;
+ if(N===8){var cr=3.5-Math.max(Math.abs(m.t[0]-3.5),Math.abs(m.t[1]-3.5)),cf=3.5-Math.max(Math.abs(m.f[0]-3.5),Math.abs(m.f[1]-3.5));
+  if(p.k==="N"||p.k==="B"||p.k==="P")s+=(cr-cf)*.5;if((p.k==="N"||p.k==="B")&&m.f[0]===7)s+=1;if(p.k==="P"&&(m.t[1]===0||m.t[1]===7))s-=.8;if(p.k==="Q"&&m.f[0]===7)s-=.6;if(p.k==="K")s-=1}
+ return {s:s,L:L,gain:gain,mate:mateNext(nb)}}
 function bestW(){var ms=allLegal(G.bd,"w"),b=null,bs=-1e9;ms.forEach(function(m){var e=evalW(m).s+Math.random()*.2;if(e>bs){bs=e;b=m}});return {m:b,s:bs}}
 var POS={Q:"twojego hetmana",R:"twoją wieżę",N:"twojego skoczka",B:"twojego gońca",P:"twojego pionka"};
 function warnG(m){var e=evalW(m),b=bestW();if(!b.m)return null;if(b.s-e.s<15)return null;
