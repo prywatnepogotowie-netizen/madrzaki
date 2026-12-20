@@ -87,12 +87,23 @@ window.bHint=function(){if(!B)return;var p=B.p,w=$("bwrap");for(var r=0;r<p.rc.l
   var L=p.lab[r],k=w.clientWidth*B.z/p.n;w.scrollLeft=L[0]*k-w.clientWidth/2;w.scrollTop=L[1]*k-w.clientHeight/2;say("Dotknij obrazka.");return}};
 // dotyk: tap + szczypanie
 var pts={},pinch=null,downAt=null;
-function init(){var cv=$("bcv");if(!cv)return;
+// powiększanie dwoma palcami (iPhone/iPad/Android): zdarzenia dotyku, płynnie przez CSS, pełne rysowanie po chwili
+var tp=null,dT=0;
+function cssZoom(nz,cx,cy){if(!B)return;var w=$("bwrap"),cv=$("bcv"),r=w.getBoundingClientRect(),W=w.clientWidth||360;nz=Math.max(1,Math.min(5,nz));
+ var ax=(w.scrollLeft+(cx-r.left))/(W*B.z),ay=(w.scrollTop+(cy-r.top))/(W*B.z);B.z=nz;cv.style.width=cv.style.height=(W*nz)+"px";
+ w.scrollLeft=ax*W*nz-(cx-r.left);w.scrollTop=ay*W*nz-(cy-r.top);clearTimeout(dT);dT=setTimeout(function(){var sl=w.scrollLeft,st=w.scrollTop;draw();w.scrollLeft=sl;w.scrollTop=st},180)}
+function tdist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)}
+function initPinch(){var w=$("bwrap");if(!w||w._pinch)return;w._pinch=1;
+ w.addEventListener("touchstart",function(e){if(e.touches.length===2&&B){tp={d:tdist(e.touches),z:B.z};downAt=null;pts={};e.preventDefault()}},{passive:false});
+ w.addEventListener("touchmove",function(e){if(tp&&e.touches.length===2&&B){e.preventDefault();var t=e.touches;cssZoom(tp.z*tdist(t)/tp.d,(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2)}},{passive:false});
+ w.addEventListener("touchend",function(e){if(e.touches.length<2)tp=null},{passive:true});
+ ["gesturestart","gesturechange"].forEach(function(n){w.addEventListener(n,function(e){e.preventDefault()},{passive:false})})}
+function init(){var cv=$("bcv");if(!cv)return;initPinch();
  cv.addEventListener("pointerdown",function(e){pts[e.pointerId]={x:e.clientX,y:e.clientY};downAt={x:e.clientX,y:e.clientY,t:Date.now(),n:Object.keys(pts).length};
   var k=Object.keys(pts);if(k.length===2){var a=pts[k[0]],b=pts[k[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:B?B.z:1}}});
  cv.addEventListener("pointermove",function(e){if(!pts[e.pointerId])return;pts[e.pointerId]={x:e.clientX,y:e.clientY};var k=Object.keys(pts);
-  if(pinch&&k.length===2&&B){var a=pts[k[0]],b=pts[k[1]],d=Math.hypot(a.x-b.x,a.y-b.y),nz=Math.max(1,Math.min(5,pinch.z*d/pinch.d));if(Math.abs(nz-B.z)>.08)bZoom(nz/B.z);e.preventDefault()}});
- function up(e){var one=downAt&&downAt.n===1&&Object.keys(pts).length===1&&Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y)<10&&Date.now()-downAt.t<600;delete pts[e.pointerId];if(Object.keys(pts).length<2)pinch=null;if(one)tap(e)}
+  if(false&&pinch&&k.length===2&&B){var a=pts[k[0]],b=pts[k[1]],d=Math.hypot(a.x-b.x,a.y-b.y),nz=Math.max(1,Math.min(5,pinch.z*d/pinch.d));if(Math.abs(nz-B.z)>.08)bZoom(nz/B.z);e.preventDefault()}});
+ function up(e){var one=!tp&&downAt&&downAt.n===1&&Object.keys(pts).length===1&&Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y)<10&&Date.now()-downAt.t<600;delete pts[e.pointerId];if(Object.keys(pts).length<2)pinch=null;if(one)tap(e)}
  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",function(e){delete pts[e.pointerId];pinch=null;downAt=null});
  addEventListener("resize",function(){if(B)draw()})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){init();bMenu();fMenu()});else{init();bMenu();fMenu()}
