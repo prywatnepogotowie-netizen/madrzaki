@@ -24,6 +24,8 @@
   "#bzkto .small button{border:none;border-radius:999px;background:rgba(255,255,255,.9);color:#2b2d42;font:800 15px system-ui;padding:9px 14px;cursor:pointer}"+
   "#bzkto .pp{position:relative}#bzkto .cam{position:absolute;top:-8px;right:-8px;width:40px;height:40px;border-radius:50%;border:none;background:#2b2d42;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.2)}"+
   "#bzkto .bigcam{border:none;border-radius:999px;background:#fff;color:#2b2d42;font:800 18px 'Baloo 2',system-ui;padding:12px 20px;margin:0 0 12px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.12)}"+
+  "#bzkto .lens{width:190px;height:190px;border-radius:50%;overflow:hidden;border:7px solid #fff;box-shadow:0 6px 0 rgba(0,0,0,.15);margin:6px auto 6px;background:#2b2d42}#bzkto .lens video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}"+
+  "#bzkto #bzks{font-size:22px;font-weight:800;margin:4px 0 8px}#bzkto .skip{border:none;border-radius:999px;background:#fff;color:#2b2d42;font:800 22px 'Baloo 2',system-ui;padding:10px 30px;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.15)}"+
   "#bzkto input{font:700 18px system-ui;padding:10px 12px;border-radius:12px;border:none;width:220px;margin-top:10px}";
   document.head.appendChild(s)}
  function show(){var B=window.Bystrzaki;if(!B||!B.list)return;mark();css();var list=B.list(),cur=B.current(),d=document.createElement("div");d.id="bzkto";
@@ -37,17 +39,36 @@
     if(t.id==="bzkf"){pickPhoto(function(u){B.setFoto(cur.id,u);B.rename(d.querySelector("#bzkn").value.trim(),cur.a||"🦉");say("Super! Zaczynamy!");setTimeout(function(){location.reload()},900)});return}
     if(t.dataset&&t.dataset.a){B.rename(d.querySelector("#bzkn").value.trim(),t.dataset.a);say("Super! Zaczynamy!");setTimeout(function(){location.reload()},900)}});return}
   // kilkoro dzieci albo jedno z imieniem: kto dziś gra?
-  d.innerHTML='<button class="ear" id="bzke" aria-label="Posłuchaj">👂</button><h2>Kto dziś gra?</h2><p>Dotknij swojego zwierzątka</p><div class="ps">'+
-   list.map(function(p){return '<div class="pp" role="button" data-id="'+p.id+'">'+face(p,B)+esc(p.n||"…")+'<button class="cam" data-cam="'+p.id+'" aria-label="Dodaj zdjęcie">📷</button></div>'}).join("")+'</div>'+
-   '<div class="small"><button id="bzkn2">➕ Nowe dziecko</button><button id="bzkset">⚙️ Zmień imię / usuń</button></div>';
-  var msg2="Kto dziś gra? Dotknij swojego zwierzątka.";
+  var T=window.BZtwarz,face1=T&&T.on();
+  d.innerHTML='<button class="ear" id="bzke" aria-label="Posłuchaj">👂</button><h2>Kto dziś gra?</h2>'+
+   (face1?'<div class="lens"><video id="bzkv" playsinline muted autoplay></video></div><p id="bzks">👀 Popatrz w aparat</p><button class="skip" id="bzkskip">Pomiń ➡️</button><p style="margin:10px 0 8px">albo dotknij siebie 👇</p>':'<p>Dotknij siebie 👇</p>')+
+   '<div class="ps">'+list.map(function(p){return '<div class="pp" role="button" data-id="'+p.id+'">'+face(p,B)+esc(p.n||"…")+'<button class="cam" data-cam="'+p.id+'" aria-label="Dodaj zdjęcie">📷</button></div>'}).join("")+'</div>'+
+   '<div class="small"><button id="bzkn2">➕ Nowe dziecko</button><button id="bzkset">⚙️ Zmień imię / usuń</button>'+(T?(face1?'<button id="bzkoff">🚫 Wyłącz zabawę z aparatem</button>':'<button id="bzkon">📸 Zabawa: poznaj mnie!</button>'):'')+'</div>';
+  var msg2=face1?"Kto dziś gra? Popatrz w aparat. Albo dotknij siebie.":"Kto dziś gra? Dotknij siebie.";
   document.body.appendChild(d);say(msg2);
+  function pick(p,auto){if(T){if(!auto)T.learn(p.id);T.stop()}var b=d.querySelector('.pp[data-id="'+p.id+'"]');if(b)b.classList.add("hi");
+   say("Cześć"+(p.n?", "+p.n:"")+"! Miłej zabawy!");setTimeout(function(){if(p.id!==cur.id)B.switchTo(p.id);else{d.remove();var a=document.querySelector("#bzp .a");if(a&&B.avHtml)a.innerHTML=B.avHtml(p)}},1500)}
+  function close(){if(T)T.stop();d.remove()}
+  if(face1)T.start(d.querySelector("#bzkv"),function(id){var p=list.filter(function(q){return q.id===id})[0];if(p&&document.body.contains(d))pick(p,true)},function(t){var e=d.querySelector("#bzks");if(e){if(t)e.textContent=t;else{var l=d.querySelector(".lens");if(l)l.style.display="none";e.textContent="";var k=d.querySelector("#bzkskip");if(k)k.style.display="none"}}});
   d.addEventListener("click",function(e){var t=e.target;if(t.id==="bzke"){say(msg2);return}
+   if(t.id==="bzkskip"){T.stop();var l=d.querySelector(".lens");if(l)l.remove();t.remove();var st=d.querySelector("#bzks");if(st)st.remove();say("Dotknij siebie.");return}
+   if(t.id==="bzkon"){close();consent();return}
+   if(t.id==="bzkoff"){T.disable();close();say("Wyłączone.");return}
    if(t.dataset&&t.dataset.cam){e.stopPropagation();var cid=t.dataset.cam;pickPhoto(function(u){B.setFoto(cid,u);var c=d.querySelector('.pp[data-id="'+cid+'"]');if(c){var old=c.querySelector("img,span");if(old)old.outerHTML=face({id:cid},B)}say("Piękne zdjęcie!")});return}
-   if(t.id==="bzkn2"){d.remove();addKid();return}
-   if(t.id==="bzkset"){d.remove();if(window.BZpanel)BZpanel();return}
-   var b=t.closest&&t.closest(".pp");if(!b)return;var p=list.filter(function(q){return q.id===b.dataset.id})[0];b.classList.add("hi");
-   say("Cześć"+(p.n?", "+p.n:"")+"! Miłej zabawy!");setTimeout(function(){if(p.id!==cur.id)B.switchTo(p.id);else{d.remove();var a=document.querySelector("#bzp .a");if(a&&B.avHtml)a.innerHTML=B.avHtml(p)}},1300)})}
+   if(t.id==="bzkn2"){close();addKid();return}
+   if(t.id==="bzkset"){close();if(window.BZpanel)BZpanel();return}
+   var b=t.closest&&t.closest(".pp");if(!b)return;var p=list.filter(function(q){return q.id===b.dataset.id})[0];pick(p,false)})}
+ function consent(){var d=document.createElement("div");d.id="bzkto";
+  d.innerHTML='<div style="background:#fff;color:#2b2d42;border-radius:24px;padding:18px;max-width:440px;text-align:left;font:500 16px system-ui;line-height:1.45">'+
+   '<h3 style="margin:0 0 8px;font:800 22px Baloo\ 2,system-ui">📸 Zabawa: Bystrzaki poznają dziecko!</h3>'+
+   '<p style="margin:6px 0">To zabawa dla dzieci: dziecko patrzy w aparat, a sowa woła je po imieniu. Nie trzeba umieć czytać.</p>'+
+   '<p style="margin:6px 0">Nie zbieramy żadnych danych. Obraz z aparatu nie jest nigdzie wysyłany ani zapisywany – wszystko dzieje się tylko na tym telefonie.</p>'+
+   '<p style="margin:6px 0">Żeby rozpoznać dziecko następnym razem, telefon pamięta tylko kilka liczb o twarzy (bez zdjęcia). Uczy się sam, gdy dziecko dotknie siebie.</p>'+
+   '<p style="margin:6px 0">Zawsze jest przycisk „Pomiń”. Wyłączenie zabawy usuwa wszystko.</p>'+
+   '<button id="bzkyes" style="display:block;width:100%;margin-top:12px;border:none;border-radius:999px;background:#06d6a0;color:#fff;font:800 18px system-ui;padding:13px;cursor:pointer">✅ Zgadzam się – jestem rodzicem</button>'+
+   '<button id="bzkno" style="display:block;width:100%;margin-top:8px;border:none;background:none;font:700 15px system-ui;color:#6b7090;cursor:pointer">Nie teraz</button></div>';
+  document.body.appendChild(d);
+  d.addEventListener("click",function(e){if(e.target.id==="bzkyes"){window.BZtwarz.enable();d.remove();show()}else if(e.target.id==="bzkno"){d.remove();show()}})}
  function addKid(){var B=window.Bystrzaki,d=document.createElement("div");d.id="bzkto";
   d.innerHTML='<button class="ear" id="bzke">👂</button><h2>Nowy gracz!</h2><input id="bzkn" maxlength="14" placeholder="Imię – wpisuje rodzic" style="margin:6px 0 10px"><p>Zrób zdjęcie albo wybierz zwierzątko</p><button class="bigcam" id="bzkf">📷 Zrób zdjęcie</button><div class="av">'+AV.map(function(a){return '<button data-a="'+a+'">'+a+'</button>'}).join("")+'</div><div class="small"><button id="bzkx">Anuluj</button></div>';
   var msg="Nowy gracz! Zrób zdjęcie albo wybierz swoje zwierzątko.";document.body.appendChild(d);say(msg);
