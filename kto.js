@@ -39,14 +39,25 @@
   // kilkoro dzieci albo jedno z imieniem: kto dziś gra?
   d.innerHTML='<button class="ear" id="bzke" aria-label="Posłuchaj">👂</button><h2>Kto dziś gra?</h2><p>Dotknij swojego zwierzątka</p><div class="ps">'+
    list.map(function(p){return '<div class="pp" role="button" data-id="'+p.id+'">'+face(p,B)+esc(p.n||"…")+'<button class="cam" data-cam="'+p.id+'" aria-label="Dodaj zdjęcie">📷</button></div>'}).join("")+'</div>'+
-   '<div class="small"><button id="bzkn2">➕ Nowe dziecko</button></div>';
+   '<div class="small"><button id="bzkn2">➕ Nowe dziecko</button><button id="bzkset">⚙️ Zmień imię / usuń</button></div>';
   var msg2="Kto dziś gra? Dotknij swojego zwierzątka.";
   document.body.appendChild(d);say(msg2);
   d.addEventListener("click",function(e){var t=e.target;if(t.id==="bzke"){say(msg2);return}
    if(t.dataset&&t.dataset.cam){e.stopPropagation();var cid=t.dataset.cam;pickPhoto(function(u){B.setFoto(cid,u);var c=d.querySelector('.pp[data-id="'+cid+'"]');if(c){var old=c.querySelector("img,span");if(old)old.outerHTML=face({id:cid},B)}say("Piękne zdjęcie!")});return}
-   if(t.id==="bzkn2"){d.remove();var c=document.getElementById("bzp");if(c)c.click();return}
+   if(t.id==="bzkn2"){d.remove();addKid();return}
+   if(t.id==="bzkset"){d.remove();if(window.BZpanel)BZpanel();return}
    var b=t.closest&&t.closest(".pp");if(!b)return;var p=list.filter(function(q){return q.id===b.dataset.id})[0];b.classList.add("hi");
    say("Cześć"+(p.n?", "+p.n:"")+"! Miłej zabawy!");setTimeout(function(){if(p.id!==cur.id)B.switchTo(p.id);else{d.remove();var a=document.querySelector("#bzp .a");if(a&&B.avHtml)a.innerHTML=B.avHtml(p)}},1300)})}
- function wait(n){if(seen())return;if(document.getElementById("bzbr")){setTimeout(function(){wait(n)},700);return}if(n<20&&!window.Bystrzaki){setTimeout(function(){wait(n+1)},300);return}show()}
+ function addKid(){var B=window.Bystrzaki,d=document.createElement("div");d.id="bzkto";
+  d.innerHTML='<button class="ear" id="bzke">👂</button><h2>Nowy gracz!</h2><input id="bzkn" maxlength="14" placeholder="Imię – wpisuje rodzic" style="margin:6px 0 10px"><p>Zrób zdjęcie albo wybierz zwierzątko</p><button class="bigcam" id="bzkf">📷 Zrób zdjęcie</button><div class="av">'+AV.map(function(a){return '<button data-a="'+a+'">'+a+'</button>'}).join("")+'</div><div class="small"><button id="bzkx">Anuluj</button></div>';
+  var msg="Nowy gracz! Zrób zdjęcie albo wybierz swoje zwierzątko.";document.body.appendChild(d);say(msg);
+  function nm(){return d.querySelector("#bzkn").value.trim()}
+  d.addEventListener("click",function(e){var t=e.target;if(t.id==="bzke"){say(msg);return}if(t.id==="bzkx"){d.remove();return}
+   if(t.id==="bzkf"){pickPhoto(function(u){try{SS.setItem("bystrzaki-kto-foto",u);SS.setItem("bystrzaki-kto-hi","1")}catch(x){}say("Super!");B.add(nm(),AV[Math.floor(Math.random()*AV.length)])});return}
+   if(t.dataset&&t.dataset.a){try{SS.setItem("bystrzaki-kto-hi","1")}catch(x){}say("Super!");setTimeout(function(){B.add(nm(),t.dataset.a)},500)}})}
+ window.BZkto={show:function(){var o=document.getElementById("bzkto");if(o)o.remove();show()},add:addKid};
+ function pending(){var B=window.Bystrzaki;if(!B)return;try{var u=SS.getItem("bystrzaki-kto-foto");if(u){B.setFoto(B.current().id,u);SS.removeItem("bystrzaki-kto-foto");var a=document.querySelector("#bzp .a");if(a)a.innerHTML=B.avHtml(B.current())}
+  if(SS.getItem("bystrzaki-kto-hi")){SS.removeItem("bystrzaki-kto-hi");var p=B.current();setTimeout(function(){say("Cześć"+(p.n?", "+p.n:"")+"! Miłej zabawy!")},600)}}catch(e){}}
+ function wait(n){pending();if(seen())return;if(document.getElementById("bzbr")){setTimeout(function(){wait(n)},700);return}if(n<20&&!window.Bystrzaki){setTimeout(function(){wait(n+1)},300);return}show()}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){wait(0)},900)});else setTimeout(function(){wait(0)},900);
 })();

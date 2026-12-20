@@ -23,7 +23,7 @@
  function bonus(){return +(S.getItem("bystrzaki-bonus")||0)||0}
  function unlocked(){return Math.min(48,Math.floor(total()/3)+bonus())}
  var me=function(){return list.filter(function(p){return p.id===cur})[0]};
- window.Bystrzaki={list:function(){return list},foto:FOTO,avHtml:function(p){return AVH(p)},setFoto:function(id,d){if(d)rawSet("bystrzaki-prof-foto-"+id,d);else try{oRem.call(S,"bystrzaki-prof-foto-"+id)}catch(e){}},current:me,starKeys:STAR_KEYS,starsOf:starsOf,total:total,unlocked:unlocked,bonus:bonus,
+ window.BZpanel=function(){openPanel()};window.Bystrzaki={list:function(){return list},foto:FOTO,avHtml:function(p){return AVH(p)},setFoto:function(id,d){if(d)rawSet("bystrzaki-prof-foto-"+id,d);else try{oRem.call(S,"bystrzaki-prof-foto-"+id)}catch(e){}},current:me,starKeys:STAR_KEYS,starsOf:starsOf,total:total,unlocked:unlocked,bonus:bonus,
   addBonus:function(){S.setItem("bystrzaki-bonus",bonus()+1)},
   switchTo:function(id){rawSet("bystrzaki-prof-cur",id);location.reload()},
   add:function(n,a){var id="p"+Date.now().toString(36);list.push({id:id,n:n,a:a});rawSet("bystrzaki-prof-list",JSON.stringify(list));rawSet("bystrzaki-prof-cur",id);location.reload()},
@@ -44,7 +44,7 @@
   "*{touch-action:manipulation}html{-webkit-text-size-adjust:100%}body{padding-bottom:84px!important}"+"#bzbar{position:fixed;left:0;right:0;bottom:0;height:64px;z-index:9990;background:rgba(255,255,255,.96);box-shadow:0 -2px 10px rgba(0,0,0,.08)}"+"#home{bottom:10px!important;left:10px!important}#bzg{bottom:10px!important;right:10px!important}"+"@media(max-width:560px){#home,#bzg{width:46px;max-width:46px;overflow:hidden;white-space:nowrap;padding:10px 0 10px 13px!important}#bzp{max-width:56vw;font-size:14px}#bzback{padding:9px 11px;border-radius:50%;font-size:18px;margin-right:2px}#bzback .bzt{display:none}}"+"#bzback{border:none;background:#2b2d42;color:#fff;border-radius:14px;padding:8px 12px;line-height:1;font:800 16px system-ui,sans-serif;cursor:pointer;margin-right:4px;flex:none}"+"#bzt{position:fixed;left:50%;top:18px;transform:translateX(-50%) scale(.6);opacity:0;z-index:10002;background:#2b2d42;color:#ffd166;padding:12px 18px;border-radius:18px;font:800 18px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:all .35s;text-decoration:none}"+
   "#bzt.on{opacity:1;transform:translateX(-50%) scale(1)}@media print{#bzp,#bzt{display:none}}";document.head.appendChild(s)}
  function chip(){css();var p=me(),b=document.createElement("button");b.id="bzp";b.type="button";
-  b.innerHTML='<span class="a">'+AVH(p)+'</span>'+(p.n?p.n:"Kto gra?")+' · ⭐'+total();b.onclick=openPanel;document.body.appendChild(b)}
+  b.innerHTML='<span class="a">'+AVH(p)+'</span>'+(p.n?p.n:"Kto gra?")+' · ⭐'+total();b.onclick=function(){if(window.BZkto)BZkto.show();else openPanel()};document.body.appendChild(b)}
  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
  function openPanel(){var p=me(),d=document.createElement("div");d.id="bzpp";var pick=p.a;
   var h='<div class="box"><h3>👋 Kto teraz gra?</h3>';
