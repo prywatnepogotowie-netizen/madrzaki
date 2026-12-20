@@ -51,6 +51,10 @@ main{max-width:760px;margin:0 auto;padding:16px 14px 110px}
 .ans{display:grid;gap:10px;margin-top:12px}
 .ans button{border:3px solid #fff;border-radius:20px;background:#f1f7ff;padding:14px 12px;font:700 19px "Andika";text-align:left;display:flex;gap:12px;align-items:center;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.1);color:var(--ink)}
 .ans button span{font-size:38px}
+.ans button{position:relative}.ans button .nr{position:absolute;top:-10px;left:-8px;width:28px;height:28px;border-radius:50%;background:#2b2d42;color:#fff;font:800 16px system-ui;display:flex;align-items:center;justify-content:center;font-style:normal}
+.ans button.rd{outline:5px solid #ffd166;transform:scale(1.02)}.ans button.pick{outline:5px solid #3a86ff}
+.hear{border:none;border-radius:999px;background:#3a86ff;color:#fff;font:800 22px "Andika",system-ui;padding:12px 26px;margin:4px 0 8px;cursor:pointer;box-shadow:0 5px 0 #2563c9;animation:hp 1.6s ease-in-out infinite}.hear.sm{font-size:16px;padding:4px 10px;animation:none;margin:0 0 0 6px}
+@keyframes hp{50%{transform:scale(1.06)}}.tip2{font-size:15px;color:#6b7090;margin:0 0 10px}
 .ans button.ok{background:#d3f9e8;border-color:#06d6a0}.ans button.bad{background:#ffe3e8;border-color:#ef476f}
 .why{margin-top:12px;font-size:18px;line-height:1.45;text-align:left;background:#fff8e1;border-radius:16px;padding:12px}
 .disp{display:flex;gap:12px;align-items:center;text-align:left;background:#e8f4ff;border-radius:18px;padding:12px;font-size:18px;line-height:1.4}
@@ -105,7 +109,7 @@ function menu(){stop();var d=doneSet();
 var G=null,raf=0;
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0;G=null}
 function go(i){stop();var m=MIS[i];
- app.innerHTML='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>'+m.who+' '+m.n+'</h2></div><div class="disp"><span class="ic">🎧</span><div><b>Dyspozytor:</b> '+m.call+'</div></div><div style="height:10px"></div><button class="btn main" style="display:block;margin:0 auto;font-size:22px" onclick="drive('+i+')">🚑 Ruszamy!</button>';
+ app.innerHTML='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>'+m.who+' '+m.n+'</h2></div><div class="disp"><span class="ic">🎧</span><div><b>Dyspozytor:</b> '+m.call+'</div></div><div style="text-align:center"><button class="hear" onclick="say(MIS['+i+'].call)">🔊 Posłuchaj</button></div><div style="height:6px"></div><button class="btn main" style="display:block;margin:0 auto;font-size:22px" onclick="drive('+i+')">🚑 Ruszamy!</button>';
  say(m.call)}
 function drive(i){stop();var m=MIS[i];
  app.innerHTML='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>🚑 Jedziemy do: '+m.n+'</h2></div><div class="prog"><i id="pg" style="width:0"></i></div><canvas class="road" id="rd" width="360" height="520"></canvas><div class="ctl"><button onclick="steer(-1)">⬅️</button><button class="sir" id="sir" onclick="siren()">🚨</button><button onclick="steer(1)">➡️</button></div><div class="msg" id="msg">Omijaj auta! 🚨 = syrena, auta zjadą na bok</div>';
@@ -113,7 +117,7 @@ function drive(i){stop();var m=MIS[i];
  G={i:i,cv:cv,c:cv.getContext("2d"),lane:1,x:180,t:0,dist:0,goal:2600,speed:4.2,cars:[],deco:[],sir:0,cd:0,bump:0,hits:0,last:performance.now(),off:0};
  for(var k=0;k<8;k++)G.deco.push({y:k*70,side:k%2,e:["🌳","🏠","🌲","🏡","🌷","🏪"][k%6]});
  cv.addEventListener("pointerdown",function(e){var r=cv.getBoundingClientRect();steer(e.clientX-r.left<r.width/2?-1:1)});
- raf=requestAnimationFrame(loop)}
+ say("Jedziemy! Omijaj auta strzałkami. Czerwona syrena każe autom zjechać.");raf=requestAnimationFrame(loop)}
 var LX=[110,180,250];
 function steer(d){if(!G)return;G.lane=Math.max(0,Math.min(2,G.lane+d))}
 addEventListener("keydown",function(e){if(!G)return;if(e.key==="ArrowLeft")steer(-1);if(e.key==="ArrowRight")steer(1);if(e.key===" ")siren()});
@@ -149,13 +153,21 @@ function amb(c,x,y,t,on,bump){c.save();c.translate(x+(bump?Math.sin(t/30)*3:0),y
  var bl=Math.floor(t/160)%2;c.fillStyle=on?(bl?"#3a86ff":"#9ec5ff"):"#9ec5ff";rr(c,-18,-22,16,8,3);c.fill();c.fillStyle=on?(bl?"#9ec5ff":"#3a86ff"):"#9ec5ff";rr(c,2,-22,16,8,3);c.fill();
  if(on){c.globalAlpha=.25;c.fillStyle=bl?"#3a86ff":"#ef476f";c.beginPath();c.arc(0,-18,48,0,7);c.fill()}
  c.restore()}
+function sayQ(list,each){try{speechSynthesis.cancel();list.forEach(function(t,k){var u=new SpeechSynthesisUtterance(String(t));u.lang="pl-PL";u.rate=.92;if(each)u.onstart=function(){each(k)};speechSynthesis.speak(u)})}catch(e){}}
 function arrive(){var i=G.i,hits=G.hits;stop();var m=MIS[i];
- var opts=shuffle(m.a);
- app.innerHTML='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>🏁 Jesteśmy na miejscu!</h2></div><div class="card"><div class="who">'+m.who+'</div><p style="font-size:20px;margin:6px 0"><b>'+m.q+'</b></p><div class="ans" id="ans">'+opts.map(function(o,k){return '<button data-ok="'+o[2]+'"><span>'+o[0]+'</span>'+o[1]+'</button>'}).join("")+'</div><div id="why"></div></div>';
- say((hits?"":"Super jazda! ")+m.q);
- [].forEach.call(document.querySelectorAll("#ans button"),function(b){b.onclick=function(){if(b.dataset.ok==="1"){[].forEach.call(document.querySelectorAll("#ans button"),function(x){x.disabled=true});b.classList.add("ok");var s=hits?2:3;star(s);var d=doneSet();d[i]=1;ls(MK,JSON.stringify(d));
-   document.getElementById("why").innerHTML='<div class="why">✅ '+m.w+'</div><p style="font-size:20px">+'+s+' ⭐'+(hits?'':' (jazda bez stłuczki!)')+'</p><div class="row"><button class="btn" onclick="menu()">📋 Misje</button>'+(i+1<MIS.length?'<button class="btn main" onclick="go('+(i+1)+')">🚑 Następna misja</button>':'')+'</div>';say(m.w)}
-  else{b.classList.add("bad");b.disabled=true;say("Spróbuj jeszcze raz.")}}})}
+ var opts=shuffle(m.a),NUM=["Pierwsza","Druga","Trzecia","Czwarta"];
+ app.innerHTML='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>🏁 Jesteśmy na miejscu!</h2></div><div class="card"><div class="who">'+m.who+'</div><p style="font-size:20px;margin:6px 0"><b>'+m.q+'</b></p><button class="hear" id="hear">🔊 Posłuchaj</button><p class="tip2">👆 Dotknij odpowiedzi – usłyszysz ją. Dotknij jeszcze raz, żeby wybrać.</p><div class="ans" id="ans">'+opts.map(function(o,k){return '<button data-ok="'+o[2]+'" data-k="'+k+'"><span>'+o[0]+'</span><i class="nr">'+(k+1)+'</i>'+o[1]+'</button>'}).join("")+'</div><div id="why"></div></div>';
+ var B=[].slice.call(document.querySelectorAll("#ans button"));
+ function mark(k){B.forEach(function(x,j){x.classList.toggle("rd",j===k)})}
+ function readAll(){sayQ([(hits?"":"Super jazda! ")+m.q+" Posłuchaj odpowiedzi."].concat(opts.map(function(o,k){return NUM[k]+": "+o[1]+"."})).concat(["Dotknij odpowiedzi, którą wybierasz."]),function(k){mark(k>0&&k<=opts.length?k-1:-1)})}
+ document.getElementById("hear").onclick=readAll;readAll();
+ var last=-1,lastT=0;
+ B.forEach(function(b){b.onclick=function(){var k=+b.dataset.k;
+  if(!(last===k&&Date.now()-lastT<8000)){last=k;lastT=Date.now();mark(k);B.forEach(function(x){x.classList.remove("pick")});b.classList.add("pick");sayQ([NUM[k]+": "+opts[k][1]+". Jeśli to wybierasz, dotknij jeszcze raz."]);return}
+  last=-1;mark(-1);b.classList.remove("pick");
+  if(b.dataset.ok==="1"){B.forEach(function(x){x.disabled=true});b.classList.add("ok");var s=hits?2:3;star(s);var d=doneSet();d[i]=1;ls(MK,JSON.stringify(d));
+   document.getElementById("why").innerHTML='<div class="why">✅ '+m.w+' <button class="hear sm" onclick="say(\''+m.w.replace(/'/g,"")+'\')">🔊</button></div><p style="font-size:20px">+'+s+' ⭐'+(hits?'':' (jazda bez stłuczki!)')+'</p><div class="row"><button class="btn" onclick="menu()">📋 Misje</button>'+(i+1<MIS.length?'<button class="btn main" onclick="go('+(i+1)+')">🚑 Następna misja</button>':'')+'</div>';sayQ(["Brawo! Dobrze!",m.w]);setTimeout(function(){document.getElementById("why").scrollIntoView({behavior:"smooth",block:"center"})},300)}
+  else{b.classList.add("bad");b.disabled=true;sayQ(["Nie, to nie pomoże. Spróbuj jeszcze raz."])}}})}
 menu();
 </script>
 <script src="../glos.js"></script>
