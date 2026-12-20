@@ -6,7 +6,7 @@
 <script src="../premium.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Domki z piernika – gra dla dzieci: zbuduj domek, zamek, wiatrak – Bystrzaki</title>
-<meta name="description" content="Świąteczna gra dla dzieci: wybierz jeden z 4 domków z piernika (domek, zamek, wiatrak, piętrowy), zbuduj go z części, a potem udekoruj go cukierkami, lukrem, lizakami i śniegiem. Za darmo, na telefon i komputer.">
+<meta name="description" content="Świąteczna gra dla dzieci: wybierz jeden z 8 domków i zamków z piernika (chatka, zamki, wiatrak, kościółek, chatka Mikołaja), zbuduj go z części, a potem udekoruj go cukierkami, lukrem, lizakami i śniegiem. Za darmo, na telefon i komputer.">
 <link rel="canonical" href="https://bystrzaki.online/gry/piernik.html">
 <link rel="manifest" href="../manifest.json">
 <link rel="icon" href="../ikona.svg">
@@ -74,6 +74,10 @@ var PRAISE=["Brawo!","Super!","Świetnie!","Pięknie!","Doskonale!","Wspaniale!"
 // Domek z piernika – Bystrzaki. Mówi tylko zdania nagrane głosem lektorki.
 var NS="http://www.w3.org/2000/svg",KEYH="bystrzaki-piernik-domek";
 var WAVE=function(x1,x2,y,step){var d="M"+x1+" "+y;for(var x=x1;x<x2;x+=step*2){d+=" Q"+(x+step/2)+" "+(y+12)+" "+(x+step)+" "+y+" Q"+(x+step*1.5)+" "+(y+12)+" "+(x+step*2)+" "+y}return d};
+var CREN=function(x1,x2,yTop,yBot,mw){var d="M"+x1+" "+yBot+" L"+x1+" "+yTop;for(var x=x1;x<x2;x+=mw*2){var e=Math.min(x+mw,x2);d+=" L"+e+" "+yTop;if(e<x2){d+=" L"+e+" "+(yTop+14)+" L"+Math.min(e+mw,x2)+" "+(yTop+14)+" L"+Math.min(e+mw,x2)+" "+yTop}}return d+" L"+x2+" "+yBot+" Z"};
+var CAPS=function(x1,x2,yTop,mw){var r="";for(var x=x1;x<x2;x+=mw*2)r+='<rect x="'+(x-1)+'" y="'+(yTop-5)+'" width="'+(Math.min(mw,x2-x)+2)+'" height="7" rx="3" fill="#fff"/>';return r};
+var ROOFSNOW=function(xl,xa,ya,xr,yb){var w=(xr-xl)/4;return '<path d="M'+xl+' '+yb+' L'+xa+' '+ya+' L'+xr+' '+yb+' Q'+(xr-w/2)+' '+(yb-8)+' '+(xr-w)+' '+yb+' Q'+(xr-1.5*w)+' '+(yb-8)+' '+xa+' '+yb+' Q'+(xl+1.5*w)+' '+(yb-8)+' '+(xl+w)+' '+yb+' Q'+(xl+w/2)+' '+(yb-8)+' '+xl+' '+yb+' Z" fill="#fff"/>'};
+var DOTS=function(pts){return '<g fill="#fff">'+pts.map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="4"/>'}).join("")+'</g>'};
 var HOUSES=[
 {id:"klasyczny",n:"Domek Jasia i Małgosi",ic:"🏠",bg:"#ffe8cc",ord:["komin","sciany","dach","drzwi","okno1","okno2"],
  snow:'<path d="M80 207 Q140 196 200 92 Q260 196 320 207 Q300 214 280 206 Q250 214 230 205 Q200 215 170 205 Q140 214 120 206 Q100 214 80 207 Z" fill="#fff" opacity=".95"/><rect x="240" y="92" width="42" height="12" rx="6" fill="#fff"/>',
@@ -113,6 +117,48 @@ var HOUSES=[
  {id:"drzwi",n:"Drzwi",cx:200,cy:310,svg:'<path d="M184 330 L184 296 A16 16 0 0 1 216 296 L216 330 Z" fill="#8a5230" stroke="#5a3218" stroke-width="3"/><circle cx="209" cy="314" r="4" fill="#ffd23f"/>',g:'<path d="M184 330 L184 296 A16 16 0 0 1 216 296 L216 330 Z"/>'},
  {id:"oknaD",n:"Okna na dole",cx:200,cy:290,svg:'<g fill="#ffe9a8" stroke="#fff" stroke-width="5"><rect x="133" y="272" width="36" height="34" rx="4"/><rect x="231" y="272" width="36" height="34" rx="4"/></g><path d="M151 272 L151 306 M249 272 L249 306" stroke="#fff" stroke-width="4"/>',g:'<rect x="133" y="272" width="36" height="34"/><rect x="231" y="272" width="36" height="34"/>'},
  {id:"oknaG",n:"Okna na piętrze",cx:200,cy:208,svg:'<g fill="#ffe9a8" stroke="#fff" stroke-width="5"><rect x="146" y="190" width="36" height="34" rx="4"/><rect x="218" y="190" width="36" height="34" rx="4"/></g><path d="M146 207 L182 207 M218 207 L254 207" stroke="#fff" stroke-width="4"/>',g:'<rect x="146" y="190" width="36" height="34"/><rect x="218" y="190" width="36" height="34"/>'}
+ ]},
+{id:"krolewna",n:"Zamek królewny",ic:"👑",bg:"#f1e4ff",ord:["wiezaL","wiezaP","wiezaS","dachL","dachP","dachS","okna","brama"],
+ snow:ROOFSNOW(155,200,42,245,90)+ROOFSNOW(87,122.5,127,158,165)+ROOFSNOW(242,277.5,127,313,165),
+ P:[
+ {id:"wiezaS",n:"Wysoka wieża",cx:200,cy:225,svg:'<rect x="165" y="120" width="70" height="210" rx="4" fill="#d79a5a" stroke="#8a5230" stroke-width="3"/><path d="M165 150 L235 150 M165 260 L235 260" stroke="#fff" stroke-width="5" stroke-dasharray="7 6"/>',g:'<rect x="165" y="120" width="70" height="210"/>'},
+ {id:"wiezaL",n:"Wieża",cx:122,cy:260,svg:'<rect x="95" y="190" width="55" height="140" rx="4" fill="#c98a4b" stroke="#8a5230" stroke-width="3"/><path d="M95 215 L150 215 M95 290 L150 290" stroke="#fff" stroke-width="5" stroke-dasharray="7 6"/>',g:'<rect x="95" y="190" width="55" height="140"/>'},
+ {id:"wiezaP",n:"Wieża",cx:278,cy:260,svg:'<rect x="250" y="190" width="55" height="140" rx="4" fill="#c98a4b" stroke="#8a5230" stroke-width="3"/><path d="M250 215 L305 215 M250 290 L305 290" stroke="#fff" stroke-width="5" stroke-dasharray="7 6"/>',g:'<rect x="250" y="190" width="55" height="140"/>'},
+ {id:"dachS",n:"Dach wysokiej wieży",cx:200,cy:95,svg:'<polygon points="155,122 200,40 245,122" fill="#b197fc" stroke="#7b61ff" stroke-width="3" stroke-linejoin="round"/>'+DOTS([[200,70],[188,95],[212,95],[175,115],[200,115],[225,115]])+'<path d="M200 40 L200 22" stroke="#8a5230" stroke-width="3"/><polygon points="200,22 222,28 200,34" fill="#f08fb0"/>',g:'<polygon points="155,122 200,40 245,122"/>'},
+ {id:"dachL",n:"Dach wieży",cx:122,cy:170,svg:'<polygon points="87,192 122,125 158,192" fill="#f08fb0" stroke="#c9184a" stroke-width="3" stroke-linejoin="round"/>'+DOTS([[122,150],[110,175],[134,175]]),g:'<polygon points="87,192 122,125 158,192"/>'},
+ {id:"dachP",n:"Dach wieży",cx:278,cy:170,svg:'<polygon points="242,192 278,125 313,192" fill="#f08fb0" stroke="#c9184a" stroke-width="3" stroke-linejoin="round"/>'+DOTS([[278,150],[266,175],[290,175]]),g:'<polygon points="242,192 278,125 313,192"/>'},
+ {id:"okna",n:"Okienka",cx:200,cy:205,svg:'<g fill="#ffe9a8" stroke="#fff" stroke-width="4"><circle cx="200" cy="185" r="13"/><circle cx="122" cy="250" r="10"/><circle cx="278" cy="250" r="10"/></g><path d="M200 172 L200 198 M187 185 L213 185" stroke="#fff" stroke-width="3"/>',g:'<circle cx="200" cy="185" r="13"/><circle cx="122" cy="250" r="10"/><circle cx="278" cy="250" r="10"/>'},
+ {id:"brama",n:"Brama",cx:200,cy:306,svg:'<path d="M180 330 L180 292 A20 20 0 0 1 220 292 L220 330 Z" fill="#8a5230" stroke="#5a3218" stroke-width="3"/><circle cx="200" cy="300" r="5" fill="#ffd23f"/>',g:'<path d="M180 330 L180 292 A20 20 0 0 1 220 292 L220 330 Z"/>'}
+ ]},
+{id:"rycerz",n:"Zamek rycerza",ic:"🛡️",bg:"#e9ecef",ord:["mur","wiezaL","wiezaP","flagaL","flagaP","okna","brama"],
+ snow:CAPS(100,300,215,20)+CAPS(60,110,155,12.5)+CAPS(290,340,155,12.5),
+ P:[
+ {id:"mur",n:"Mur",cx:200,cy:272,svg:'<path d="'+CREN(100,300,215,330,20)+'" fill="#b97a3e" stroke="#7a4a22" stroke-width="3" stroke-linejoin="round"/><path d="'+WAVE(100,300,244,12.5)+'" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>',g:'<rect x="100" y="215" width="200" height="115"/>'},
+ {id:"wiezaL",n:"Wieża",cx:85,cy:242,svg:'<path d="'+CREN(60,110,155,330,12.5)+'" fill="#a0612f" stroke="#6b3e26" stroke-width="3" stroke-linejoin="round"/><path d="M60 190 L110 190 M60 290 L110 290" stroke="#fff" stroke-width="5" stroke-dasharray="6 6"/>',g:'<rect x="60" y="155" width="50" height="175"/>'},
+ {id:"wiezaP",n:"Wieża",cx:315,cy:242,svg:'<path d="'+CREN(290,340,155,330,12.5)+'" fill="#a0612f" stroke="#6b3e26" stroke-width="3" stroke-linejoin="round"/><path d="M290 190 L340 190 M290 290 L340 290" stroke="#fff" stroke-width="5" stroke-dasharray="6 6"/>',g:'<rect x="290" y="155" width="50" height="175"/>'},
+ {id:"flagaL",n:"Flaga",cx:100,cy:122,svg:'<path d="M85 155 L85 92" stroke="#6b3e26" stroke-width="4" stroke-linecap="round"/><polygon points="85,92 125,105 85,118" fill="#e8556b" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>',g:'<polygon points="85,92 125,105 85,118"/><path d="M85 155 L85 92"/>'},
+ {id:"flagaP",n:"Flaga",cx:330,cy:122,svg:'<path d="M315 155 L315 92" stroke="#6b3e26" stroke-width="4" stroke-linecap="round"/><polygon points="315,92 355,105 315,118" fill="#5aa7e0" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>',g:'<polygon points="315,92 355,105 315,118"/><path d="M315 155 L315 92"/>'},
+ {id:"okna",n:"Okna",cx:200,cy:240,svg:'<g fill="#ffe9a8" stroke="#fff" stroke-width="4"><rect x="80" y="210" width="10" height="30" rx="4"/><rect x="310" y="210" width="10" height="30" rx="4"/><rect x="132" y="255" width="30" height="28" rx="4"/><rect x="238" y="255" width="30" height="28" rx="4"/></g>',g:'<rect x="80" y="210" width="10" height="30"/><rect x="310" y="210" width="10" height="30"/><rect x="132" y="255" width="30" height="28"/><rect x="238" y="255" width="30" height="28"/>'},
+ {id:"brama",n:"Brama",cx:200,cy:300,svg:'<path d="M170 330 L170 285 A30 30 0 0 1 230 285 L230 330 Z" fill="#6b3e26" stroke="#4a2a18" stroke-width="3"/><path d="M172 262 L186 300 M228 262 L214 300" stroke="#ffd23f" stroke-width="3" stroke-dasharray="4 3"/><path d="M175 300 L225 300 M175 315 L225 315 M190 285 L190 330 M210 285 L210 330" stroke="#c98a4b" stroke-width="3"/>',g:'<path d="M170 330 L170 285 A30 30 0 0 1 230 285 L230 330 Z"/>'}
+ ]},
+{id:"mikolaj",n:"Chatka Mikołaja",ic:"🎅",bg:"#ffe3e3",ord:["komin","sciany","dach","okna","drzwi"],
+ snow:ROOFSNOW(87,200,122,313,218)+'<rect x="236" y="114" width="42" height="12" rx="6" fill="#fff"/>',
+ P:[
+ {id:"sciany",n:"Ściany z bali",cx:200,cy:272,svg:'<rect x="105" y="215" width="190" height="115" rx="6" fill="#a0612f" stroke="#6b3e26" stroke-width="3"/><path d="M105 238 L295 238 M105 261 L295 261 M105 284 L295 284 M105 307 L295 307" stroke="#7a4a22" stroke-width="3"/><g fill="#7a4a22"><circle cx="110" cy="226" r="5"/><circle cx="110" cy="249" r="5"/><circle cx="110" cy="272" r="5"/><circle cx="110" cy="295" r="5"/><circle cx="290" cy="226" r="5"/><circle cx="290" cy="249" r="5"/><circle cx="290" cy="272" r="5"/><circle cx="290" cy="295" r="5"/></g>',g:'<rect x="105" y="215" width="190" height="115"/>'},
+ {id:"dach",n:"Czerwony dach",cx:200,cy:188,svg:'<polygon points="85,222 200,120 315,222" fill="#e8556b" stroke="#a8324a" stroke-width="3" stroke-linejoin="round"/><path d="'+WAVE(85,315,222,14.4)+'" fill="#fff" stroke="#fff" stroke-width="3"/><polygon points="200,150 206,163 220,163 209,171 213,184 200,176 187,184 191,171 180,163 194,163" fill="#ffd23f"/>',g:'<polygon points="85,222 200,120 315,222"/>'},
+ {id:"komin",n:"Komin",cx:257,cy:152,svg:'<rect x="240" y="120" width="34" height="70" fill="#c98a4b" stroke="#8a5230" stroke-width="3"/><path d="M240 140 L274 140 M240 160 L274 160 M257 120 L257 140 M250 140 L250 160 M264 160 L264 180" stroke="#fff" stroke-width="3"/>',g:'<rect x="240" y="120" width="34" height="70"/>'},
+ {id:"okna",n:"Okna",cx:200,cy:265,svg:'<g fill="#ffe9a8" stroke="#fff" stroke-width="5"><circle cx="142" cy="265" r="18"/><circle cx="258" cy="265" r="18"/></g><path d="M142 247 L142 283 M124 265 L160 265 M258 247 L258 283 M240 265 L276 265" stroke="#fff" stroke-width="4"/>',g:'<circle cx="142" cy="265" r="18"/><circle cx="258" cy="265" r="18"/>'},
+ {id:"drzwi",n:"Drzwi z wieńcem",cx:200,cy:303,svg:'<path d="M180 330 L180 280 A20 20 0 0 1 220 280 L220 330 Z" fill="#3f8a5a" stroke="#2b6a42" stroke-width="3"/><circle cx="200" cy="292" r="10" fill="none" stroke="#6cc56a" stroke-width="6"/><circle cx="200" cy="283" r="3" fill="#e8556b"/><circle cx="212" cy="312" r="3.5" fill="#ffd23f"/>',g:'<path d="M180 330 L180 280 A20 20 0 0 1 220 280 L220 330 Z"/>'}
+ ]},
+{id:"kosciol",n:"Kościółek z piernika",ic:"⛪",bg:"#fff6cc",ord:["nawa","dachNawy","wieza","helm","okna","drzwi"],
+ snow:ROOFSNOW(140,235,162,330,224)+'<path d="M96 120 L120 62 L144 120 Q132 112 120 120 Q108 112 96 120 Z" fill="#fff"/>',
+ P:[
+ {id:"nawa",n:"Ściany kościółka",cx:235,cy:275,svg:'<rect x="150" y="220" width="170" height="110" rx="5" fill="#c98a4b" stroke="#8a5230" stroke-width="3"/><path d="'+WAVE(150,320,232,10.625)+'" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>',g:'<rect x="150" y="220" width="170" height="110"/>'},
+ {id:"dachNawy",n:"Dach",cx:235,cy:203,svg:'<polygon points="140,225 235,160 330,225" fill="#6b3e26" stroke="#4a2a18" stroke-width="3" stroke-linejoin="round"/><path d="'+WAVE(140,330,225,11.875)+'" fill="#fff" stroke="#fff" stroke-width="3"/>',g:'<polygon points="140,225 235,160 330,225"/>'},
+ {id:"wieza",n:"Wieża",cx:120,cy:240,svg:'<rect x="90" y="150" width="60" height="180" rx="4" fill="#b97a3e" stroke="#7a4a22" stroke-width="3"/><path d="M90 175 L150 175 M90 240 L150 240" stroke="#fff" stroke-width="5" stroke-dasharray="7 6"/>',g:'<rect x="90" y="150" width="60" height="180"/>'},
+ {id:"helm",n:"Hełm wieży",cx:120,cy:118,svg:'<polygon points="82,152 120,60 158,152" fill="#6cc56a" stroke="#3f8a5a" stroke-width="3" stroke-linejoin="round"/>'+DOTS([[120,95],[108,125],[132,125],[96,145],[120,145],[144,145]])+'<path d="M120 60 L120 32 M110 42 L130 42" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/>',g:'<polygon points="82,152 120,60 158,152"/>'},
+ {id:"okna",n:"Okna",cx:200,cy:240,svg:'<g fill="#ffe9a8" stroke="#fff" stroke-width="4"><circle cx="120" cy="208" r="14"/><path d="M188 280 L188 258 A12 12 0 0 1 212 258 L212 280 Z"/><path d="M258 280 L258 258 A12 12 0 0 1 282 258 L282 280 Z"/></g><path d="M120 194 L120 222 M106 208 L134 208" stroke="#f08fb0" stroke-width="3"/>',g:'<circle cx="120" cy="208" r="14"/><path d="M188 280 L188 258 A12 12 0 0 1 212 258 L212 280 Z"/><path d="M258 280 L258 258 A12 12 0 0 1 282 258 L282 280 Z"/>'},
+ {id:"drzwi",n:"Drzwi",cx:120,cy:312,svg:'<path d="M104 330 L104 296 A16 16 0 0 1 136 296 L136 330 Z" fill="#8a5230" stroke="#5a3218" stroke-width="3"/><circle cx="128" cy="314" r="3.5" fill="#ffd23f"/>',g:'<path d="M104 330 L104 296 A16 16 0 0 1 136 296 L136 330 Z"/>'}
  ]}
 ];
 var DECO={
@@ -149,15 +195,15 @@ function menu(){
  var d=load();app.innerHTML='<p class="hello">🏠 Wybierz domek, zbuduj go z części, a potem udekoruj słodyczami!</p><div class="tiles">'+
  HOUSES.map(function(h){return '<button class="tile" style="background:'+h.bg+'" onclick="build(\''+h.id+'\')">'+thumb(h)+'<b>'+h.n+'</b><small>'+h.P.length+' części</small></button>'}).join("")+'</div>'+
  (d&&d.d&&d.d.length?'<div class="row"><button class="btn on" onclick="decorate(true)">🍬 Mój ostatni domek</button></div>':'')+
- '<div class="parent"><b>Dla rodzica:</b> dziecko wybiera jeden z 4 domków (klasyczny, zamek, wiatrak, piętrowy), przeciąga części na przerywane kontury (ćwiczy dopasowanie kształtów i precyzję ruchu), a potem ozdabia go cukierkami, lukrem i śniegiem. Ostatni domek zapisuje się na tym urządzeniu.</div>';
+ '<div class="parent"><b>Dla rodzica:</b> dziecko wybiera jeden z 8 domków i zamków z piernika, przeciąga części na przerywane kontury (ćwiczy dopasowanie kształtów i precyzję ruchu), a potem ozdabia go cukierkami, lukrem i śniegiem. Ostatni domek zapisuje się na tym urządzeniu.</div>';
  say("Gotowy do zabawy?")}
 function build(id){
  setHouse(id||H.id);placed=0;app.innerHTML='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>🔨 '+H.n+'</h2></div><div class="msg" id="msg">Przeciągnij części na swoje miejsca 👇</div><svg class="scene" id="sc" viewBox="0 0 400 560"></svg>';
  svg=document.getElementById("sc");svg.innerHTML=sceneBase()+'<rect y="400" width="400" height="160" fill="#fff4e6"/>';
  var gh=el("g",{});PIECES.forEach(function(p){var g=el("g",{"class":"ghost",id:"gh-"+p.id},p.g);gh.appendChild(g)});svg.appendChild(gh);
  var layer=el("g",{id:"layer"});svg.appendChild(layer);
- var n=PIECES.length,cols=3,rows=Math.ceil(n/cols),slots=[];for(var i=0;i<n;i++){var r=Math.floor(i/cols),c=i%cols,inRow=Math.min(cols,n-r*cols);slots.push([200+(c-(inRow-1)/2)*130,rows>1?445+r*70:480])}
- shuffle(PIECES).forEach(function(p,i){var g=el("g",{"class":"piece",id:"pc-"+p.id},p.svg);p.home=slots[i];p.done=false;p.g=g;layer.appendChild(g);var b=g.getBBox();p.hs=Math.min(.8,Math.min(118/b.width,62/b.height));setT(p,p.home[0],p.home[1],p.hs);drag(p)});
+ var n=PIECES.length,cols=n>6?4:3,rows=Math.ceil(n/cols),slots=[];for(var i=0;i<n;i++){var r=Math.floor(i/cols),c=i%cols,inRow=Math.min(cols,n-r*cols);slots.push([200+(c-(inRow-1)/2)*(cols>3?96:130),rows>1?445+r*70:480])}
+ shuffle(PIECES).forEach(function(p,i){var g=el("g",{"class":"piece",id:"pc-"+p.id},p.svg);p.home=slots[i];p.done=false;p.g=g;layer.appendChild(g);var b=g.getBBox();p.hs=Math.max(.55,Math.min(.8,Math.min((n>6?86:118)/b.width,62/b.height)));setT(p,p.home[0],p.home[1],p.hs);drag(p)});
  order()}
 function setT(p,x,y,s){p.x=x;p.y=y;p.s=s;p.g.setAttribute("transform","translate("+x+","+y+") scale("+s+") translate("+(-p.cx)+","+(-p.cy)+")")}
 function order(){var L=document.getElementById("layer");
