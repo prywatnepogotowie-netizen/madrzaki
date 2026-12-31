@@ -123,7 +123,15 @@ function steer(d){if(!G)return;G.lane=Math.max(0,Math.min(2,G.lane+d))}
 addEventListener("keydown",function(e){if(!G)return;if(e.key==="ArrowLeft")steer(-1);if(e.key==="ArrowRight")steer(1);if(e.key===" ")siren()});
 function siren(){if(!G||G.cd>0)return;G.sir=150;G.cd=420;var b=document.getElementById("sir");if(b)b.classList.add("cd");
  G.cars.forEach(function(c){c.side=c.lane===0?-1:c.lane===2?1:(Math.random()<.5?-1:1)});beep()}
-var AC=null;function beep(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.connect(g);g.connect(AC.destination);g.gain.value=.06;var t=AC.currentTime;for(var k=0;k<4;k++){o.frequency.setValueAtTime(880,t+k*.5);o.frequency.setValueAtTime(660,t+k*.5+.25)}o.start(t);o.stop(t+2)}catch(e){}}
+var AC=null,SIRA=null;
+/* Syrena jako plik WAV odtwarzany przez <audio> – gra też na iPhonie z wyciszonym przełącznikiem (Web Audio jest wtedy niemy) */
+function sirWav(){var sr=22050,n=sr*2,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=function(o,t){for(var i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+ w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
+ var ph=0;for(var i=0;i<n;i++){var t=i/sr,f=(Math.floor(t/.25)%2)?660:880;ph+=f/sr;var x=ph%1,tri=4*Math.abs(x-.5)-1,env=Math.min(1,t/.02,(2-t)/.05);v.setInt16(44+i*2,tri*env*0.55*32767,true)}
+ var u=new Uint8Array(b),s="";for(var k=0;k<u.length;k+=8192)s+=String.fromCharCode.apply(null,u.subarray(k,k+8192));return "data:audio/wav;base64,"+btoa(s)}
+function beepWA(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();var o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.connect(g);g.connect(AC.destination);g.gain.value=.25;var t=AC.currentTime;for(var k=0;k<4;k++){o.frequency.setValueAtTime(880,t+k*.5);o.frequency.setValueAtTime(660,t+k*.5+.25)}o.start(t);o.stop(t+2)}catch(e){}}
+function beep(){try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+ try{if(!SIRA){SIRA=new Audio(sirWav());SIRA.preload="auto"}SIRA.currentTime=0;var p=SIRA.play();if(p&&p.catch)p.catch(beepWA)}catch(e){beepWA()}}
 function loop(now){if(!G)return;var dt=Math.min(2,(now-G.last)/16.7);G.last=now;var g=G,c=g.c;
  // ruch
  g.x+= (LX[g.lane]-g.x)*.25*dt;var sp=g.speed*(g.bump>0?.45:1);g.dist+=sp*dt;g.off=(g.off+sp*dt)%40;
