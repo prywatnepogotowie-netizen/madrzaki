@@ -42,8 +42,8 @@ main{max-width:760px;margin:0 auto;padding:16px 14px 110px}
 .good{animation:pop .4s;background:var(--g)!important;color:#fff!important}
 
 
-.road{width:auto;height:auto;max-width:min(100%,440px);max-height:calc(100svh - 290px);aspect-ratio:360/520;display:block;margin:0 auto;border-radius:24px;box-shadow:0 6px 0 rgba(0,0,0,.1);touch-action:none;user-select:none;-webkit-user-select:none;background:#6fbf73}
-.ctl{display:flex;gap:10px;justify-content:center;margin:12px 0;position:sticky;bottom:calc(env(safe-area-inset-bottom) + 70px);z-index:5}
+.road{width:auto;height:auto;max-width:min(100%,440px);max-height:calc(100vh - 330px);aspect-ratio:360/520;display:block;margin:0 auto;border-radius:24px;box-shadow:0 6px 0 rgba(0,0,0,.1);touch-action:none;user-select:none;-webkit-user-select:none;background:#6fbf73}
+.ctl{display:flex;gap:10px;justify-content:center;position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 78px);z-index:50;pointer-events:none}.ctl button{pointer-events:auto}body.jazda{padding-bottom:180px}body.jazda .msg{display:none}
 .ctl button{border:none;border-radius:20px;font:800 34px "Baloo 2";width:96px;height:76px;background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.13);cursor:pointer}
 .ctl button.sir{background:#ef476f;color:#fff;font-size:30px}.ctl button.sir.cd{opacity:.45}
 .card{background:#fff;border-radius:24px;padding:16px;box-shadow:0 6px 0 rgba(0,0,0,.08);text-align:center;max-width:520px;margin:0 auto}
@@ -101,17 +101,17 @@ var MIS=[
 ];
 var FREE=4,MK="bystrzaki-karetka-done";
 function doneSet(){try{return JSON.parse(ls(MK)||"{}")}catch(e){return{}}}
-function menu(){stop();var d=doneSet();
+function menu(){stop();document.body.classList.remove('jazda');var d=doneSet();
  app.innerHTML='<p class="hello">🚨 Dyspozytor wzywa karetkę! Dojedź na miejsce i pomóż.</p><div class="tiles">'+MIS.map(function(m,i){return '<button class="tile" style="background:'+["#ffe3e3","#e3f2ff","#e6fcf5","#fff3bf"][i%4]+'" onclick="go('+i+')"><span class="ic">'+m.who+'</span><b>'+m.n+'</b><small>'+(d[i]?'⭐ Pomoc udzielona':'Misja '+(i+1))+'</small></button>'}).join("")+'</div>'+
  '<div class="parent"><b>Dla rodzica:</b> dziecko prowadzi karetkę (strzałki albo dotknięcie lewej/prawej strony drogi), włącza syrenę, żeby auta zjechały na bok, a na miejscu wybiera właściwą pomoc. Każda misja kończy się krótkim, prostym wyjaśnieniem. Gra uczy, że w poważnej sytuacji zawsze wołamy dorosłego i dzwonimy pod 112. Porozmawiajcie, gdzie w domu jest apteczka.</div>';
  say("Wybierz misję.")}
 // ===== jazda =====
 var G=null,raf=0;
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0;G=null}
-function go(i){stop();var m=MIS[i];
+function go(i){stop();document.body.classList.remove('jazda');var m=MIS[i];
  app.innerHTML='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>'+m.who+' '+m.n+'</h2></div><div class="disp"><span class="ic">🎧</span><div><b>Dyspozytor:</b> '+m.call+'</div></div><div style="text-align:center"><button class="hear" onclick="say(MIS['+i+'].call)">🔊 Posłuchaj</button></div><div style="height:6px"></div><button class="btn main" style="display:block;margin:0 auto;font-size:22px" onclick="drive('+i+')">🚑 Ruszamy!</button>';
  say(m.call)}
-function drive(i){stop();var m=MIS[i];
+function drive(i){stop();document.body.classList.add('jazda');var m=MIS[i];
  app.innerHTML='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>🚑 Jedziemy do: '+m.n+'</h2></div><div class="prog"><i id="pg" style="width:0"></i></div><canvas class="road" id="rd" width="360" height="520"></canvas><div class="ctl"><button onclick="steer(-1)">⬅️</button><button class="sir" id="sir" onclick="siren()">🚨</button><button onclick="steer(1)">➡️</button></div><div class="msg" id="msg">Omijaj auta! 🚨 = syrena, auta zjadą na bok</div>';
  var cv=document.getElementById("rd");
  G={i:i,cv:cv,c:cv.getContext("2d"),lane:1,x:180,t:0,dist:0,goal:2600,speed:4.2,cars:[],deco:[],sir:0,cd:0,bump:0,hits:0,last:performance.now(),off:0};
