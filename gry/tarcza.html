@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="../profil.js?v=3"></script>
-<script src="../premium.js?v=4"></script>
+<script src="../premium.js?v=5"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Tarcza Kapitana Błyska – gra dla dzieci: łap gwiazdki i dodawaj – Bystrzaki</title>
 <meta name="description" content="Gra dla dzieci 4–8 lat: rzuć tarczą Kapitana Błyska i trafiaj w gwiazdki oraz właściwe wyniki dodawania i odejmowania. Lektor po polsku, działa na telefonie, bez reklam.">
@@ -49,7 +49,8 @@ function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 var NUMW=["zero","jeden","dwa","trzy","cztery","pięć","sześć","siedem","osiem","dziewięć","dziesięć","jedenaście","dwanaście","trzynaście","czternaście","piętnaście","szesnaście","siedemnaście","osiemnaście","dziewiętnaście","dwadzieścia"];
 var LV=[
- {n:"Łap gwiazdki",ic:"⭐",c:"#fff3bf",d:"Rzuć tarczą w gwiazdki i licz je",t:"stars"},
+ {n:"Łap gwiazdki",ic:"⭐",c:"#fff3bf",d:"Złap 10 gwiazdek i policz je",t:"stars",need:10},
+ {n:"Liczę do 20",ic:"🌟",c:"#ffe8cc",d:"Złap 20 gwiazdek – lektor liczy z Tobą",t:"stars",need:20},
  {n:"Dodawanie do 5",ic:"➕",c:"#d3f9d8",d:"Trafiaj w dobry wynik",t:"add",max:5},
  {n:"Dodawanie do 10",ic:"➕",c:"#c5f6fa",d:"Trudniej – do 10",t:"add",max:10},
  {n:"Odejmowanie do 10",ic:"➖",c:"#ffe3e3",d:"Ile zostanie?",t:"sub",max:10},
@@ -57,12 +58,12 @@ var LV=[
 var G=null,raf=0;
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0;G=null}
 function menu(){stop();var app=document.getElementById("app");
- app.innerHTML='<p class="hello">🦸⚡ Kapitan Błysk rzuca tarczą! Przesuń palcem w górę albo dotknij celu – tarcza poleci.</p><div class="tiles">'+LV.map(function(l,i){return '<button class="tile" style="background:'+l.c+'" onclick="lv('+i+')"><span class="ic">'+l.ic+'</span><b>'+l.n+'</b><small>'+l.d+'</small></button>'}).join("")+'</div><div class="parent"><b>Dla rodzica:</b> dziecko celuje tarczą – przesuwa palcem od tarczy w stronę celu albo po prostu dotyka celu. Najpierw łapie i liczy gwiazdki, potem trafia w dobry wynik dodawania i odejmowania. Lektor czyta każde zadanie, więc grać mogą też dzieci, które jeszcze nie czytają.</div>';
+ app.innerHTML='<p class="hello">🦸⚡ Kapitan Błysk rzuca tarczą! Przesuń palcem w górę albo dotknij celu – tarcza poleci.</p><div class="tiles">'+LV.map(function(l,i){return '<button class="tile" style="background:'+l.c+'" onclick="lv('+i+')"><span class="ic">'+l.ic+'</span><b>'+l.n+'</b><small>'+l.d+'</small></button>'}).join("")+'</div><div class="parent"><b>Dla rodzica:</b> dziecko celuje tarczą – przesuwa palcem od tarczy w stronę celu albo po prostu dotyka celu. Najpierw łapie i liczy gwiazdki (do 10, a potem do 20), potem trafia w dobry wynik dodawania i odejmowania. Lektor czyta każde zadanie, więc grać mogą też dzieci, które jeszcze nie czytają.</div>';
  say("Kapitan Błysk rzuca tarczą! Wybierz zabawę.")}
 function lv(i){stop();var l=LV[i];var app=document.getElementById("app");
  app.innerHTML='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>'+l.ic+' '+l.n+'</h2><button class="hear" onclick="sayTask()">🔊</button></div><div class="q" id="q"></div><canvas id="cv" width="360" height="560"></canvas><p class="tip">👆 Przesuń palcem w górę albo dotknij celu</p>';
  var cv=document.getElementById("cv");var DPR=Math.min(3,window.devicePixelRatio||1);cv.width=360*DPR;cv.height=560*DPR;var cx=cv.getContext("2d");cx.scale(DPR,DPR);
- G={l:l,i:i,cv:cv,c:cx,t0:performance.now(),shake:0,parts:[],combo:0,aim:null,bg:makeBg(),sh:{x:216,y:440,rot:0,trail:[],vx:0,vy:0,fly:false,back:false},tg:[],hit:0,need:l.t==="stars"?10:8,done:0,fx:[],last:performance.now(),down:null};
+ G={l:l,i:i,cv:cv,c:cx,t0:performance.now(),shake:0,parts:[],combo:0,aim:null,bg:makeBg(),sh:{x:216,y:440,rot:0,trail:[],vx:0,vy:0,fly:false,back:false},tg:[],hit:0,need:l.need||8,done:0,fx:[],last:performance.now(),down:null};
  cv.addEventListener("pointerdown",function(e){if(!G)return;G.down=pt(e);G.aim=G.down;snd("tap")});cv.addEventListener("pointermove",function(e){if(G&&G.down)G.aim=pt(e)});
  cv.addEventListener("pointerup",function(e){if(!G||!G.down)return;var u=pt(e),d=G.down;G.down=null;G.aim=null;
   var dx=u.x-d.x,dy=u.y-d.y;if(Math.hypot(dx,dy)>25&&dy<0)throwAt(G.sh.x+dx*10,G.sh.y+dy*10);else throwAt(u.x,u.y)});
@@ -85,7 +86,7 @@ function hitT(t){var l=G.l,s=G.sh;
   setTimeout(function(){if(!G)return;if(G.done>=G.need)win();else newTask()},1300)}
  else{t.bad=20;snd("buzz");G.combo=0;G.shake=4;say("To "+NUMW[t.v]+". Spróbuj jeszcze raz!")}}
 function win(){var l=G.l,i=G.i;stop();var app=document.getElementById("app");
- app.innerHTML='<div class="win"><div class="big">🏆</div><div style="font-size:40px">⭐⭐⭐</div><h2>Super! Kapitan Błysk jest z Ciebie dumny!</h2><p style="font-size:19px">'+(l.t==="stars"?"Złapałeś 10 gwiazdek!":"8 dobrych wyników!")+'</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn main" onclick="lv('+i+')">🔁 Jeszcze raz</button>'+(i+1<LV.length?'<button class="btn" onclick="lv('+(i+1)+')">➡️ Dalej</button>':'')+'<button class="btn" onclick="menu()">🏠 Menu</button></div></div>';
+ app.innerHTML='<div class="win"><div class="big">🏆</div><div style="font-size:40px">⭐⭐⭐</div><h2>Super! Kapitan Błysk jest z Ciebie dumny!</h2><p style="font-size:19px">'+(l.t==="stars"?"Złapałeś "+l.need+" gwiazdek!":"8 dobrych wyników!")+'</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn main" onclick="lv('+i+')">🔁 Jeszcze raz</button>'+(i+1<LV.length?'<button class="btn" onclick="lv('+(i+1)+')">➡️ Dalej</button>':'')+'<button class="btn" onclick="menu()">🏠 Menu</button></div></div>';
  star(3);say("Super! Kapitan Błysk jest z ciebie dumny!")}
 var AC2=null;function snd(k){try{AC2=AC2||new (window.AudioContext||window.webkitAudioContext)();if(AC2.state==="suspended")AC2.resume();var t=AC2.currentTime,o=AC2.createOscillator(),g=AC2.createGain();o.connect(g);g.connect(AC2.destination);
  if(k==="ding"){o.type="triangle";o.frequency.setValueAtTime(880,t);o.frequency.setValueAtTime(1320,t+.08);g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.start(t);o.stop(t+.4)}
