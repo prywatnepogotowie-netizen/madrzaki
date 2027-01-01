@@ -59,7 +59,7 @@ function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null
 var SK="bystrzaki-piksele-stars",stars=+ls(SK)||0;document.getElementById("stars").textContent=stars;
 function star(n){stars+=n;document.getElementById("stars").textContent=stars;ls(SK,stars)}
 function say(t){try{speechSynthesis.cancel();[].concat(t).forEach(function(x){var u=new SpeechSynthesisUtterance(String(x));u.lang="pl-PL";u.rate=.95;speechSynthesis.speak(u)})}catch(e){}}
-var LVS=[{n:"Łatwy",g:24,k:8},{n:"Średni",g:36,k:12},{n:"Trudny",g:50,k:16}];
+var LVS=[{n:"Łatwy",g:32,k:10},{n:"Średni",g:48,k:14},{n:"Trudny",g:64,k:20}];
 var lvl=+(ls("bystrzaki-piksele-lv")||0);if(!LVS[lvl])lvl=0;
 var LIST=[],P=null,raf=0;
 fetch("numerki-zwierzeta/index.json?d="+new Date().getHours()).then(function(r){return r.json()}).then(function(a){LIST=a;if(!P)menu()}).catch(function(){menu()});
@@ -82,10 +82,15 @@ function pick(i){var a=LIST[i];var img=new Image();img.onload=function(){start({
 /* zdjęcie → kratki: wycinamy środek, zmniejszamy do G×G i grupujemy kolory (k-średnie) */
 function quantize(img,G,K){var c=document.createElement("canvas");c.width=G;c.height=G;var x=c.getContext("2d"),s=Math.min(img.width,img.height);
  x.imageSmoothingQuality="high";x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,G,G);var d=x.getImageData(0,0,G,G).data,px=[];
+ for(var i0=0;i0<G*G;i0++){var R=d[i0*4],Gg=d[i0*4+1],B=d[i0*4+2],Y=R*.3+Gg*.59+B*.11;
+  R=Y+(R-Y)*1.3;Gg=Y+(Gg-Y)*1.3;B=Y+(B-Y)*1.3;R=(R-128)*1.15+128;Gg=(Gg-128)*1.15+128;B=(B-128)*1.15+128;
+  d[i0*4]=Math.max(0,Math.min(255,R));d[i0*4+1]=Math.max(0,Math.min(255,Gg));d[i0*4+2]=Math.max(0,Math.min(255,B))}
  for(var i=0;i<G*G;i++)px.push([d[i*4],d[i*4+1],d[i*4+2]]);
  var cen=[];for(var k=0;k<K;k++){cen.push(px[Math.floor((k+.5)*px.length/K)].slice())}
- px.sort(function(a,b){return (a[0]+a[1]+a[2])-(b[0]+b[1]+b[2])});for(k=0;k<K;k++)cen[k]=px[Math.floor((k+.5)*px.length/K)].slice();
- px=[];for(i=0;i<G*G;i++)px.push([d[i*4],d[i*4+1],d[i*4+2]]);
+ function dd2(a,b){var r=a[0]-b[0],g=a[1]-b[1],q=a[2]-b[2];return r*r*.3+g*g*.59+q*q*.11}
+ cen=[px[Math.floor(px.length/2)].slice()];var sd=7;function rnd(){sd=(sd*16807)%2147483647;return sd/2147483647}
+ while(cen.length<K){var D=px.map(function(p){var m=1e9;cen.forEach(function(c){var v=dd2(p,c);if(v<m)m=v});return m}),tot=D.reduce(function(a,b){return a+b},0);if(!tot)break;var r0=rnd()*tot,j0=0;while(r0>D[j0]&&j0<D.length-1){r0-=D[j0];j0++}cen.push(px[j0].slice())}
+ K=cen.length;
  var as=new Array(px.length).fill(0);
  for(var it=0;it<12;it++){var sum=cen.map(function(){return[0,0,0,0]});
   for(i=0;i<px.length;i++){var b=0,bd=1e9;for(k=0;k<K;k++){var dr=px[i][0]-cen[k][0],dg=px[i][1]-cen[k][1],db=px[i][2]-cen[k][2],dd=dr*dr*.3+dg*dg*.59+db*db*.11;if(dd<bd){bd=dd;b=k}}as[i]=b;var S=sum[b];S[0]+=px[i][0];S[1]+=px[i][1];S[2]+=px[i][2];S[3]++}
@@ -99,7 +104,9 @@ function start(o){var L=LVS[lvl],sv=ls(keyOf(o.id)),q=null,st=null;
  if(sv){try{var j=JSON.parse(sv);q={pal:j.pal,cells:j.cells};st=j.st}catch(e){}}
  if(!q&&!o.img){menu();return}
  if(!q)q=quantize(o.img,L.g,L.k);
- P={id:o.id,t:o.t,own:o.own,G:L.g,pal:q.pal,cells:q.cells,st:st||new Array(q.cells.length).fill(0),sel:0,sc:1,ox:0,oy:0,ptr:{},last:null,dirty:true};
+ var photo=o.src||null;if(o.img){try{var pc=document.createElement("canvas"),ss=Math.min(o.img.width,o.img.height);pc.width=pc.height=320;pc.getContext("2d").drawImage(o.img,(o.img.width-ss)/2,(o.img.height-ss)/2,ss,ss,0,0,320,320);photo=pc.toDataURL("image/jpeg",.8);if(o.own)ls("bystrzaki-piksele-img-"+o.id,photo)}catch(e){}}
+ if(!photo)photo=ls("bystrzaki-piksele-img-"+o.id);
+ P={id:o.id,t:o.t,own:o.own,photo:photo,G:L.g,pal:q.pal,cells:q.cells,st:st||new Array(q.cells.length).fill(0),sel:0,sc:1,ox:0,oy:0,ptr:{},last:null,dirty:true};
  P.cnt=P.pal.map(function(_,k){return P.cells.filter(function(v,i){return v===k&&!P.st[i]}).length});
  P.sel=P.cnt.findIndex(function(n){return n>0});if(P.sel<0)P.sel=0;
  document.body.style.overflow="hidden";
@@ -111,7 +118,7 @@ function start(o){var L=LVS[lvl],sv=ls(keyOf(o.id)),q=null,st=null;
  var W=stg.clientWidth,H=Math.max(260,Math.min(W,window.innerHeight-250));stg.style.height=H+"px";
  var dpr=Math.min(2.5,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+"px";P.cv=cv;P.x=cv.getContext("2d");P.x.scale(dpr,dpr);P.W=W;P.H=H;
  P.base=Math.min(W,H)/P.G;P.sc=1;P.ox=(W-P.base*P.G)/2;P.oy=(H-P.base*P.G)/2;
- if(P.G>=36){zoomAt(W/2,H/2,P.G>=50?2.6:1.9)}
+ zoomAt(W/2,H/2,P.G>=64?3.2:P.G>=48?2.4:1.6)
  drawPal();bind();upd();save();wake();loop()}
 function drawPal(){var h="";P.pal.forEach(function(c,k){var lum=c[0]*.3+c[1]*.59+c[2]*.11;h+='<button class="sw'+(k===P.sel?" sel":"")+(P.cnt[k]===0?" done":"")+'" style="background:rgb('+c.join(",")+');color:'+(lum>140?"#2b2d42":"#fff")+'" onclick="selC('+k+')">'+(k+1)+(P.cnt[k]===0?'<span class="ck">✅</span>':'')+'</button>'});document.getElementById("pal").innerHTML=h}
 function selC(k){P.sel=k;P.dirty=true;drawPal();say(String(k+1));var el=document.querySelectorAll(".sw")[k];if(el&&el.scrollIntoView)el.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}
@@ -152,8 +159,12 @@ function loop(now){if(!P){cancelAnimationFrame(raf);return}if(P.dirty){P.dirty=f
 function win(){var o=P;save();var c=document.createElement("canvas");c.width=o.G;c.height=o.G;var x=c.getContext("2d"),im=x.createImageData(o.G,o.G);
  o.cells.forEach(function(k,i){var p=o.pal[k];im.data[i*4]=p[0];im.data[i*4+1]=p[1];im.data[i*4+2]=p[2];im.data[i*4+3]=255});x.putImageData(im,0,0);
  star(5);P=null;document.body.style.overflow="";var app=document.getElementById("app");
- app.innerHTML='<div class="win"><h2>🎉 Gotowe! '+o.t+'</h2><div id="wc"></div><p style="font-size:18px">Pięknie pomalowane! ⭐⭐⭐</p><div class="row"><button class="btn on" onclick="menu()">🖼️ Następny obrazek</button></div></div>';
- document.getElementById("wc").appendChild(c);say(["Brawo!","Wygrałeś!"])}
+ c.style.cssText="width:100%;height:100%;image-rendering:pixelated;border-radius:16px;display:block";
+ app.innerHTML='<div class="win"><h2>🎉 Gotowe! '+o.t+'</h2><div id="wc" style="position:relative;width:min(100%,420px);aspect-ratio:1;margin:0 auto"></div><p style="font-size:18px" id="wt">Pięknie pomalowane! ⭐⭐⭐</p><div class="row">'+(o.photo?'<button class="btn" id="swp">🔁 Kratki / zdjęcie</button>':'')+'<button class="btn on" onclick="menu()">🖼️ Następny obrazek</button></div></div>';
+ var wc=document.getElementById("wc");wc.appendChild(c);
+ if(o.photo){var im2=new Image();im2.src=o.photo;im2.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px;opacity:0;transition:opacity 1.6s";wc.appendChild(im2);var sh=false;
+  function sw(){sh=!sh;im2.style.opacity=sh?1:0;document.getElementById("wt").textContent=sh?"A tak wygląda prawdziwe zdjęcie! 📷":"Twój obrazek z kratek ⭐⭐⭐"}
+  setTimeout(sw,1800);document.getElementById("swp").onclick=sw}say(["Brawo!","Wygrałeś!"])}
 </script>
 <script src="../glos.js?v=4"></script>
 </body>
