@@ -59,7 +59,7 @@ var G=null,raf=0;
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0;G=null}
 function menu(){stop();var app=document.getElementById("app");
  app.innerHTML='<p class="hello">🦸⚡ Kapitan Błysk rzuca tarczą! Przesuń palcem w górę albo dotknij celu – tarcza poleci.</p><div class="tiles">'+LV.map(function(l,i){return '<button class="tile" style="background:'+l.c+'" onclick="lv('+i+')"><span class="ic">'+l.ic+'</span><b>'+l.n+'</b><small>'+l.d+'</small></button>'}).join("")+'</div><div class="parent"><b>Dla rodzica:</b> dziecko celuje tarczą – przesuwa palcem od tarczy w stronę celu albo po prostu dotyka celu. Najpierw łapie i liczy gwiazdki (do 10, a potem do 20), potem trafia w dobry wynik dodawania i odejmowania. Lektor czyta każde zadanie, więc grać mogą też dzieci, które jeszcze nie czytają.</div>';
- say("Kapitan Błysk rzuca tarczą! Wybierz zabawę.")}
+ }
 function lv(i){stop();var l=LV[i];var app=document.getElementById("app");
  app.innerHTML='<div class="top"><button class="btn" onclick="menu()">⬅</button><h2>'+l.ic+' '+l.n+'</h2><button class="hear" onclick="sayTask()">🔊</button></div><div class="q" id="q"></div><canvas id="cv" width="360" height="560"></canvas><p class="tip">👆 Przesuń palcem w górę albo dotknij celu</p>';
  var cv=document.getElementById("cv");var DPR=Math.min(3,window.devicePixelRatio||1);cv.width=360*DPR;cv.height=560*DPR;var cx=cv.getContext("2d");cx.scale(DPR,DPR);
@@ -71,23 +71,23 @@ function lv(i){stop();var l=LV[i];var app=document.getElementById("app");
 function pt(e){var r=G.cv.getBoundingClientRect();return {x:(e.clientX-r.left)*360/r.width,y:(e.clientY-r.top)*560/r.height}}
 function throwAt(x,y){var s=G.sh;if(s.fly||s.back)return;var dx=x-s.x,dy=y-s.y;if(dy>-20)dy=-20;var L=Math.hypot(dx,dy);s.vx=dx/L*12;s.vy=dy/L*12;s.fly=true;G.throwT=performance.now();snd("whoosh")}
 function newTask(){var l=G.l;G.tg=[];
- if(l.t==="stars"){for(var k=0;k<3;k++){var st=mk("⭐",null);st.x=60+k*120+rnd(-15,15);st.y=90+rnd(0,200);G.tg.push(st)}G.task=null;document.getElementById("q").textContent="⭐ "+G.done+" / "+G.need;if(G.done===0)say("Rzucaj tarczą w gwiazdki. Policzymy je razem!");return}
+ if(l.t==="stars"){for(var k=0;k<3;k++){var st=mk("⭐",null);st.x=60+k*120+rnd(-15,15);st.y=90+rnd(0,200);G.tg.push(st)}G.task=null;document.getElementById("q").textContent="⭐ "+G.done+" / "+G.need;return}
  var a,b,ans;if(l.t==="add"){ans=rnd(2,l.max);a=rnd(1,ans-1);b=ans-a}else{a=rnd(3,l.max);b=rnd(1,a-1);ans=a-b}
  G.task={a:a,b:b,ans:ans,op:l.t==="add"?"+":"−"};
  var opts=[ans];while(opts.length<3){var w=ans+rnd(-3,3);if(w>=0&&w<=Math.max(l.max,5)&&opts.indexOf(w)<0)opts.push(w)}
  shuf(opts).forEach(function(v,k){G.tg.push(mk(null,v,k))});
  document.getElementById("q").textContent=a+" "+G.task.op+" "+b+" = ?";sayTask()}
-function sayTask(){if(!G)return;if(!G.task){say("Trafiaj w gwiazdki!");return}var t=G.task;say(NUMW[t.a]+(t.op==="+"?" dodać ":" odjąć ")+NUMW[t.b]+". Ile to jest? Trafiaj tarczą w dobry wynik.")}
+function sayTask(){if(!G)return;if(!G.task){say("Jest gwiazdka!");return}var t=G.task;say("Ile to jest "+t.a+(t.op==="+"?" dodać ":" odjąć ")+t.b+"?")}
 function mk(e,v,k){return {e:e,v:v,x:k==null?rnd(50,310):60+k*120+rnd(-15,15),y:rnd(70,300),vx:(Math.random()<.5?-1:1)*(.5+Math.random()*.7),r:34,pop:0,ph:Math.random()*6,born:performance.now()}}
 function hitT(t){var l=G.l,s=G.sh;
- if(l.t==="stars"){burst(t.x,t.y,"#ffd166",18);snd("ding");G.combo++;G.shake=6;t.pop=1;G.done++;star(1);G.fx.push({x:t.x,y:t.y,t:30,txt:String(G.done)});say(NUMW[Math.min(G.done,20)]);document.getElementById("q").textContent="⭐ "+G.done+" / "+G.need;
+ if(l.t==="stars"){burst(t.x,t.y,"#ffd166",18);snd("ding");G.combo++;G.shake=6;t.pop=1;G.done++;star(1);G.fx.push({x:t.x,y:t.y,t:30,txt:String(G.done)});say(String(G.done));document.getElementById("q").textContent="⭐ "+G.done+" / "+G.need;
   setTimeout(function(){if(!G)return;G.tg=G.tg.filter(function(x){return !x.pop});var ns,tries=0;do{ns=mk("⭐",null);tries++}while(tries<20&&G.tg.some(function(o){return Math.hypot(o.x-ns.x,o.y-ns.y)<90}));G.tg.push(ns);if(G.done>=G.need)win()},250);return}
- if(t.v===G.task.ans){burst(t.x,t.y,"#06d6a0",26);snd("ding");G.combo++;G.shake=8;t.pop=1;G.done++;star(2);G.fx.push({x:t.x,y:t.y,t:30,txt:"✔"});say(["Brawo! "+NUMW[G.task.a]+(G.task.op==="+"?" dodać ":" odjąć ")+NUMW[G.task.b]+" to "+NUMW[t.v]+"."]);
+ if(t.v===G.task.ans){burst(t.x,t.y,"#06d6a0",26);snd("ding");G.combo++;G.shake=8;t.pop=1;G.done++;star(2);G.fx.push({x:t.x,y:t.y,t:30,txt:"✔"});say(["Brawo!",G.task.a+(G.task.op==="+"?" dodać ":" odjąć ")+G.task.b+" to "+t.v]);
   setTimeout(function(){if(!G)return;if(G.done>=G.need)win();else newTask()},1300)}
- else{t.bad=20;snd("buzz");G.combo=0;G.shake=4;say("To "+NUMW[t.v]+". Spróbuj jeszcze raz!")}}
+ else{t.bad=20;snd("buzz");G.combo=0;G.shake=4;say(["To jest "+t.v,"Spróbuj jeszcze raz!"])}}
 function win(){var l=G.l,i=G.i;stop();var app=document.getElementById("app");
  app.innerHTML='<div class="win"><div class="big">🏆</div><div style="font-size:40px">⭐⭐⭐</div><h2>Super! Kapitan Błysk jest z Ciebie dumny!</h2><p style="font-size:19px">'+(l.t==="stars"?"Złapałeś "+l.need+" gwiazdek!":"8 dobrych wyników!")+'</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn main" onclick="lv('+i+')">🔁 Jeszcze raz</button>'+(i+1<LV.length?'<button class="btn" onclick="lv('+(i+1)+')">➡️ Dalej</button>':'')+'<button class="btn" onclick="menu()">🏠 Menu</button></div></div>';
- star(3);say("Super! Kapitan Błysk jest z ciebie dumny!")}
+ star(3);say(["Wygrałeś!","Jesteś mistrzem liczenia!"])}
 var AC2=null;function snd(k){try{AC2=AC2||new (window.AudioContext||window.webkitAudioContext)();if(AC2.state==="suspended")AC2.resume();var t=AC2.currentTime,o=AC2.createOscillator(),g=AC2.createGain();o.connect(g);g.connect(AC2.destination);
  if(k==="ding"){o.type="triangle";o.frequency.setValueAtTime(880,t);o.frequency.setValueAtTime(1320,t+.08);g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.start(t);o.stop(t+.4)}
  else if(k==="whoosh"){o.type="sawtooth";o.frequency.setValueAtTime(500,t);o.frequency.exponentialRampToValueAtTime(120,t+.25);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.start(t);o.stop(t+.25)}
@@ -160,7 +160,6 @@ function loop(now){if(!G)return;var dt=Math.min(2,(now-G.last)/16.7);G.last=now;
  c.restore();raf=requestAnimationFrame(loop)}
 menu();
 </script>
-<script>window.BZ_JEDEN_GLOS=true</script>
 <script src="../glos.js?v=4"></script>
 </body>
 </html>
