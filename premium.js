@@ -22,6 +22,7 @@
   kosz:{t:["Turniej Bystrzaków","Trening 60 sekund","Dwóch graczy"],fn:[/start\('(to10|add20|mul)'\)/,0]},
   robot:{fn:[/(?:level|pLevel)\((\d+)\)/,1],lv:1},
   drukuj:{fn:[/(?:pr|dl)\((\d+)\)/,1]},flagi:{fn:[/pk\((\d+)\)/,1]},tarcza:{fn:[/lv\((\d+)\)/,1]},
+ piksele:{fns:[[/setLv\((\d+)\)/,1],[/foto\((\d+)\)/,1],[/pick\((\d+)\)/,4]]},
  numerki:{fn:[/(?:pic|big|foto|swieta|zwierz)\((\d+)\)/,1]},
  dino:{fn:[/start\('(eggs|more|read)'\)/,0]},
  magia:{fn:[/start\('(spell|pattern)'\)/,0]},
