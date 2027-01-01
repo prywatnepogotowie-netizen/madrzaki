@@ -11,18 +11,28 @@
   czytanka:{t:["Ułóż słowo","Na jaką literkę","Zdania","Zdanie i obrazek","Czytanki"]},
   liczydelko:{t:["do 100","Mnożenie","Dzielenie","Tabliczka mnożenia","Mieszanka"]},
   glowkowanie:{t:["Trudniejsze","Memory"]},
-  english:{fn:[/cat\((\d+)\)/,4]},
-  soroban:{t:["Tabliczka w rytmie"],fn:[/sTask\((\d+)\)/,3]},
+  english:{fn:[/cat\((\d+)\)/,1]},
+  soroban:{t:["Tabliczka w rytmie"],fn:[/sTask\((\d+)\)/,2]},
   kalendarz:{t:["Ułóż miesiące","Pory roku"]},
   puzle:{t:["16 kawałków","25 kawałków","36 kawałków","49 kawałków"],fn:[/setLv\((2|3|4|5)\)/,0]},
   rysuj:{fn:[/open_\('(kot|rakieta|serce|zamek|dino|morze|miasto|motyl|pantera|czarnapantera|hipo|tukan|nosorozec|jaszczurka|europa)'\)/,0]},
   szachy:{t:["Hetman","Król","Skoczek","Pionek","Bitwa pionków","Zagadki","Mini partia"]},
   zegar:{t:["Kwadranse","Co 5 minut"]},
   sklepik:{t:["Do 50 zł","Do 100 zł"]},
-  kosz:{fn:[/start\('(to10|add20|mul)'\)/,0]},
-  robot:{fn:[/(?:level|pLevel)\((\d+)\)/,4],lv:4},
-  drukuj:{fn:[/(?:pr|dl)\((\d+)\)/,2]},flagi:{fn:[/pk\((\d+)\)/,4]},tarcza:{fn:[/lv\((\d+)\)/,1]},
- numerki:{fn:[/(?:pic|big|foto|swieta|zwierz)\((\d+)\)/,2]}
+  kosz:{t:["Turniej Bystrzaków","Trening 60 sekund","Dwóch graczy"],fn:[/start\('(to10|add20|mul)'\)/,0]},
+  robot:{fn:[/(?:level|pLevel)\((\d+)\)/,1],lv:1},
+  drukuj:{fn:[/(?:pr|dl)\((\d+)\)/,1]},flagi:{fn:[/pk\((\d+)\)/,1]},tarcza:{fn:[/lv\((\d+)\)/,1]},
+ numerki:{fn:[/(?:pic|big|foto|swieta|zwierz)\((\d+)\)/,1]},
+ dino:{fn:[/start\('(eggs|more|read)'\)/,0]},
+ magia:{fn:[/start\('(spell|pattern)'\)/,0]},
+ superbystrzaki:{fn:[/start\('(let|clk|shp|cmp)'\)/,0]},
+ kropki:{fn:[/(?:setLv|start)\((\d+)\)/,1]},
+ roznice:{fn:[/(?:setLv|start)\((\d+)\)/,1]},
+ pisz:{fns:[[/setLv\((\d+)\)/,1],[/start\('(abc|trace)'\)/,0]]},
+ sluchaj:{fns:[[/setLv\((\d+)\)/,1],[/start\('type'\)/,0]]},
+ sylaby:{fn:[/setLv\((\d+)\)/,1]},
+ nuty:{t:["Gdzie mieszka nuta?","Usłysz nutę","Zagraj piosenkę"]},
+ piernik:{t:["Buduję sam!"],fn:[/build\('(?!klasyczny')[a-z0-9_]+'\)/,0]}
  };
  var page=(location.pathname.match(/gry\/([a-z-]+)\.html/)||[])[1],cfg=LOCK[page];
  var inGame=!!page,base=inGame?"../":"";
@@ -43,7 +53,7 @@
  if(!ON||!cfg)return;
  function locked(el){if(state.ok)return false;var oc=el.getAttribute("onclick")||"",tx=(el.innerText||el.textContent||"");
   if(cfg.t&&cfg.t.some(function(w){return tx.indexOf(w)>-1}))return true;
-  if(cfg.fn){var m=oc.match(cfg.fn[0]);if(m){var n=parseInt(m[1],10);return isNaN(n)?true:n>=cfg.fn[1]}}
+  var F=(cfg.fns||[]).concat(cfg.fn?[cfg.fn]:[]);for(var q=0;q<F.length;q++){var m=oc.match(F[q][0]);if(m){var n=parseInt(m[1],10);if(isNaN(n)||n>=F[q][1])return true}}
   if(cfg.lv!=null&&el.closest&&el.closest(".levels")){var idx=[].indexOf.call(el.parentNode.children,el);return idx>=cfg.lv}
   return false}
  function mark(){if(state.ok)return;document.querySelectorAll("button,[onclick]").forEach(function(el){if(el.closest("#bzp,#bzg,#bzpp,#bzpw,#home"))return;
@@ -67,7 +77,19 @@
  function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
  document.addEventListener("click",function(e){if(state.ok)return;var el=e.target.closest&&e.target.closest("button,[onclick]");if(!el||el.closest("#bzpw,#bzp,#bzpp,#bzg"))return;
   if(locked(el)){e.preventDefault();e.stopImmediatePropagation();wall()}},true);
- function start(){css();mark();new MutationObserver(function(){mark()}).observe(document.body,{childList:true,subtree:true})}
+ function doneFree(){var k="bystrzaki-pw-"+page+"-"+new Date().toISOString().slice(0,10);try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1")}catch(e){}
+  var d=document.createElement("div");d.id="bzpw";var a=rnd(3,9),b=rnd(3,9);
+  d.innerHTML='<div class="box"><div class="big">🎉⭐</div><h3>Brawo! Darmowa część za Tobą</h3><p>Chcesz grać dalej? Wszystkie poziomy we wszystkich grach są w <b>Bystrzakach Premium</b>. Zawołaj rodzica 👨‍👩‍👧</p>'+
+   '<p style="font-size:15px;color:#555;margin:6px 0">Dla rodzica: 14,99 zł za miesiąc albo 99 zł za rok, bez reklam.</p>'+
+   '<button class="y" data-x="parent">👨‍👩‍👧 Jestem rodzicem – zobacz Premium</button><button class="n" data-x="free">Wróć do gry</button>'+
+   '<div id="bzgate" style="display:none"><p style="margin:14px 0 0">Ile to <b>'+a+' × '+b+'</b>?</p><input id="bzga" inputmode="numeric" maxlength="3"><button class="g" data-x="check">Dalej</button><p id="bzgm" style="color:#c9184a;min-height:20px;margin:6px 0 0"></p></div></div>';
+  document.body.appendChild(d);
+  d.addEventListener("click",function(e){var x=e.target.dataset&&e.target.dataset.x;if(e.target===d||x==="free"){d.remove();return}
+   if(x==="parent"){d.querySelector("#bzgate").style.display="block";d.querySelector("#bzga").focus();return}
+   if(x==="check"){if(+d.querySelector("#bzga").value===a*b){location.href=base+"premium.html"}else d.querySelector("#bzgm").textContent="Spróbuj jeszcze raz."}})}
+ var earned=0,lastS=null;function hookStar(){var el=document.getElementById("stars");if(!el||el.__bz)return;el.__bz=1;lastS=parseInt(el.textContent,10)||0;
+  new MutationObserver(function(){var v=parseInt(el.textContent,10)||0;if(v>lastS)earned+=v-lastS;lastS=v;if(!state.ok&&earned>=12&&!document.getElementById("bzpw"))setTimeout(doneFree,1800)}).observe(el,{childList:true,characterData:true,subtree:true})}
+ function start(){css();mark();hookStar();setTimeout(hookStar,1500);new MutationObserver(function(){mark()}).observe(document.body,{childList:true,subtree:true})}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
 (function(){try{if(window.__bzHit)return;var s=document.createElement('script');s.src='/stat.js?v=1';s.defer=true;document.head.appendChild(s)}catch(e){}})();
